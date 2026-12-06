@@ -4,15 +4,18 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@drawable/widget_asaka_prayer_bg"
+    android:contentDescription="@string/widget_daily_ayah_desc"
     android:orientation="vertical"
     android:padding="12dp">
 
     <TextView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="ASAKA ZIYO · KUNLIK OYAT"
+        android:ellipsize="end"
+        android:maxLines="1"
+        android:text="@string/widget_daily_ayah_header"
         android:textColor="@color/asaka_gold_accent"
-        android:textSize="10sp"
+        android:textSize="12sp"
         android:textStyle="bold" />
 
     <TextView
@@ -23,7 +26,7 @@
         android:layout_weight="1"
         android:ellipsize="end"
         android:maxLines="3"
-        android:text="Albatta, qiyinchilik bilan birga yengillik bordir."
+        android:text="@string/widget_daily_ayah_default"
         android:textColor="@color/asaka_white"
         android:textSize="13sp"
         android:textStyle="bold" />
@@ -35,7 +38,7 @@
         android:layout_marginTop="4dp"
         android:ellipsize="end"
         android:maxLines="1"
-        android:text="Sharh surasi, 5–6-oyat"
+        android:text="@string/widget_daily_ayah_ref_default"
         android:textColor="@color/asaka_ivory_bg"
-        android:textSize="11sp" />
+        android:textSize="12sp" />
 </LinearLayout>

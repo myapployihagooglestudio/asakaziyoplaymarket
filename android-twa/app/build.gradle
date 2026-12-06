@@ -18,6 +18,8 @@ def resolveSigningValue = { String propKey, String envKey ->
 def twaHost = (project.findProperty('ASAKA_TWA_HOST') ?: 'ais-pre-fapx6w2wmpoi5wsmt2tmpj-481023568002.asia-southeast1.run.app').toString().trim()
 def twaSecondaryHost = (project.findProperty('ASAKA_TWA_SECONDARY_HOST') ?: 'asakaziyo.uz').toString().trim()
 def twaOrigin = "https://${twaHost}"
+def twaSecondaryOrigin = "https://${twaSecondaryHost}"
+def twaSecondaryWwwOrigin = "https://www.${twaSecondaryHost}"
 
 android {
     namespace 'uz.asakaziyo.app'
@@ -25,22 +27,34 @@ android {
 
     buildFeatures {
         buildConfig = true
+        resValues = true
     }
 
     defaultConfig {
         applicationId 'uz.asakaziyo.app'
         minSdk rootProject.ext.minSdkVersion
         targetSdk rootProject.ext.targetSdkVersion
-        versionCode 701
-        versionName '7.1.0'
+        // Strictly higher than native /android (800), legacy TWA (701), and published v6 (600)
+        versionCode 801
+        versionName '8.0.1'
         base.archivesName = "ASAKA_ZIYO_TWA_v${versionName}"
+
+        buildConfigField 'String', 'TWA_PRIMARY_ORIGIN', "\"${twaOrigin}\""
+        buildConfigField 'String', 'TWA_SECONDARY_ORIGIN', "\"${twaSecondaryOrigin}\""
 
         resValue 'string', 'appName', 'ASAKA ZIYO'
         resValue 'string', 'launcherName', 'ASAKA ZIYO'
         resValue 'string', 'hostName', twaHost
         resValue 'string', 'secondaryHostName', twaSecondaryHost
         resValue 'string', 'launchUrl', "${twaOrigin}/"
+        resValue 'string', 'webManifestUrl', "${twaOrigin}/manifest.webmanifest"
         resValue 'string', 'fullScopeUrl', "${twaOrigin}/"
+        resValue 'string', 'secondaryOrigin', twaSecondaryOrigin
+        resValue 'string', 'secondaryWwwOrigin', twaSecondaryWwwOrigin
+        resValue 'string', 'shortcutQuranUrl', "${twaOrigin}/quran"
+        resValue 'string', 'shortcutPrayerUrl', "${twaOrigin}/prayer-times"
+        resValue 'string', 'shortcutMediaUrl', "${twaOrigin}/media"
+        resValue 'string', 'shortcutDhikrUrl', "${twaOrigin}/dhikr"
         resValue 'string', 'providerAuthority', "${applicationId}.fileprovider"
         resValue 'string', 'assetStatements', """
             [{
@@ -53,7 +67,13 @@ android {
                 "relation": ["delegate_permission/common.handle_all_urls"],
                 "target": {
                     "namespace": "web",
-                    "site": "https://${twaSecondaryHost}"
+                    "site": "${twaSecondaryOrigin}"
+                }
+            }, {
+                "relation": ["delegate_permission/common.handle_all_urls"],
+                "target": {
+                    "namespace": "web",
+                    "site": "${twaSecondaryWwwOrigin}"
                 }
             }]
         """.stripIndent().replaceAll(/\s+/, ' ').trim()
@@ -115,7 +135,6 @@ android {
             }
         }
         debug {
-            applicationIdSuffix '.debug'
             debuggable true
         }
     }
@@ -126,6 +145,10 @@ android {
     }
 
     packaging {
+        jniLibs {
+            // Android 15/16 16 KB page-size alignment compliance
+            useLegacyPackaging = false
+        }
         resources {
             excludes += '/META-INF/{AL2.0,LGPL2.1}'
         }
@@ -137,4 +160,6 @@ dependencies {
     implementation 'androidx.browser:browser:1.8.0'
     implementation 'androidx.core:core:1.15.0'
     implementation 'androidx.core:core-splashscreen:1.0.1'
+
+    testImplementation 'junit:junit:4.13.2'
 }

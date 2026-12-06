@@ -4,6 +4,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@drawable/widget_asaka_prayer_bg"
+    android:contentDescription="@string/widget_quran_desc"
     android:orientation="vertical"
     android:padding="12dp">
 
@@ -17,18 +18,22 @@
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:text="ASAKA ZIYO · QURʼON"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:text="@string/widget_quran_header"
             android:textColor="@color/asaka_gold_accent"
-            android:textSize="10sp"
+            android:textSize="12sp"
             android:textStyle="bold" />
 
         <TextView
             android:id="@+id/widget_quran_goal"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Kunlik maqsad: 10 daq"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:text="@string/widget_quran_goal_default"
             android:textColor="@color/asaka_ivory_bg"
-            android:textSize="10sp" />
+            android:textSize="12sp" />
     </LinearLayout>
 
     <TextView
@@ -38,7 +43,7 @@
         android:layout_marginTop="6dp"
         android:ellipsize="end"
         android:maxLines="1"
-        android:text="Fotiha surasi · 1-oyat"
+        android:text="@string/widget_quran_surah_default"
         android:textColor="@color/asaka_white"
         android:textSize="15sp"
         android:textStyle="bold" />
@@ -50,9 +55,9 @@
         android:layout_marginTop="2dp"
         android:ellipsize="end"
         android:maxLines="1"
-        android:text="Qurʼonni davom ettirish"
+        android:text="@string/widget_quran_continue_subtitle"
         android:textColor="@color/asaka_ivory_bg"
-        android:textSize="11sp" />
+        android:textSize="12sp" />
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -65,12 +70,14 @@
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
+            android:ellipsize="end"
             android:gravity="center"
+            android:maxLines="1"
             android:paddingTop="6dp"
             android:paddingBottom="6dp"
-            android:text="📖 Davom ettirish"
+            android:text="@string/widget_quran_btn_continue"
             android:textColor="@color/asaka_gold_accent"
-            android:textSize="11sp"
+            android:textSize="12sp"
             android:textStyle="bold" />
 
         <TextView
@@ -78,12 +85,14 @@
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
+            android:ellipsize="end"
             android:gravity="center"
+            android:maxLines="1"
             android:paddingTop="6dp"
             android:paddingBottom="6dp"
-            android:text="📿 Kunlik Zikr"
+            android:text="@string/widget_quran_btn_dhikr"
             android:textColor="@color/asaka_white"
-            android:textSize="11sp"
+            android:textSize="12sp"
             android:textStyle="bold" />
     </LinearLayout>
 </LinearLayout>

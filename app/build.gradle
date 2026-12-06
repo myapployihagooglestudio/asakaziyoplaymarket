@@ -1,7 +1,26 @@
 plugins {
     id 'com.android.application'
-    id 'org.jetbrains.kotlin.plugin.compose'
 }
+
+def keystoreProps = new Properties()
+def rootKeystoreFile = rootProject.file("keystore.properties")
+def twaKeystoreFile = rootProject.file("android-twa/keystore.properties")
+if (twaKeystoreFile.exists()) {
+    keystoreProps.load(new FileInputStream(twaKeystoreFile))
+} else if (rootKeystoreFile.exists()) {
+    keystoreProps.load(new FileInputStream(rootKeystoreFile))
+}
+
+def resolveSigningValue = { String propKey, String envKey ->
+    return keystoreProps.getProperty(propKey) ?: System.getenv(envKey)
+}
+
+// Primary production HTTPS origin (override with -PASAKA_TWA_HOST=asakaziyo.uz when custom domain is active)
+def twaHost = (project.findProperty('ASAKA_TWA_HOST') ?: 'ais-pre-fapx6w2wmpoi5wsmt2tmpj-481023568002.asia-southeast1.run.app').toString().trim()
+def twaSecondaryHost = (project.findProperty('ASAKA_TWA_SECONDARY_HOST') ?: 'asakaziyo.uz').toString().trim()
+def twaOrigin = "https://${twaHost}"
+def twaSecondaryOrigin = "https://${twaSecondaryHost}"
+def twaSecondaryWwwOrigin = "https://www.${twaSecondaryHost}"
 
 android {
     namespace "uz.asakaziyo.app"
@@ -9,32 +28,90 @@ android {
 
     buildFeatures {
         buildConfig = true
-        compose = true
+        resValues = true
     }
 
     defaultConfig {
         applicationId "uz.asakaziyo.app"
         minSdk rootProject.ext.minSdkVersion
         targetSdk rootProject.ext.targetSdkVersion
-        versionCode 800
-        versionName "8.0.0"
-        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+        // Strictly higher than backup native /android (800), legacy TWA (701), and published v6 (600)
+        versionCode 801
+        versionName "8.0.1"
 
-        buildConfigField "String", "BACKEND_BASE_URL", "\"https://asakaziyo.ai.studio\""
-        buildConfigField "String", "FALLBACK_CLOUDRUN_URL", "\"https://ais-pre-fapx6w2wmpoi5wsmt2tmpj-481023568002.asia-southeast1.run.app\""
-        buildConfigField "String", "DEVELOPER_TELEGRAM_URL", "\"https://t.me/Ulugbek_Mirzayev_uz\""
+        buildConfigField "String", "TWA_PRIMARY_ORIGIN", "\"${twaOrigin}\""
+        buildConfigField "String", "TWA_SECONDARY_ORIGIN", "\"${twaSecondaryOrigin}\""
+
+        resValue "string", "appName", "ASAKA ZIYO"
+        resValue "string", "launcherName", "ASAKA ZIYO"
+        resValue "string", "hostName", twaHost
+        resValue "string", "secondaryHostName", twaSecondaryHost
+        resValue "string", "launchUrl", "${twaOrigin}/"
+        resValue "string", "webManifestUrl", "${twaOrigin}/manifest.webmanifest"
+        resValue "string", "fullScopeUrl", "${twaOrigin}/"
+        resValue "string", "secondaryOrigin", twaSecondaryOrigin
+        resValue "string", "secondaryWwwOrigin", twaSecondaryWwwOrigin
+        resValue "string", "shortcutQuranUrl", "${twaOrigin}/quran"
+        resValue "string", "shortcutPrayerUrl", "${twaOrigin}/prayer-times"
+        resValue "string", "shortcutMediaUrl", "${twaOrigin}/media"
+        resValue "string", "shortcutDhikrUrl", "${twaOrigin}/dhikr"
+        resValue "string", "providerAuthority", "${applicationId}.fileprovider"
+        resValue "string", "assetStatements", """
+            [{
+                "relation": ["delegate_permission/common.handle_all_urls"],
+                "target": {
+                    "namespace": "web",
+                    "site": "${twaOrigin}"
+                }
+            }, {
+                "relation": ["delegate_permission/common.handle_all_urls"],
+                "target": {
+                    "namespace": "web",
+                    "site": "${twaSecondaryOrigin}"
+                }
+            }, {
+                "relation": ["delegate_permission/common.handle_all_urls"],
+                "target": {
+                    "namespace": "web",
+                    "site": "${twaSecondaryWwwOrigin}"
+                }
+            }]
+        """.stripIndent().replaceAll(/\s+/, ' ').trim()
+
+        resValue "color", "colorPrimary", "#060B09"
+        resValue "color", "colorPrimaryDark", "#060B09"
+        resValue "color", "navigationColor", "#060B09"
+        resValue "color", "navigationColorDark", "#060B09"
+        resValue "color", "navigationDividerColor", "#060B09"
+        resValue "color", "navigationDividerColorDark", "#060B09"
+        resValue "color", "backgroundColor", "#060B09"
+
+        manifestPlaceholders = [
+            twaHost: twaHost,
+            twaSecondaryHost: twaSecondaryHost
+        ]
     }
 
     sourceSets {
         main {
-            manifest.srcFile '../android/app/src/main/AndroidManifest.xml'
-            java.srcDirs = ['../android/app/src/main/java']
-            kotlin.srcDirs = ['../android/app/src/main/java']
-            res.srcDirs = ['../android/app/src/main/res']
+            manifest.srcFile '../android-twa/app/src/main/AndroidManifest.xml'
+            java.srcDirs = ['../android-twa/app/src/main/java']
+            res.srcDirs = ['../android-twa/app/src/main/res']
         }
         test {
-            java.srcDirs = ['../android/app/src/test/java']
-            kotlin.srcDirs = ['../android/app/src/test/java']
+            java.srcDirs = ['../android-twa/app/src/test/java']
+        }
+    }
+
+    bundle {
+        abi {
+            enableSplit = true
+        }
+        density {
+            enableSplit = true
+        }
+        language {
+            enableSplit = true
         }
     }
 
@@ -45,13 +122,34 @@ android {
             keyAlias "androiddebugkey"
             keyPassword "android"
         }
+        release {
+            def keystorePath = resolveSigningValue('storeFile', 'ANDROID_KEYSTORE_PATH')
+            if (keystorePath != null && new File(keystorePath).exists()) {
+                storeFile file(keystorePath)
+                storePassword resolveSigningValue('storePassword', 'ANDROID_KEYSTORE_PASSWORD')
+                keyAlias resolveSigningValue('keyAlias', 'ANDROID_KEY_ALIAS') ?: 'asakaziyo'
+                keyPassword resolveSigningValue('keyPassword', 'ANDROID_KEY_PASSWORD')
+                enableV1Signing true
+                enableV2Signing true
+                enableV3Signing true
+            }
+        }
     }
 
     buildTypes {
         release {
             minifyEnabled true
             shrinkResources true
-            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), '../android/app/proguard-rules.pro'
+            debuggable false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), '../android-twa/app/proguard-rules.pro'
+
+            def keystorePath = resolveSigningValue('storeFile', 'ANDROID_KEYSTORE_PATH')
+            if (keystorePath != null && new File(keystorePath).exists()) {
+                signingConfig signingConfigs.release
+            } else {
+                // SECURITY: Never silently sign Play Store release artifacts with debug.keystore
+                signingConfig null
+            }
         }
         debug {
             signingConfig signingConfigs.debugConfig
@@ -65,6 +163,9 @@ android {
     }
 
     packaging {
+        jniLibs {
+            useLegacyPackaging = false
+        }
         resources {
             excludes += '/META-INF/{AL2.0,LGPL2.1}'
         }
@@ -72,49 +173,10 @@ android {
 }
 
 dependencies {
-    // Core AndroidX & SplashScreen
-    implementation "androidx.appcompat:appcompat:$androidxAppCompatVersion"
-    implementation "androidx.core:core-ktx:$androidxCoreVersion"
-    implementation "androidx.activity:activity-ktx:$androidxActivityVersion"
-    implementation "androidx.activity:activity-compose:$androidxActivityVersion"
-    implementation "androidx.fragment:fragment-ktx:$androidxFragmentVersion"
-    implementation "androidx.core:core-splashscreen:$coreSplashScreenVersion"
+    implementation 'com.google.androidbrowserhelper:androidbrowserhelper:2.6.2'
+    implementation 'androidx.browser:browser:1.8.0'
+    implementation 'androidx.core:core:1.15.0'
+    implementation 'androidx.core:core-splashscreen:1.0.1'
 
-    // Jetpack Compose + Material 3 + Animation + Navigation
-    implementation platform("androidx.compose:compose-bom:$composeBomVersion")
-    implementation "androidx.compose.ui:ui"
-    implementation "androidx.compose.ui:ui-graphics"
-    implementation "androidx.compose.ui:ui-tooling-preview"
-    implementation "androidx.compose.foundation:foundation"
-    implementation "androidx.compose.animation:animation"
-    implementation "androidx.compose.material3:material3"
-    implementation "androidx.compose.material:material-icons-extended"
-    implementation "androidx.navigation:navigation-compose:$navigationComposeVersion"
-
-    // MVVM Lifecycle + Coroutines
-    implementation "androidx.lifecycle:lifecycle-runtime-ktx:$lifecycleVersion"
-    implementation "androidx.lifecycle:lifecycle-runtime-compose:$lifecycleVersion"
-    implementation "androidx.lifecycle:lifecycle-viewmodel-compose:$lifecycleVersion"
-    implementation "org.jetbrains.kotlinx:kotlinx-coroutines-android:$coroutinesVersion"
-
-    // Offline-First Persistence, WorkManager, Security Keystore & Biometric
-    implementation "androidx.datastore:datastore-preferences:$datastoreVersion"
-    implementation "androidx.work:work-runtime-ktx:$workManagerVersion"
-    implementation "androidx.biometric:biometric:$biometricVersion"
-    implementation "androidx.security:security-crypto:$securityCryptoVersion"
-
-    // Media3 ExoPlayer & Background MediaSession Service
-    implementation "androidx.media3:media3-exoplayer:$media3Version"
-    implementation "androidx.media3:media3-session:$media3Version"
-    implementation "androidx.media3:media3-ui:$media3Version"
-
-    // Unified Firebase (FCM Push + Firestore + Auth — graceful when google-services.json absent)
-    implementation platform('com.google.firebase:firebase-bom:33.5.1')
-    implementation 'com.google.firebase:firebase-messaging-ktx'
-    implementation 'com.google.firebase:firebase-firestore-ktx'
-    implementation 'com.google.firebase:firebase-auth-ktx'
-
-    testImplementation "junit:junit:4.13.2"
-    testImplementation "org.json:json:20240303"
-    debugImplementation "androidx.compose.ui:ui-tooling"
+    testImplementation 'junit:junit:4.13.2'
 }

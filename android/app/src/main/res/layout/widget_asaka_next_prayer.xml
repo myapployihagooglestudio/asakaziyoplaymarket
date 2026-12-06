@@ -4,6 +4,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@drawable/widget_asaka_prayer_bg"
+    android:contentDescription="@string/widget_next_prayer_desc"
     android:gravity="center_vertical"
     android:orientation="horizontal"
     android:padding="12dp">
@@ -20,9 +21,9 @@
             android:layout_height="wrap_content"
             android:ellipsize="end"
             android:maxLines="1"
-            android:text="Asaka · Namoz"
+            android:text="@string/widget_next_city_default"
             android:textColor="@color/asaka_gold_accent"
-            android:textSize="10sp"
+            android:textSize="12sp"
             android:textStyle="bold" />
 
         <TextView
@@ -32,7 +33,7 @@
             android:layout_marginTop="2dp"
             android:ellipsize="end"
             android:maxLines="1"
-            android:text="Keyingi namoz"
+            android:text="@string/widget_next_name_default"
             android:textColor="@color/asaka_white"
             android:textSize="14sp"
             android:textStyle="bold" />
@@ -42,7 +43,7 @@
         android:id="@+id/widget_next_time"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="--:--"
+        android:text="@string/widget_time_placeholder"
         android:textColor="@color/asaka_gold_accent"
         android:textSize="20sp"
         android:textStyle="bold" />

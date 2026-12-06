@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Android 15/16 (API 35+): edge-to-edge enforced; omit deprecated statusBarColor / navigationBarColor -->
+    <style name="Theme.AsakaZiyo.Twa" parent="@android:style/Theme.Translucent.NoTitleBar">
+        <item name="android:windowBackground">@color/backgroundColor</item>
+    </style>
+
+    <style name="Theme.AsakaZiyo.Splash" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">@color/backgroundColor</item>
+        <item name="windowSplashScreenAnimatedIcon">@mipmap/ic_launcher</item>
+        <item name="postSplashScreenTheme">@style/Theme.AsakaZiyo.Twa</item>
+    </style>
+</resources>

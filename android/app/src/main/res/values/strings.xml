@@ -28,4 +28,50 @@
     <string name="tile_audio_label">Ziyo Audio</string>
     <string name="tile_prayer_label">Namoz Vaqti</string>
     <string name="tile_qibla_label">Qibla Kompas</string>
+
+    <!-- 7 Home Screen Widget Defaults & Accessibility Descriptions (v8.0.0) -->
+    <string name="widget_prayer_desc">Asaka Ziyo namoz vaqtlari va ob-havo vidjeti</string>
+    <string name="widget_city_default">Asaka</string>
+    <string name="widget_source_manual">RASMIY MANUAL</string>
+    <string name="widget_next_placeholder">Keyingi: --</string>
+    <string name="widget_weather_placeholder">--°C</string>
+    <string name="widget_time_placeholder">--:--</string>
+    <string name="widget_prayer_fajr">Bomdod</string>
+    <string name="widget_prayer_dhuhr">Peshin</string>
+    <string name="widget_prayer_asr">Asr</string>
+    <string name="widget_prayer_maghrib">Shom</string>
+    <string name="widget_prayer_isha">Xufton</string>
+
+    <string name="widget_next_prayer_desc">Keyingi namoz vaqti vidjeti</string>
+    <string name="widget_next_city_default">Asaka · Namoz</string>
+    <string name="widget_next_name_default">Keyingi namoz</string>
+
+    <string name="widget_quran_desc">Qurʼoni Karim va kunlik zikr vidjeti</string>
+    <string name="widget_quran_header">ASAKA ZIYO · QURʼON</string>
+    <string name="widget_quran_goal_default">Kunlik maqsad: 10 daq</string>
+    <string name="widget_quran_surah_default">Fotiha surasi · 1-oyat</string>
+    <string name="widget_quran_continue_subtitle">Qurʼonni davom ettirish</string>
+    <string name="widget_quran_btn_continue">📖 Davom ettirish</string>
+    <string name="widget_quran_btn_dhikr">📿 Kunlik Zikr</string>
+
+    <string name="widget_dhikr_desc">Kunlik zikr va Qurʼon maqsadi vidjeti</string>
+    <string name="widget_dhikr_header">ASAKA ZIYO · KUNLIK ZIKR &amp; MAQSAD</string>
+    <string name="widget_dhikr_goal_default">Kunlik Qurʼon: 0 / 15 daqiqa</string>
+    <string name="widget_dhikr_counter_default">Kunlik zikr: 0 marta</string>
+
+    <string name="widget_daily_ayah_desc">Kunlik Qurʼon oyati vidjeti</string>
+    <string name="widget_daily_ayah_header">ASAKA ZIYO · KUNLIK OYAT</string>
+    <string name="widget_daily_ayah_default">Albatta, qiyinchilik bilan birga yengillik bordir.</string>
+    <string name="widget_daily_ayah_ref_default">Sharh surasi, 5–6-oyat</string>
+
+    <string name="widget_daily_hadith_desc">Kunlik sahih hadis vidjeti</string>
+    <string name="widget_daily_hadith_header">ASAKA ZIYO · KUNLIK HADIS</string>
+    <string name="widget_daily_hadith_default">Sizlarning eng yaxshilaringiz Qurʼonni oʻrganib, uni boshqalarga oʻrgatganlaringizdir.</string>
+    <string name="widget_daily_hadith_source_default">Imom Buxoriy rivoyati</string>
+
+    <string name="widget_hifz_desc">Hifz va murojaʼa progressi vidjeti</string>
+    <string name="widget_hifz_header">ASAKA ZIYO · HIFZ PROGRESSI</string>
+    <string name="widget_hifz_percent_default">0%</string>
+    <string name="widget_hifz_latest_default">Hifz va Murojaʼani boshlang</string>
+    <string name="widget_hifz_summary_default">0 ta boʻlim · Murojaʼaga tayyor</string>
 </resources>

@@ -10,7 +10,7 @@
             android:action="android.intent.action.VIEW"
             android:targetPackage="uz.asakaziyo.app"
             android:targetClass="uz.asakaziyo.app.LauncherActivity"
-            android:data="https://ais-pre-fapx6w2wmpoi5wsmt2tmpj-481023568002.asia-southeast1.run.app/quran" />
+            android:data="@string/shortcutQuranUrl" />
     </shortcut>
     <shortcut
         android:shortcutId="prayer"
@@ -22,7 +22,7 @@
             android:action="android.intent.action.VIEW"
             android:targetPackage="uz.asakaziyo.app"
             android:targetClass="uz.asakaziyo.app.LauncherActivity"
-            android:data="https://ais-pre-fapx6w2wmpoi5wsmt2tmpj-481023568002.asia-southeast1.run.app/prayer-times" />
+            android:data="@string/shortcutPrayerUrl" />
     </shortcut>
     <shortcut
         android:shortcutId="media"
@@ -34,7 +34,7 @@
             android:action="android.intent.action.VIEW"
             android:targetPackage="uz.asakaziyo.app"
             android:targetClass="uz.asakaziyo.app.LauncherActivity"
-            android:data="https://ais-pre-fapx6w2wmpoi5wsmt2tmpj-481023568002.asia-southeast1.run.app/media" />
+            android:data="@string/shortcutMediaUrl" />
     </shortcut>
     <shortcut
         android:shortcutId="dhikr"
@@ -46,6 +46,6 @@
             android:action="android.intent.action.VIEW"
             android:targetPackage="uz.asakaziyo.app"
             android:targetClass="uz.asakaziyo.app.LauncherActivity"
-            android:data="https://ais-pre-fapx6w2wmpoi5wsmt2tmpj-481023568002.asia-southeast1.run.app/dhikr" />
+            android:data="@string/shortcutDhikrUrl" />
     </shortcut>
 </shortcuts>

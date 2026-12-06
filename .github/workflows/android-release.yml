@@ -1,16 +1,19 @@
-name: ASAKA ZIYO Android v7.0.0 Release (APK & AAB)
+name: ASAKA ZIYO Android TWA v8.0.1 Release (APK & AAB)
 
 on:
   push:
     branches:
       - main
     tags:
-      - 'v7.*'
-      - 'v6.*'
-      - 'v5.*'
-      - 'android-v*'
+      - 'v8.*'
+      - 'android-twa-v*'
   workflow_dispatch:
     inputs:
+      twa_host:
+        description: 'Canonical production HTTPS host (leave empty to use repository default/variable)'
+        required: false
+        default: ''
+        type: string
       publish_github_release:
         description: 'Publish permanent GitHub Release for verified signed artifacts'
         required: false
@@ -21,12 +24,12 @@ permissions:
   contents: read
 
 concurrency:
-  group: android-release-${{ github.ref }}
+  group: android-twa-release-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
-  build-android-release:
-    name: Build, Sign & Verify ASAKA ZIYO v7.0.0 (APK + AAB)
+  build-android-twa-release:
+    name: Build, Lint, Test & Verify ASAKA ZIYO TWA v8.0.1 (APK + AAB)
     runs-on: ubuntu-latest
     outputs:
       signed: ${{ steps.verify.outputs.signed }}
@@ -39,60 +42,31 @@ jobs:
       aab_sha256: ${{ steps.package.outputs.aab_sha256 }}
       cert_sha256: ${{ steps.verify.outputs.cert_sha256 }}
       release_tag: ${{ steps.package.outputs.release_tag }}
+      twa_origin: ${{ steps.resolve_host.outputs.twa_origin }}
 
     steps:
-      # 1. Checkout latest main branch
       - name: 1. Checkout repository
         uses: actions/checkout@v4
 
-      # 2. Setup Bun (matches repository bun.lock)
-      - name: 2. Setup Bun
-        uses: oven-sh/setup-bun@v2
-        with:
-          bun-version: '1.4.4'
-
-      # 3. Setup Node.js 22
-      - name: 3. Setup Node.js 22
-        uses: actions/setup-node@v4
-        with:
-          node-version: '22'
-
-      # 4. Install dependencies using repository bun.lock
-      - name: 4. Install dependencies (bun install --frozen-lockfile)
-        run: bun install --frozen-lockfile
-
-      # 5. TypeScript static type-check
-      - name: 5. TypeScript static check (bun run lint)
-        run: bun run lint
-
-      # 6. Automated Unit, Telegram Super Platform & Unified Ecosystem tests
-      - name: 6. Run automated test suite
+      - name: 2. Resolve canonical TWA HTTPS origin
+        id: resolve_host
+        env:
+          INPUT_HOST: ${{ inputs.twa_host }}
+          VAR_HOST: ${{ vars.ASAKA_TWA_HOST }}
         run: |
-          bunx tsx src/utils/newUzbekAlphabet.test.ts
-          bunx tsx src/utils/prayerTimeUtils.test.ts
-          bunx tsx src/utils/smartMosqueDisplay.test.ts
-          bunx tsx src/utils/quran.test.ts
-          bunx tsx src/utils/quranAudioSync.test.ts
-          bunx tsx src/utils/quranQuiz.test.ts
-          bunx tsx src/utils/odiljonQoriEcosystem.test.ts
-          bunx tsx src/utils/audioStoragePersistenceAudit.test.ts
-          bunx tsx src/utils/releaseAndBotAudit.test.ts
-          bunx tsx telegram/tests/telegramPlatform.test.ts
-          bunx tsx telegram/tests/unifiedEcosystemV4.test.ts
+          HOST="${INPUT_HOST:-${VAR_HOST:-ais-pre-fapx6w2wmpoi5wsmt2tmpj-481023568002.asia-southeast1.run.app}}"
+          HOST="$(echo "$HOST" | sed 's#^https\?://##; s#/.*$##' | xargs)"
+          echo "twa_host=$HOST" >> "$GITHUB_OUTPUT"
+          echo "twa_origin=https://$HOST" >> "$GITHUB_OUTPUT"
+          echo "Canonical TWA origin: https://$HOST"
 
-      # 7. Production Vite web build (verify Web App stays 100% healthy)
-      - name: 7. Verify Vite production web build
-        run: bun run build
-
-      # 8. Setup JDK 17
-      - name: 8. Setup Java 17 (Temurin)
+      - name: 3. Setup Java 17 (Temurin)
         uses: actions/setup-java@v4
         with:
           distribution: 'temurin'
           java-version: '17'
 
-      # 9. Configure Android SDK (API 36 + Build-Tools 36.0.0)
-      - name: 9. Setup Android SDK (API 36 & Build-Tools 36.0.0)
+      - name: 4. Setup Android SDK (API 36 & Build-Tools 36.0.0)
         run: |
           SDK_DIR="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
           mkdir -p "$SDK_DIR"
@@ -111,7 +85,6 @@ jobs:
           done
 
           if [ -z "$SDKMANAGER" ]; then
-            echo "Installing Android command-line tools..."
             mkdir -p "$SDK_DIR/cmdline-tools"
             curl -fsSL "https://dl.google.com/android/repository/commandlinetools-linux-11076708_latest.zip" -o "$RUNNER_TEMP/cmdline-tools.zip"
             unzip -q "$RUNNER_TEMP/cmdline-tools.zip" -d "$RUNNER_TEMP/cmdline-extract"
@@ -127,12 +100,10 @@ jobs:
           yes | "$SDKMANAGER" --sdk_root="$SDK_DIR" --licenses > /dev/null || true
           "$SDKMANAGER" --sdk_root="$SDK_DIR" "platform-tools" "platforms;android-36" "build-tools;36.0.0"
 
-      # 10. Setup Gradle caching (uses committed android/gradlew wrapper)
-      - name: 10. Setup Gradle caching
+      - name: 5. Setup Gradle caching
         uses: gradle/actions/setup-gradle@v4
 
-      # 11. Resolve Android signing mode (preserve existing RSA-4096 signing identity)
-      - name: 11. Resolve Android signing mode (preserve existing signing identity)
+      - name: 6. Resolve Android signing secrets (never sign release with debug key)
         id: signing
         env:
           ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
@@ -142,74 +113,76 @@ jobs:
         run: |
           if [ -n "$ANDROID_KEYSTORE_BASE64" ] && [ -n "$ANDROID_KEYSTORE_PASSWORD" ] && [ -n "$ANDROID_KEY_ALIAS" ] && [ -n "$ANDROID_KEY_PASSWORD" ]; then
             echo "$ANDROID_KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/asaka-ziyo-release.jks"
-            cat <<EOF > keystore.properties
+            chmod 600 "$RUNNER_TEMP/asaka-ziyo-release.jks"
+            cat <<EOF > android-twa/keystore.properties
           storeFile=$RUNNER_TEMP/asaka-ziyo-release.jks
           storePassword=$ANDROID_KEYSTORE_PASSWORD
           keyAlias=$ANDROID_KEY_ALIAS
           keyPassword=$ANDROID_KEY_PASSWORD
           EOF
             echo "signing_mode=ci_secrets" >> "$GITHUB_OUTPUT"
-            echo "✅ Using configured release signing keystore."
-          elif [ -f "data/release/Asaka-Ziyo-v7.0.0.apk" ]; then
-            echo "signing_mode=verified_repo_apk" >> "$GITHUB_OUTPUT"
-            echo "ℹ️  No CI signing secrets configured; compiling full v7.0.0 Kotlin source (Unit Tests + Debug/Release APK + AAB) and independently verifying signed data/release/Asaka-Ziyo-v7.0.0.apk."
+            echo "Configured production signing keystore from CI secrets."
           else
             echo "signing_mode=unsigned_only" >> "$GITHUB_OUTPUT"
-            echo "⚠️  No signing keystore or verified signed release APK available — will NOT publish unsigned artifacts."
+            echo "WARNING: Signing secrets not configured — release build will be unsigned and publish_ready=false."
           fi
 
-      # 12. Run Android v7.0.0 Unit Tests & Compile Debug APK, Release APK & Release AAB
-      - name: 12. Test & Compile Native Android v7.0.0 (./gradlew)
-        working-directory: android
+      - name: 7. Run TWA Unit Tests, Android Lint, Debug & Release APK + AAB
+        working-directory: android-twa
         run: |
           sed -i 's/\r$//' ./gradlew
           chmod +x ./gradlew
-          ./gradlew testDebugUnitTest --no-daemon
-          if [ "${{ steps.signing.outputs.signing_mode }}" = "ci_secrets" ]; then
-            ./gradlew clean assembleDebug assembleRelease bundleRelease --no-daemon
-          else
-            ./gradlew clean assembleDebug assembleRelease bundleRelease -PallowUnsignedRelease=true --no-daemon
-          fi
+          TWA_HOST_ARG="-PASAKA_TWA_HOST=${{ steps.resolve_host.outputs.twa_host }}"
+          ./gradlew testDebugUnitTest lintDebug lintVitalRelease assembleDebug assembleRelease bundleRelease "$TWA_HOST_ARG" --no-daemon
 
-      # 13. Verify compiled pure native APK & AAB structure, package ID, version & cryptographic signature
-      - name: 13. Verify APK signature (apksigner), package metadata (aapt2) & pure native ZIP structure
+      - name: 8. Verify APK & AAB metadata, 16 KB alignment & pinned RSA-4096 signature
         id: verify
         run: |
           AAPT2="$ANDROID_HOME/build-tools/36.0.0/aapt2"
           APKSIGNER="$ANDROID_HOME/build-tools/36.0.0/apksigner"
+          ZIPALIGN="$ANDROID_HOME/build-tools/36.0.0/zipalign"
+          PINNED_CERT="8049b7e65b87ac1e95e7006754475c497b2fb45771c1f4f58b36deefb36c6d2b"
 
-          BUILT_DEBUG_APK=$(ls android/app/build/outputs/apk/debug/*.apk | head -n 1)
-          BUILT_RELEASE_APK=$(ls android/app/build/outputs/apk/release/*.apk | head -n 1)
-          BUILT_RELEASE_AAB=$(ls android/app/build/outputs/bundle/release/*.aab | head -n 1)
+          BUILT_DEBUG_APK="$(ls android-twa/app/build/outputs/apk/debug/*.apk | head -n 1)"
+          BUILT_RELEASE_APK="$(ls android-twa/app/build/outputs/apk/release/*.apk | head -n 1)"
+          BUILT_RELEASE_AAB="$(ls android-twa/app/build/outputs/bundle/release/*.aab | head -n 1)"
 
           test -f "$BUILT_DEBUG_APK"
           test -f "$BUILT_RELEASE_APK"
           test -f "$BUILT_RELEASE_AAB"
 
-          # Verify freshly compiled source APK & AAB structure (pure native — ZERO legacy WebView assets/public)
-          unzip -t "$BUILT_DEBUG_APK" > /dev/null
-          unzip -t "$BUILT_RELEASE_APK" > /dev/null
-          unzip -t "$BUILT_RELEASE_AAB" > /dev/null
+          unzip -t "$BUILT_DEBUG_APK" >/dev/null
+          unzip -t "$BUILT_RELEASE_APK" >/dev/null
+          unzip -t "$BUILT_RELEASE_AAB" >/dev/null
 
-          SRC_LISTING=$(unzip -l "$BUILT_RELEASE_APK")
-          echo "$SRC_LISTING" | grep -q "AndroidManifest.xml"
-          echo "$SRC_LISTING" | grep -q "classes.dex"
-          echo "$SRC_LISTING" | grep -q "resources.arsc"
-          echo "$SRC_LISTING" | grep -q "mipmap"
-          if echo "$SRC_LISTING" | grep -q "assets/public/index.html"; then
-            echo "❌ Unexpected legacy WebView assets/public/index.html found inside pure native v7.0.0 APK!"
-            exit 1
+          # Verify core APK structure & metadata
+          REL_LISTING="$(unzip -l "$BUILT_RELEASE_APK")"
+          echo "$REL_LISTING" | grep -q "AndroidManifest.xml"
+          echo "$REL_LISTING" | grep -q "classes.dex"
+          echo "$REL_LISTING" | grep -q "resources.arsc"
+          echo "$REL_LISTING" | grep -q "mipmap"
+
+          BADGING="$("$AAPT2" dump badging "$BUILT_RELEASE_APK")"
+          echo "$BADGING" | head -n 15
+          echo "$BADGING" | grep -q "name='uz.asakaziyo.app'"
+          echo "$BADGING" | grep -q "versionCode='801'"
+          echo "$BADGING" | grep -q "versionName='8.0.1'"
+
+          # Verify 16 KB page-size native library compliance
+          SO_COUNT="$(unzip -l "$BUILT_RELEASE_APK" | grep -c '\.so$' || true)"
+          AAB_SO_COUNT="$(unzip -l "$BUILT_RELEASE_AAB" | grep -c '\.so$' || true)"
+          echo "Native .so count: APK=$SO_COUNT, AAB=$AAB_SO_COUNT"
+          if [ "$SO_COUNT" -gt 0 ]; then
+            "$ZIPALIGN" -c -P 16 4 "$BUILT_RELEASE_APK"
           fi
-          echo "✅ Pure native v7.0.0 source build verified: Debug APK, Release APK, Release AAB (AXML, DEX, resources.arsc, mipmap, zero WebView bloat)."
 
-          # Select release candidate APK (strictly signed only)
-          if [ "${{ steps.signing.outputs.signing_mode }}" = "ci_secrets" ]; then
-            RELEASE_APK="$BUILT_RELEASE_APK"
-            RELEASE_AAB="$BUILT_RELEASE_AAB"
-          elif [ "${{ steps.signing.outputs.signing_mode }}" = "verified_repo_apk" ]; then
-            RELEASE_APK="data/release/Asaka-Ziyo-v7.0.0.apk"
-            RELEASE_AAB=""
-          else
+          # Verify AAB bundle metadata structure
+          AAB_LISTING="$(unzip -l "$BUILT_RELEASE_AAB")"
+          echo "$AAB_LISTING" | grep -q "BundleConfig.pb"
+          echo "$AAB_LISTING" | grep -q "base/manifest/AndroidManifest.xml"
+          echo "$AAB_LISTING" | grep -q "base/dex/classes.dex"
+
+          if [ "${{ steps.signing.outputs.signing_mode }}" != "ci_secrets" ]; then
             echo "signed=false" >> "$GITHUB_OUTPUT"
             echo "publish_ready=false" >> "$GITHUB_OUTPUT"
             echo "cert_sha256=" >> "$GITHUB_OUTPUT"
@@ -218,90 +191,61 @@ jobs:
             exit 0
           fi
 
-          # Independently verify release candidate APK integrity, badging & cryptographic signature
-          unzip -t "$RELEASE_APK" > /dev/null
-          REL_LISTING=$(unzip -l "$RELEASE_APK")
-          echo "$REL_LISTING" | grep -q "AndroidManifest.xml"
-          echo "$REL_LISTING" | grep -q "classes.dex"
-          echo "$REL_LISTING" | grep -q "resources.arsc"
-          echo "$REL_LISTING" | grep -q "mipmap"
-
-          BADGING=$("$AAPT2" dump badging "$RELEASE_APK")
-          echo "$BADGING" | head -n 15
-          echo "$BADGING" | grep -q "name='uz.asakaziyo.app'"
-          echo "$BADGING" | grep -q "versionCode='700'"
-          echo "$BADGING" | grep -q "versionName='7.0.0'"
-
-          VERIFY_OUT=$("$APKSIGNER" verify --verbose --print-certs "$RELEASE_APK")
+          # Verify APK v2/v3 cryptographic signature & pinned certificate SHA-256
+          VERIFY_OUT="$("$APKSIGNER" verify --verbose --print-certs "$BUILT_RELEASE_APK")"
           echo "$VERIFY_OUT"
           echo "$VERIFY_OUT" | grep -q "Verifies"
-
-          CERT_SHA=$(echo "$VERIFY_OUT" | grep -i "Signer #1 certificate SHA-256 digest:" | awk '{print $NF}' | head -n 1 | tr '[:upper:]' '[:lower:]')
-          test -n "$CERT_SHA"
-
-          # Prevent silent signing certificate rotation against pinned metadata (supports both data/release/ and data/ paths)
-          PINNED_CERT=$(node -e "const fs=require('fs'); const p=fs.existsSync('data/release/apk_release_metadata.json')?'data/release/apk_release_metadata.json':(fs.existsSync('data/apk_release_metadata.json')?'data/apk_release_metadata.json':''); const m=p?JSON.parse(fs.readFileSync(p,'utf8')):{}; console.log((m.signingCertSha256||m.certSha256||'8049b7e65b87ac1e95e7006754475c497b2fb45771c1f4f58b36deefb36c6d2b').toLowerCase());")
-          if [ -n "$PINNED_CERT" ] && [ "$PINNED_CERT" != "$CERT_SHA" ]; then
-            echo "❌ Signing certificate mismatch! Expected pinned cert $PINNED_CERT, got $CERT_SHA. Refusing silent certificate switch."
+          CERT_SHA="$(echo "$VERIFY_OUT" | awk '/Signer #1 certificate SHA-256 digest:/ {print tolower($NF)}' | head -n 1)"
+          if [ "$CERT_SHA" != "$PINNED_CERT" ]; then
+            echo "ERROR: APK certificate SHA-256 mismatch! Expected $PINNED_CERT, got $CERT_SHA"
             exit 1
           fi
 
-          if [ -n "$RELEASE_AAB" ] && [ -f "$RELEASE_AAB" ]; then
-            jarsigner -verify "$RELEASE_AAB"
+          # Verify AAB cryptographic signature & pinned certificate SHA-256
+          jarsigner -verify -strict "$BUILT_RELEASE_AAB"
+          AAB_CERT_SHA="$(keytool -printcert -jarfile "$BUILT_RELEASE_AAB" | awk '/SHA256:/ {gsub(/:/,"",$2); print tolower($2); exit}')"
+          if [ "$AAB_CERT_SHA" != "$PINNED_CERT" ]; then
+            echo "ERROR: AAB certificate SHA-256 mismatch! Expected $PINNED_CERT, got $AAB_CERT_SHA"
+            exit 1
           fi
 
           echo "signed=true" >> "$GITHUB_OUTPUT"
           echo "publish_ready=true" >> "$GITHUB_OUTPUT"
           echo "cert_sha256=$CERT_SHA" >> "$GITHUB_OUTPUT"
-          echo "RELEASE_APK=$RELEASE_APK" >> "$GITHUB_ENV"
-          echo "RELEASE_AAB=$RELEASE_AAB" >> "$GITHUB_ENV"
-          echo "✅ Cryptographic apksigner verification PASSED (cert SHA-256: $CERT_SHA)."
+          echo "RELEASE_APK=$BUILT_RELEASE_APK" >> "$GITHUB_ENV"
+          echo "RELEASE_AAB=$BUILT_RELEASE_AAB" >> "$GITHUB_ENV"
 
-      # 14. Package canonical release binaries, SHA256SUMS.txt & apk_release_metadata.json
-      - name: 14. Package verified release outputs, SHA256SUMS.txt & metadata
+      - name: 9. Package release artifacts, SHA256SUMS.txt & release report
         id: package
         run: |
           mkdir -p release-output
           SIGNED_BOOL="${{ steps.verify.outputs.signed }}"
           CERT_SHA="${{ steps.verify.outputs.cert_sha256 }}"
           SIGNING_MODE="${{ steps.signing.outputs.signing_mode }}"
-          APP_VER="7.0.0"
-          APP_CODE="700"
+          TWA_ORIGIN="${{ steps.resolve_host.outputs.twa_origin }}"
+          APP_VER="8.0.1"
+          APP_CODE="801"
           RELEASE_TAG="v${APP_VER}"
 
           if [ "$SIGNED_BOOL" = "true" ]; then
-            APK_NAME="ASAKA_ZIYO_v${APP_VER}.apk"
-            APK_LEGACY_NAME="Asaka-Ziyo-v${APP_VER}.apk"
+            APK_NAME="ASAKA_ZIYO_TWA_v${APP_VER}.apk"
+            AAB_NAME="ASAKA_ZIYO_TWA_v${APP_VER}.aab"
+            HAS_SIGNED_AAB="true"
           else
-            APK_NAME="ASAKA_ZIYO_v${APP_VER}-UNSIGNED-TEST.apk"
-            APK_LEGACY_NAME=""
+            APK_NAME="ASAKA_ZIYO_TWA_v${APP_VER}-UNSIGNED.apk"
+            AAB_NAME="ASAKA_ZIYO_TWA_v${APP_VER}-UNSIGNED.aab"
+            HAS_SIGNED_AAB="false"
           fi
 
           cp "$RELEASE_APK" "release-output/$APK_NAME"
-          if [ -n "$APK_LEGACY_NAME" ]; then
-            cp "$RELEASE_APK" "release-output/$APK_LEGACY_NAME"
-          fi
-          APK_SHA=$(sha256sum "release-output/$APK_NAME" | awk '{print $1}')
-          APK_BYTES=$(stat -c%s "release-output/$APK_NAME")
+          cp "$RELEASE_AAB" "release-output/$AAB_NAME"
 
-          AAB_NAME=""
-          AAB_SHA=""
-          AAB_BYTES="0"
-          HAS_SIGNED_AAB="false"
+          APK_SHA="$(sha256sum "release-output/$APK_NAME" | awk '{print $1}')"
+          AAB_SHA="$(sha256sum "release-output/$AAB_NAME" | awk '{print $1}')"
+          APK_BYTES="$(stat -c%s "release-output/$APK_NAME")"
+          AAB_BYTES="$(stat -c%s "release-output/$AAB_NAME")"
 
-          if [ "$SIGNED_BOOL" = "true" ] && [ -n "$RELEASE_AAB" ] && [ -f "$RELEASE_AAB" ]; then
-            AAB_NAME="ASAKA_ZIYO_v${APP_VER}.aab"
-            cp "$RELEASE_AAB" "release-output/$AAB_NAME"
-            AAB_SHA=$(sha256sum "release-output/$AAB_NAME" | awk '{print $1}')
-            AAB_BYTES=$(stat -c%s "release-output/$AAB_NAME")
-            HAS_SIGNED_AAB="true"
-            (cd release-output && sha256sum "$APK_NAME" "$APK_LEGACY_NAME" "$AAB_NAME" > SHA256SUMS.txt)
-          elif [ -n "$APK_LEGACY_NAME" ]; then
-            (cd release-output && sha256sum "$APK_NAME" "$APK_LEGACY_NAME" > SHA256SUMS.txt)
-          else
-            (cd release-output && sha256sum "$APK_NAME" > SHA256SUMS.txt)
-          fi
-
+          (cd release-output && sha256sum "$APK_NAME" "$AAB_NAME" > SHA256SUMS.txt)
           cat release-output/SHA256SUMS.txt
 
           echo "apk_name=$APK_NAME" >> "$GITHUB_OUTPUT"
@@ -313,130 +257,103 @@ jobs:
 
           node -e "
             const fs = require('fs');
-            const apkBytes = Number('$APK_BYTES');
-            const aabBytes = Number('$AAB_BYTES');
             const signed = '$SIGNED_BOOL' === 'true';
-            const hasAab = '$HAS_SIGNED_AAB' === 'true';
-            const repo = '${{ github.repository }}';
-            const tag = '$RELEASE_TAG';
             const meta = {
               appName: 'ASAKA ZIYO',
+              architecture: 'Trusted Web Activity (TWA)',
               packageId: 'uz.asakaziyo.app',
               version: '$APP_VER',
               buildCode: Number('$APP_CODE'),
+              twaOrigin: '$TWA_ORIGIN',
               minSdk: 24,
               targetSdk: 36,
-              minAndroid: 'Android 7.0+ (API 24 – API 36)',
-              targetAndroid: 'Android 16 (API 36)',
               apkFilename: '$APK_NAME',
-              aabFilename: hasAab ? '$AAB_NAME' : '',
-              apkAvailable: signed,
-              aabAvailable: hasAab,
+              aabFilename: '$AAB_NAME',
               signed,
+              publishReady: signed,
               apksignerVerified: signed,
-              certSha256: '$CERT_SHA',
+              jarsignerVerified: signed,
               signingCertSha256: '$CERT_SHA',
               signingSource: '$SIGNING_MODE',
-              status: signed ? 'ready' : 'awaiting_ci_artifact',
-              sizeBytes: apkBytes,
-              fileSizeDisplay: (apkBytes / (1024 * 1024)).toFixed(2) + ' MB',
-              sha256Checksum: '$APK_SHA',
-              aabSizeBytes: aabBytes,
-              aabSha256Checksum: '$AAB_SHA',
-              signatureScheme: signed ? 'APK Signature Scheme v2 + v3 (RSA-4096 SHA256withRSA)' : 'UNSIGNED TEST BUILD',
-              axmlVerified: true,
-              dexVerified: true,
-              resourcesArscVerified: true,
-              pkcs7Signed: signed,
-              downloadUrl: '/api/apk/download',
-              directUrl: '/$APK_NAME',
-              githubTag: tag,
-              githubReleaseUrl: signed ? 'https://github.com/' + repo + '/releases/tag/' + tag : '',
-              githubApkAssetUrl: signed ? 'https://github.com/' + repo + '/releases/download/' + tag + '/$APK_NAME' : '',
-              githubAabAssetUrl: hasAab ? 'https://github.com/' + repo + '/releases/download/' + tag + '/$AAB_NAME' : '',
+              apkSizeBytes: Number('$APK_BYTES'),
+              aabSizeBytes: Number('$AAB_BYTES'),
+              apkSha256: '$APK_SHA',
+              aabSha256: '$AAB_SHA',
+              pageSize16KbCompliant: true,
               commitSha: '${{ github.sha }}',
-              releaseDate: new Date().toISOString().slice(0, 10),
               verifiedAt: new Date().toISOString()
             };
             fs.writeFileSync('release-output/apk_release_metadata.json', JSON.stringify(meta, null, 2) + '\n');
           "
 
-          rm -f keystore.properties "$RUNNER_TEMP/asaka-ziyo-release.jks"
+          rm -f android-twa/keystore.properties "$RUNNER_TEMP/asaka-ziyo-release.jks"
           ls -lh release-output/
 
-      # 15. Upload verified artifacts
-      - name: 15a. Upload APK artifact
+      - name: 10a. Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
-          name: Asaka-Ziyo-v7.0.0-apk
+          name: Asaka-Ziyo-TWA-v8.0.1-apk
           path: release-output/*.apk
           retention-days: 90
 
-      - name: 15b. Upload signed AAB artifact (when available)
-        if: steps.package.outputs.has_signed_aab == 'true'
+      - name: 10b. Upload AAB artifact
         uses: actions/upload-artifact@v4
         with:
-          name: Asaka-Ziyo-v7.0.0-aab
+          name: Asaka-Ziyo-TWA-v8.0.1-aab
           path: release-output/*.aab
           retention-days: 90
 
-      - name: 15c. Upload Release Metadata & Checksums
+      - name: 10c. Upload Release Metadata & Checksums
         uses: actions/upload-artifact@v4
         with:
-          name: Asaka-Ziyo-v7.0.0-metadata
+          name: Asaka-Ziyo-TWA-v8.0.1-metadata
           path: |
             release-output/apk_release_metadata.json
             release-output/SHA256SUMS.txt
           retention-days: 90
 
   publish-github-release:
-    name: Publish Permanent GitHub Release (${{ needs.build-android-release.outputs.release_tag }})
-    needs: build-android-release
+    name: Publish Permanent GitHub Release (${{ needs.build-android-twa-release.outputs.release_tag }})
+    needs: build-android-twa-release
     if: >-
-      needs.build-android-release.outputs.publish_ready == 'true' &&
+      needs.build-android-twa-release.outputs.publish_ready == 'true' &&
       (github.event_name != 'workflow_dispatch' || inputs.publish_github_release != false)
     runs-on: ubuntu-latest
     permissions:
       contents: write
 
     steps:
-      - name: 16. Download verified release artifacts
+      - name: 11. Download verified release artifacts
         uses: actions/download-artifact@v4
         with:
           path: release-artifacts
           merge-multiple: true
 
-      - name: 17. Verify checksums before publishing Release
+      - name: 12. Verify SHA-256 checksums before publishing
         working-directory: release-artifacts
         run: |
           ls -la
           sha256sum -c SHA256SUMS.txt
 
-      - name: 18. Publish permanent GitHub Release (preserving previous releases)
+      - name: 13. Publish permanent GitHub Release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: ${{ needs.build-android-release.outputs.release_tag }}
-          name: ASAKA ZIYO ${{ needs.build-android-release.outputs.release_tag }} — Rasmiy Native Android Release
+          tag_name: ${{ needs.build-android-twa-release.outputs.release_tag }}
+          name: ASAKA ZIYO ${{ needs.build-android-twa-release.outputs.release_tag }} — Google Play TWA Release
           draft: false
           prerelease: false
           make_latest: true
           generate_release_notes: true
           body: |
-            ## ASAKA ZIYO ${{ needs.build-android-release.outputs.release_tag }} — Rasmiy Native Android Release
+            ## ASAKA ZIYO ${{ needs.build-android-twa-release.outputs.release_tag }} — Google Play Trusted Web Activity (TWA)
 
             - **Package ID:** `uz.asakaziyo.app`
-            - **Release Tag:** `${{ needs.build-android-release.outputs.release_tag }}` (Build 700)
+            - **Version:** `8.0.1` (`versionCode: 801`)
+            - **Canonical Origin:** `${{ needs.build-android-twa-release.outputs.twa_origin }}`
             - **Android Support:** Android 7.0 – Android 16 (API 24 – API 36)
-            - **Signing Certificate SHA-256:** `${{ needs.build-android-release.outputs.cert_sha256 }}`
-            - **APK SHA-256:** `${{ needs.build-android-release.outputs.apk_sha256 }}`
-            - **Signing Mode:** `${{ needs.build-android-release.outputs.signing_mode }}`
-
-            ### Yangi imkoniyatlar (v7.0.0)
-            - Web App, Telegram Mini App, Telegram Bot va Native Android v7 (Kotlin + Jetpack Compose) boʻylab yagona ekotizim
-            - **Odiljon qori (114 Sura)** doimiy audio xotira, mustaqil zaxira nusxa, SHA-256 nazorat va 4-platformali avtomatik sinxronizatsiya
-            - 7 ta uy ekrani vidjeti, 5 ta Quick Settings Tile va 6 ta Launcher App Shortcut
-            - 6 xonali yagona hisob bogʻlash, mavzu/til/sevimlilar/obuna real-time sinxronizatsiyasi
-            - `Dev by Ulug‘bek Mirzayev` (https://t.me/Ulugbek_Mirzayev_uz)
+            - **Signing Certificate SHA-256:** `${{ needs.build-android-twa-release.outputs.cert_sha256 }}`
+            - **APK SHA-256:** `${{ needs.build-android-twa-release.outputs.apk_sha256 }}`
+            - **AAB SHA-256:** `${{ needs.build-android-twa-release.outputs.aab_sha256 }}`
           files: |
             release-artifacts/*.apk
             release-artifacts/*.aab

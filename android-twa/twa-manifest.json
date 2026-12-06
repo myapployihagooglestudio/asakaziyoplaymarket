@@ -20,8 +20,8 @@
     "path": "./keystore.jks",
     "alias": "asakaziyo"
   },
-  "appVersionName": "7.1.0",
-  "appVersionCode": 701,
+  "appVersionName": "8.0.1",
+  "appVersionCode": 801,
   "shortcuts": [
     {
       "name": "Qur'oni Karim",
@@ -80,5 +80,5 @@
     "https://www.asakaziyo.uz"
   ],
   "retainedBundles": [],
-  "appVersion": "7.1.0"
+  "appVersion": "8.0.1"
 }

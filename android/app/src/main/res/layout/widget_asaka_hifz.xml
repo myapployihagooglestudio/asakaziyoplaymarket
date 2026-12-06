@@ -4,6 +4,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@drawable/widget_asaka_prayer_bg"
+    android:contentDescription="@string/widget_hifz_desc"
     android:orientation="vertical"
     android:padding="12dp">
 
@@ -17,16 +18,18 @@
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:text="ASAKA ZIYO · HIFZ PROGRESSI"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:text="@string/widget_hifz_header"
             android:textColor="@color/asaka_gold_accent"
-            android:textSize="10sp"
+            android:textSize="12sp"
             android:textStyle="bold" />
 
         <TextView
             android:id="@+id/widget_hifz_percent"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="0%"
+            android:text="@string/widget_hifz_percent_default"
             android:textColor="@color/asaka_gold_accent"
             android:textSize="13sp"
             android:textStyle="bold" />
@@ -39,7 +42,7 @@
         android:layout_marginTop="6dp"
         android:ellipsize="end"
         android:maxLines="1"
-        android:text="Hifz va Murojaʼani boshlang"
+        android:text="@string/widget_hifz_latest_default"
         android:textColor="@color/asaka_white"
         android:textSize="14sp"
         android:textStyle="bold" />
@@ -51,7 +54,7 @@
         android:layout_marginTop="4dp"
         android:ellipsize="end"
         android:maxLines="1"
-        android:text="0 ta boʻlim · Murojaʼaga tayyor"
+        android:text="@string/widget_hifz_summary_default"
         android:textColor="@color/asaka_ivory_bg"
-        android:textSize="11sp" />
+        android:textSize="12sp" />
 </LinearLayout>

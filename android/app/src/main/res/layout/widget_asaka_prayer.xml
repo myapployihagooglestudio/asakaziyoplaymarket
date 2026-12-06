@@ -4,6 +4,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@drawable/widget_asaka_prayer_bg"
+    android:contentDescription="@string/widget_prayer_desc"
     android:orientation="vertical"
     android:padding="12dp">
 
@@ -20,7 +21,7 @@
             android:layout_weight="1"
             android:ellipsize="end"
             android:maxLines="1"
-            android:text="Asaka"
+            android:text="@string/widget_city_default"
             android:textColor="@color/asaka_white"
             android:textSize="14sp"
             android:textStyle="bold" />
@@ -29,9 +30,11 @@
             android:id="@+id/widget_source_badge"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="RASMIY MANUAL"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:text="@string/widget_source_manual"
             android:textColor="@color/asaka_gold_accent"
-            android:textSize="9sp"
+            android:textSize="12sp"
             android:textStyle="bold" />
     </LinearLayout>
 
@@ -49,9 +52,9 @@
             android:layout_weight="1"
             android:ellipsize="end"
             android:maxLines="1"
-            android:text="Keyingi: --"
+            android:text="@string/widget_next_placeholder"
             android:textColor="@color/asaka_ivory_bg"
-            android:textSize="11sp" />
+            android:textSize="12sp" />
 
         <TextView
             android:id="@+id/widget_weather_line"
@@ -59,9 +62,9 @@
             android:layout_height="wrap_content"
             android:ellipsize="end"
             android:maxLines="1"
-            android:text="--°C"
+            android:text="@string/widget_weather_placeholder"
             android:textColor="@color/asaka_gold_accent"
-            android:textSize="11sp"
+            android:textSize="12sp"
             android:textStyle="bold" />
     </LinearLayout>
 
@@ -69,6 +72,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="8dp"
+        android:baselineAligned="false"
         android:orientation="horizontal">
 
         <LinearLayout
@@ -81,15 +85,18 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Bomdod"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:text="@string/widget_prayer_fajr"
                 android:textColor="@color/asaka_gold_accent"
-                android:textSize="9sp" />
+                android:textSize="12sp" />
 
             <TextView
                 android:id="@+id/widget_fajr_val"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="--:--"
+                android:maxLines="1"
+                android:text="@string/widget_time_placeholder"
                 android:textColor="@color/asaka_white"
                 android:textSize="12sp"
                 android:textStyle="bold" />
@@ -105,15 +112,18 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Peshin"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:text="@string/widget_prayer_dhuhr"
                 android:textColor="@color/asaka_gold_accent"
-                android:textSize="9sp" />
+                android:textSize="12sp" />
 
             <TextView
                 android:id="@+id/widget_dhuhr_val"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="--:--"
+                android:maxLines="1"
+                android:text="@string/widget_time_placeholder"
                 android:textColor="@color/asaka_white"
                 android:textSize="12sp"
                 android:textStyle="bold" />
@@ -129,15 +139,18 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Asr"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:text="@string/widget_prayer_asr"
                 android:textColor="@color/asaka_gold_accent"
-                android:textSize="9sp" />
+                android:textSize="12sp" />
 
             <TextView
                 android:id="@+id/widget_asr_val"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="--:--"
+                android:maxLines="1"
+                android:text="@string/widget_time_placeholder"
                 android:textColor="@color/asaka_white"
                 android:textSize="12sp"
                 android:textStyle="bold" />
@@ -153,15 +166,18 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Shom"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:text="@string/widget_prayer_maghrib"
                 android:textColor="@color/asaka_gold_accent"
-                android:textSize="9sp" />
+                android:textSize="12sp" />
 
             <TextView
                 android:id="@+id/widget_maghrib_val"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="--:--"
+                android:maxLines="1"
+                android:text="@string/widget_time_placeholder"
                 android:textColor="@color/asaka_white"
                 android:textSize="12sp"
                 android:textStyle="bold" />
@@ -177,15 +193,18 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Xufton"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:text="@string/widget_prayer_isha"
                 android:textColor="@color/asaka_gold_accent"
-                android:textSize="9sp" />
+                android:textSize="12sp" />
 
             <TextView
                 android:id="@+id/widget_isha_val"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="--:--"
+                android:maxLines="1"
+                android:text="@string/widget_time_placeholder"
                 android:textColor="@color/asaka_white"
                 android:textSize="12sp"
                 android:textStyle="bold" />
