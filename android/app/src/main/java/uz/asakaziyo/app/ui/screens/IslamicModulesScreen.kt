@@ -612,7 +612,12 @@ private fun HadithDuaModuleScreen(state: AsakaUiState, onBack: () -> Unit) {
                                     type = "text/plain"
                                     putExtra(Intent.EXTRA_TEXT, "${h.titleUz}\n\n${h.textUz}\n(${h.source}) — ASAKA ZIYO")
                                 }
-                                context.startActivity(Intent.createChooser(send, strings.share))
+                                context.startActivity(
+                                    Intent.createChooser(
+                                        send,
+                                        strings.pick("Ulashish", "Улашиш", "Поделиться", "Share")
+                                    )
+                                )
                             }) { Icon(Icons.Rounded.Share, contentDescription = "Share", tint = palette.goldAccent, modifier = Modifier.size(18.dp)) }
                         }
                         Text(h.textUz, style = MaterialTheme.typography.bodyMedium, color = palette.textSecondary)

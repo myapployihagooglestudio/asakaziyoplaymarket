@@ -915,8 +915,8 @@ fun CommunityV8Screen(
                             Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                                 Text(ch.title, style = MaterialTheme.typography.titleSmall, color = palette.emeraldAccent)
                                 Text(ch.description, style = MaterialTheme.typography.bodySmall, color = palette.textSecondary)
-                                if (ch.goalAmountUzs > 0) {
-                                    Text("${ch.collectedAmountUzs} / ${ch.goalAmountUzs} soʻm", style = MaterialTheme.typography.labelMedium, color = palette.goldAccent)
+                                if (ch.targetAmount > 0L) {
+                                    Text("${ch.raisedAmount} / ${ch.targetAmount} soʻm", style = MaterialTheme.typography.labelMedium, color = palette.goldAccent)
                                 }
                             }
                         }

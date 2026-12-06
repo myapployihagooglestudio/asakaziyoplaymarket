@@ -44,13 +44,20 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
 
-            <!-- Deep Links for ASAKA ZIYO Sections -->
+            <!-- Verified HTTPS Android App Links -->
             <intent-filter android:autoVerify="true">
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.BROWSABLE" />
                 <data android:scheme="https" android:host="asakaziyo.uz" />
                 <data android:scheme="https" android:host="asakaziyo.ai.studio" />
+            </intent-filter>
+
+            <!-- Custom Scheme Deep Links for ASAKA ZIYO Sections -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
                 <data android:scheme="asakaziyo" android:host="open" />
             </intent-filter>
 
