@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="uz" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+    <script>
+      (function() {
+        // Intercept only Vite HMR WebSocket connections in AI Studio preview where HMR is disabled
+        try {
+          var OrigWebSocket = window.WebSocket;
+          if (OrigWebSocket) {
+            window.WebSocket = function(url, protocols) {
+              var isViteHmr =
+                (typeof url === 'string' && (url.indexOf('vite-hmr') !== -1 || url.indexOf('__vite') !== -1)) ||
+                (Array.isArray(protocols) ? protocols.indexOf('vite-hmr') !== -1 : protocols === 'vite-hmr');
+
+              if (isViteHmr) {
+                try {
+                  var target = new EventTarget();
+                  target.url = url;
+                  target.protocols = protocols;
+                  target.CONNECTING = 0;
+                  target.OPEN = 1;
+                  target.CLOSING = 2;
+                  target.CLOSED = 3;
+                  target.readyState = 1;
+                  target.binaryType = 'blob';
+                  target.bufferedAmount = 0;
+                  target.extensions = '';
+                  target.protocol = Array.isArray(protocols) ? (protocols[0] || '') : (protocols || '');
+                  target.send = function() {};
+                  target.close = function() { target.readyState = 3; };
+                  setTimeout(function() {
+                    try {
+                      var openEvt = new Event('open');
+                      if (typeof target.onopen === 'function') target.onopen(openEvt);
+                      target.dispatchEvent(openEvt);
+                    } catch (_) {}
+                  }, 0);
+                  return target;
+                } catch (_) {
+                  return {
+                    url: url,
+                    readyState: 1,
+                    send: function() {},
+                    close: function() {},
+                    addEventListener: function() {},
+                    removeEventListener: function() {}
+                  };
+                }
+              }
+              return protocols !== undefined ? new OrigWebSocket(url, protocols) : new OrigWebSocket(url);
+            };
+            window.WebSocket.prototype = OrigWebSocket.prototype;
+            window.WebSocket.CONNECTING = 0;
+            window.WebSocket.OPEN = 1;
+            window.WebSocket.CLOSING = 2;
+            window.WebSocket.CLOSED = 3;
+          }
+        } catch (_) {}
+
+        window.addEventListener('error', function(e) {
+          if (e && ((e.message && e.message.indexOf('WebSocket') !== -1 && e.filename && e.filename.indexOf('client') !== -1) || (e.filename && e.filename.indexOf('@vite/client') !== -1))) {
+            e.stopImmediatePropagation();
+            e.preventDefault();
+            return true;
+          }
+        }, true);
+
+        window.addEventListener('unhandledrejection', function(e) {
+          if (e && e.reason && String(e.reason).indexOf('vite-hmr') !== -1) {
+            e.preventDefault();
+            return true;
+          }
+        });
+      })();
+    </script>
+    <title>ASAKA ZIYO — Premium Islamic Digital Ecosystem</title>
+    <meta name="description" content="Asaka shahri va mintaqa ahli uchun mo'ljallangan ilmiy-ma'rifiy islomiy raqamli platforma. Qur'oni Karim, hadislar, zikrlar, Asaka namoz vaqtlari va ma'muriyat konsoli." />
+    <meta property="og:site_name" content="ASAKA ZIYO" />
+    <meta property="og:title" content="ASAKA ZIYO — Premium Islamic Digital Ecosystem" />
+    <meta property="og:description" content="Asaka shahri va mintaqa ahli uchun mo'ljallangan ilmiy-ma'rifiy islomiy raqamli platforma. Qur'oni Karim, hadislar, zikrlar, Asaka namoz vaqtlari va ma'muriyat konsoli." />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="/pwa-512x512.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="ASAKA ZIYO — Premium Islamic Digital Ecosystem" />
+    <meta name="twitter:description" content="Qur'oni Karim, 114 sura tilovatlari, Asaka namoz vaqtlari, ilmiy maqolalar, yangiliklar va masjid hayoti bir ekotizimda." />
+    <meta name="twitter:image" content="/pwa-512x512.png" />
+    <meta name="theme-color" content="#060B09" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="ASAKA ZIYO" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="application-name" content="ASAKA ZIYO" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebApplication",
+            "name": "ASAKA ZIYO",
+            "alternateName": "Asaka Ziyo — Islomiy Media va Xizmatlar Platformasi",
+            "description": "Asaka shahri va mintaqa ahli uchun mo'ljallangan ilmiy-ma'rifiy islomiy media va xizmatlar platformasi: Qur'oni Karim, 114 sura audio, namoz vaqtlari, hadislar, zikrlar, maqolalar va yangiliklar portali.",
+            "applicationCategory": "LifestyleApplication",
+            "operatingSystem": "Web, iOS, Android, Telegram Mini App",
+            "inLanguage": ["uz", "ru", "en"],
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "UZS"
+            }
+          },
+          {
+            "@type": "NewsMediaOrganization",
+            "name": "ASAKA ZIYO",
+            "logo": "/pwa-512x512.png",
+            "description": "Asaka shahri va O'zbekiston uchun ishonchli islomiy yangiliklar, maqolalar, qiroatlar va diniy-ma'rifiy media portali."
+          }
+        ]
+      }
+    </script>
+
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="alternate" type="application/manifest+json" href="/manifest.json" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/pwa-192x192.png" />
+    <link rel="icon" type="image/png" sizes="512x512" href="/pwa-512x512.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+
+    <!-- Google Fonts loaded non-blocking so offline mobile APK startup never hangs -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Amiri:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:wght@400;500;600;700;800&family=Manrope:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Scheherazade+New:wght@400;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+    <noscript>
+      <link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Amiri:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:wght@400;500;600;700;800&family=Manrope:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Scheherazade+New:wght@400;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet" />
+    </noscript>
+    <!-- Official Telegram Mini App SDK (deferred, non-blocking for regular Web App & offline startup) -->
+    <script src="https://telegram.org/js/telegram-web-app.js" defer></script>
+    <script>
+      (function() {
+        try {
+          var raw = localStorage.getItem('asaka_ziyo_settings');
+          var theme = raw ? JSON.parse(raw).theme : 'dark';
+          var isDark = theme === 'dark' || (theme === 'system' && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+          var root = document.documentElement;
+          if (isDark) {
+            root.classList.add('dark');
+            root.style.colorScheme = 'dark';
+          } else {
+            root.classList.remove('dark');
+            root.style.colorScheme = 'light';
+          }
+        } catch (_) {}
+      })();
+    </script>
+  </head>
+  <body class="bg-[#F7F5F0] text-[#0B1B16] dark:bg-[#060B09] dark:text-[#F7F5F0] antialiased selection:bg-[#10B981]/20 selection:text-[#064E3B] dark:selection:text-[#F7F5F0] min-h-screen">
+    <div id="root">
+      <!-- Pre-mount shell automatically replaced by React createRoot().render() -->
+      <div style="min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#060B09;color:#F7F5F0;font-family:'Plus Jakarta Sans',system-ui,-apple-system,sans-serif;padding:24px;text-align:center;">
+        <div style="width:68px;height:68px;border-radius:20px;overflow:hidden;background:#0B1411;border:1px solid rgba(255,255,255,0.12);display:flex;align-items:center;justify-content:center;margin-bottom:18px;box-shadow:0 20px 48px rgba(0,0,0,0.55);">
+          <img src="/pwa-192x192.png" alt="ASAKA ZIYO" style="width:100%;height:100%;object-fit:cover;display:block;" />
+        </div>
+        <div style="font-size:18px;font-weight:700;letter-spacing:-0.02em;color:#F7F5F0;margin-bottom:4px;">ASAKA ZIYO</div>
+        <div style="font-size:12px;color:#9CAFA7;">Islomiy Raqamli Ekotizim</div>
+        <div id="az-premount-recovery" style="display:none;margin-top:20px;max-width:340px;">
+          <div id="az-premount-msg" style="font-size:12px;color:#E5C88B;margin-bottom:12px;line-height:1.5;">
+            Ilova yuklanishi kutilganidan uzoq davom etmoqda. Qayta urinib ko‘ring.
+          </div>
+          <button
+            type="button"
+            onclick="window.location.reload()"
+            style="padding:9px 18px;border-radius:10px;border:1px solid rgba(16,185,129,0.4);background:#10B981;color:#04120D;font-weight:700;font-size:12px;cursor:pointer;"
+          >
+            Qayta yuklash
+          </button>
+        </div>
+      </div>
+    </div>
+    <script>
+      (function() {
+        var revealRecovery = function(reason) {
+          if (window.__ASAKA_APP_MOUNTED__) return;
+          var box = document.getElementById('az-premount-recovery');
+          var msg = document.getElementById('az-premount-msg');
+          if (box) box.style.display = 'block';
+          if (msg && reason) msg.textContent = reason;
+        };
+        window.setTimeout(function() {
+          revealRecovery('Ilova yuklanishi kutilganidan uzoq davom etdi. Sahifani qayta yuklang.');
+        }, 12000);
+        window.__ASAKA_REVEAL_PREMOUNT_RECOVERY__ = revealRecovery;
+      })();
+    </script>
+    <script
+      type="module"
+      src="/src/main.tsx"
+      onerror="window.__ASAKA_REVEAL_PREMOUNT_RECOVERY__ && window.__ASAKA_REVEAL_PREMOUNT_RECOVERY__('Asosiy skript yuklanmadi. Internet aloqasini tekshirib, qayta yuklang.')"
+    ></script>
+  </body>
+</html>

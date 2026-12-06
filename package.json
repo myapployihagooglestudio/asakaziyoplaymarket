@@ -1,0 +1,52 @@
+{
+  "name": "react-example",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "tsx server.ts",
+    "build": "vite build",
+    "icons:generate": "node scripts/generate-pwa-icons.js",
+    "android:sync": "node scripts/sync-android-assets.cjs",
+    "build:apk": "node scripts/build-android-apk.cjs --apk-only",
+    "build:aab": "node scripts/build-android-apk.cjs",
+    "build:android": "node scripts/build-android-apk.cjs",
+    "build:all": "npm run icons:generate && vite build && node scripts/build-android-apk.cjs --skip-web-build",
+    "start": "tsx server.ts",
+    "preview": "vite preview",
+    "clean": "rm -rf dist server.js",
+    "test": "tsx src/utils/newUzbekAlphabet.test.ts && tsx src/utils/prayerTimeUtils.test.ts && tsx src/utils/smartMosqueDisplay.test.ts && tsx src/utils/databaseService.test.ts && tsx src/utils/quran.test.ts && tsx src/utils/quranAudioSync.test.ts && tsx src/utils/quranQuiz.test.ts && tsx src/utils/extendedModules.test.ts && tsx src/utils/e2eFullSuite.test.ts && node scripts/firebase-audit-test.cjs",
+    "lint": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@google/genai": "^3.0.0",
+    "@supabase/supabase-js": "^2.118.0",
+    "@types/qrcode": "^1.5.6",
+    "@types/three": "^0.187.0",
+    "express": "^4.21.2",
+    "firebase": "^13.2.0",
+    "firebase-admin": "^14.5.0",
+    "i18next": "^26.7.1",
+    "lucide-react": "^0.546.0",
+    "motion": "^12.23.24",
+    "qrcode": "^1.5.4",
+    "react": "^19.0.1",
+    "react-dom": "^19.0.1",
+    "react-i18next": "^17.1.11",
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.3",
+    "@types/express": "^4.17.21",
+    "@types/node": "^22.14.0",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.1.1",
+    "sharp": "^0.35.5",
+    "tailwindcss": "^4.3.3",
+    "tsx": "^4.21.0",
+    "typescript": "^7.0.2",
+    "vite": "^8.3.0",
+    "vite-plugin-pwa": "^2.0.0"
+  }
+}

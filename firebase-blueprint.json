@@ -1,0 +1,1123 @@
+{
+  "entities": {
+    "PrayerSchedule": {
+      "title": "PrayerSchedule",
+      "description": "Daily 8 prayer times schedule for Asaka region",
+      "type": "object",
+      "properties": {
+        "date": { "type": "string" },
+        "formattedDateUz": { "type": "string" },
+        "hijriDate": { "type": "string" },
+        "location": { "type": "string" },
+        "qiblaAngleDeg": { "type": "number" },
+        "timezone": { "type": "string" },
+        "times": { "type": "array" },
+        "isAdministratorPublished": { "type": "boolean" },
+        "publishedBy": { "type": "string" },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["date", "formattedDateUz", "hijriDate", "location", "times"]
+    },
+    "Article": {
+      "title": "Article",
+      "description": "Islamic article and educational publication",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string", "maxLength": 300 },
+        "subtitle": { "type": "string", "maxLength": 500 },
+        "category": { "type": "string" },
+        "author": { "type": "string", "maxLength": 150 },
+        "authorRole": { "type": "string" },
+        "publishedDate": { "type": "string" },
+        "readTimeMinutes": { "type": "number" },
+        "featuredImage": { "type": "string" },
+        "excerpt": { "type": "string", "maxLength": 1000 },
+        "bodyParagraphs": { "type": "array" },
+        "likesCount": { "type": "number" },
+        "rating": { "type": "number" },
+        "ratingsCount": { "type": "number" },
+        "comments": { "type": "array" }
+      },
+      "required": ["id", "title", "category", "author", "excerpt"]
+    },
+    "MediaPost": {
+      "title": "MediaPost",
+      "description": "Islamic video, audio, or photo reel",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string", "maxLength": 300 },
+        "type": { "type": "string", "enum": ["video", "audio", "photo"] },
+        "category": { "type": "string" },
+        "author": { "type": "string" },
+        "publishedDate": { "type": "string" },
+        "mediaUrl": { "type": "string" },
+        "thumbnail": { "type": "string" },
+        "caption": { "type": "string", "maxLength": 1500 },
+        "likesCount": { "type": "number" },
+        "commentsCount": { "type": "number" },
+        "isPublished": { "type": "boolean" },
+        "comments": { "type": "array" }
+      },
+      "required": ["id", "title", "type", "mediaUrl"]
+    },
+    "HadithItem": {
+      "title": "HadithItem",
+      "description": "Authentic Hadith narration with Arabic text and Uzbek translation",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "collection": { "type": "string" },
+        "collectionNameUz": { "type": "string" },
+        "number": { "type": "number" },
+        "chapterUz": { "type": "string" },
+        "narratorUz": { "type": "string" },
+        "textAr": { "type": "string" },
+        "translationUz": { "type": "string" },
+        "grade": { "type": "string" },
+        "reference": { "type": "string" },
+        "keywords": { "type": "array" }
+      },
+      "required": ["id", "collection", "textAr", "translationUz"]
+    },
+    "DhikrItem": {
+      "title": "DhikrItem",
+      "description": "Dhikr, tasbeh, and daily prayer supplication",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "titleUz": { "type": "string" },
+        "category": { "type": "string" },
+        "categoryTitleUz": { "type": "string" },
+        "textAr": { "type": "string" },
+        "transliterationUz": { "type": "string" },
+        "translationUz": { "type": "string" },
+        "targetCount": { "type": "number" },
+        "virtueUz": { "type": "string" },
+        "source": { "type": "string" }
+      },
+      "required": ["id", "titleUz", "textAr", "translationUz", "targetCount"]
+    },
+    "UserInquiry": {
+      "title": "UserInquiry",
+      "description": "User question or inquiry directed to the mosque imam and administration",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userName": { "type": "string", "maxLength": 150 },
+        "userPhone": { "type": "string", "maxLength": 30 },
+        "subject": { "type": "string", "maxLength": 200 },
+        "message": { "type": "string", "maxLength": 2000 },
+        "createdAt": { "type": "string" },
+        "status": { "type": "string", "enum": ["pending", "answered"] },
+        "adminReply": { "type": "string" },
+        "repliedAt": { "type": "string" },
+        "repliedBy": { "type": "string" }
+      },
+      "required": ["id", "userName", "message", "createdAt", "status"]
+    },
+    "NotificationItem": {
+      "title": "NotificationItem",
+      "description": "System or admin push notification",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "body": { "type": "string" },
+        "type": { "type": "string" },
+        "timestamp": { "type": "string" },
+        "isRead": { "type": "boolean" },
+        "link": { "type": "string" }
+      },
+      "required": ["id", "title", "body", "type", "timestamp"]
+    },
+    "ContentDraft": {
+      "title": "ContentDraft",
+      "description": "Moderation draft received from Telegram channels @Asaka_Ziyo and @muhiddinsahhofuz",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "sourceChannel": { "type": "string" },
+        "sourceMessageId": { "type": "number" },
+        "postDate": { "type": "string" },
+        "contentType": { "type": "string", "enum": ["prayer_time", "article", "media", "announcement"] },
+        "title": { "type": "string" },
+        "rawContent": { "type": "string" },
+        "extractedData": { "type": "object" },
+        "status": { "type": "string", "enum": ["pending", "approved", "rejected"] },
+        "moderatorNotes": { "type": "string" },
+        "reviewedBy": { "type": "string" },
+        "reviewedAt": { "type": "string" },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["id", "sourceChannel", "contentType", "title", "rawContent", "status"]
+    },
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Registered administrator document for role verification",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "email": { "type": "string" },
+        "username": { "type": "string" },
+        "displayName": { "type": "string" },
+        "role": { "type": "string", "enum": ["SUPER_ADMIN", "CONTENT_ADMIN", "PRAYER_ADMIN", "EDITOR", "NOTIFICATION_ADMIN", "VIEWER", "superadmin", "admin"] },
+        "isActive": { "type": "boolean" },
+        "createdAt": { "type": "string" },
+        "updatedAt": { "type": "string" },
+        "lastLoginAt": { "type": "string" }
+      },
+      "required": ["email", "role"]
+    },
+    "QuizQuestion": {
+      "title": "QuizQuestion",
+      "description": "Daily verified Islamic quiz question with 4 options and source citations",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "questionUz": { "type": "string" },
+        "optionsUz": { "type": "array" },
+        "correctIndex": { "type": "number" },
+        "explanationUz": { "type": "string" },
+        "source": { "type": "string" },
+        "category": { "type": "string" },
+        "difficulty": { "type": "string", "enum": ["oson", "orta", "murakkab"] },
+        "isApproved": { "type": "boolean" },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["id", "questionUz", "optionsUz", "correctIndex", "explanationUz", "source", "category"]
+    },
+    "QuizAttempt": {
+      "title": "QuizAttempt",
+      "description": "User completion attempt of daily or archived quiz",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "quizDate": { "type": "string" },
+        "score": { "type": "number" },
+        "totalQuestions": { "type": "number" },
+        "completedAt": { "type": "string" },
+        "answers": { "type": "array" },
+        "userIdentifier": { "type": "string" }
+      },
+      "required": ["id", "quizDate", "score", "totalQuestions", "completedAt"]
+    },
+    "UserMessage": {
+      "title": "UserMessage",
+      "description": "Telegram/YouTube-style inbox message from administration or mosque",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "body": { "type": "string" },
+        "senderName": { "type": "string" },
+        "category": { "type": "string" },
+        "imageUrl": { "type": "string" },
+        "linkUrl": { "type": "string" },
+        "isBroadcast": { "type": "boolean" },
+        "targetUserId": { "type": "string" },
+        "createdAt": { "type": "string" },
+        "read": { "type": "boolean" }
+      },
+      "required": ["id", "title", "body", "createdAt"]
+    },
+    "FCMToken": {
+      "title": "FCMToken",
+      "description": "Browser and Android push notification registration token",
+      "type": "object",
+      "properties": {
+        "token": { "type": "string" },
+        "platform": { "type": "string" },
+        "createdAt": { "type": "string" },
+        "lastActiveAt": { "type": "string" },
+        "categories": { "type": "array" }
+      },
+      "required": ["token", "createdAt"]
+    },
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "User profile with display preferences and favorites",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "displayName": { "type": "string", "maxLength": 100 },
+        "locale": { "type": "string" },
+        "theme": { "type": "string" },
+        "createdAt": { "type": "string" },
+        "updatedAt": { "type": "string" },
+        "favorites": { "type": "array" }
+      },
+      "required": ["id", "createdAt"]
+    },
+    "UserActivity": {
+      "title": "UserActivity",
+      "description": "User interaction and engagement telemetry",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "eventType": { "type": "string" },
+        "targetType": { "type": "string" },
+        "targetId": { "type": "string" },
+        "timestamp": { "type": "string" }
+      },
+      "required": ["id", "eventType", "timestamp"]
+    },
+    "AIConversation": {
+      "title": "AIConversation",
+      "description": "Private per-user Islamic AI Assistant conversation history",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "title": { "type": "string", "maxLength": 200 },
+        "locale": { "type": "string" },
+        "messages": { "type": "array" },
+        "createdAt": { "type": "string" },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["id", "userId", "title", "messages", "createdAt", "updatedAt"]
+    },
+    "DailyQuranQuiz": {
+      "title": "DailyQuranQuiz",
+      "description": "Permanent canonical daily 10-ayah audio Quran quiz set archived by date (YYYY-MM-DD)",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "dateStr": { "type": "string" },
+        "reciterId": { "type": "string" },
+        "reciterName": { "type": "string" },
+        "questions": { "type": "array" },
+        "usedAyahKeys": { "type": "array" },
+        "schemaVersion": { "type": "number" },
+        "createdAt": { "type": "string" },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["id", "dateStr", "reciterId", "questions", "createdAt"]
+    },
+    "QuranQuizAttempt": {
+      "title": "QuranQuizAttempt",
+      "description": "User attempt results and retry history for Daily Quran Audio Quiz",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "quizId": { "type": "string" },
+        "dateStr": { "type": "string" },
+        "reciterId": { "type": "string" },
+        "userId": { "type": "string" },
+        "attemptNumber": { "type": "number" },
+        "score": { "type": "number" },
+        "incorrectCount": { "type": "number" },
+        "total": { "type": "number" },
+        "percentage": { "type": "number" },
+        "answers": { "type": "array" },
+        "completedAt": { "type": "string" }
+      },
+      "required": ["id", "quizId", "dateStr", "score", "total", "completedAt"]
+    },
+    "QuranQuizRenderJob": {
+      "title": "QuranQuizRenderJob",
+      "description": "Persistent server-side FFmpeg 1080x1920 MP4 render job state for individual quiz questions (quiz-01.mp4 .. quiz-10.mp4)",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "jobId": { "type": "string" },
+        "questionNumber": { "type": "number" },
+        "partIndex": { "type": "number" },
+        "quizDateStr": { "type": "string" },
+        "reciterId": { "type": "string" },
+        "reciterName": { "type": "string" },
+        "ayahKey": { "type": "string" },
+        "status": { "type": "string", "enum": ["queued", "rendering", "ready", "error"] },
+        "progressPct": { "type": "number" },
+        "stageLabel": { "type": "string" },
+        "error": { "type": "string" },
+        "filename": { "type": "string" },
+        "outputPath": { "type": "string" },
+        "sizeBytes": { "type": "number" },
+        "durationMs": { "type": "number" },
+        "videoCodec": { "type": "string" },
+        "audioCodec": { "type": "string" },
+        "width": { "type": "number" },
+        "height": { "type": "number" },
+        "ftypVerified": { "type": "boolean" },
+        "createdAtMs": { "type": "number" },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["jobId", "questionNumber", "status", "filename", "createdAtMs"]
+    },
+    "UGCReport": {
+      "title": "UGCReport",
+      "description": "User-submitted moderation report for comments or community content",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "contentType": { "type": "string" },
+        "contentId": { "type": "string" },
+        "commentId": { "type": "string" },
+        "authorName": { "type": "string" },
+        "reportedText": { "type": "string", "maxLength": 1000 },
+        "reason": { "type": "string", "maxLength": 200 },
+        "reporterId": { "type": "string" },
+        "status": { "type": "string", "enum": ["pending_review", "reviewed", "resolved", "dismissed"] },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["id", "contentId", "reason", "status", "createdAt"]
+    },
+    "DisplayMonitor": {
+      "title": "DisplayMonitor",
+      "description": "Smart Mosque Display TV/LED monitor registration, pairing state, template, language, and heartbeat telemetry",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "name": { "type": "string", "maxLength": 160 },
+        "mosqueName": { "type": "string", "maxLength": 200 },
+        "locationLabel": { "type": "string", "maxLength": 200 },
+        "scheduleId": { "type": "string", "maxLength": 128 },
+        "pairingCode": { "type": "string", "maxLength": 12 },
+        "status": { "type": "string", "enum": ["active", "disabled", "blocked"] },
+        "language": { "type": "string", "enum": ["uz-Latn", "uz-Cyrl", "uz-Latn-new", "ru", "en"] },
+        "template": { "type": "string", "enum": ["royal_ivory", "emerald_royal", "modern_minimal", "madina_portrait", "sultan_royal", "noor_classic", "midnight_premium", "vision_modern", "islamic_heritage", "masjid_al_nabawi", "masjid_namoz_tablosa_uz_cyrl", "classic_mosque", "premium_emerald", "minimal_modern"] },
+        "settings": { "type": "object" },
+        "tokenHash": { "type": "string", "maxLength": 128 },
+        "lastHeartbeatAt": { "type": "string", "maxLength": 64 },
+        "lastSyncAt": { "type": "string", "maxLength": 64 },
+        "version": { "type": "number" },
+        "createdAt": { "type": "string", "maxLength": 64 },
+        "updatedAt": { "type": "string", "maxLength": 64 }
+      },
+      "required": ["id", "name", "scheduleId", "status", "language", "template", "updatedAt"]
+    },
+    "DisplayConnection": {
+      "title": "DisplayConnection",
+      "description": "Paired Smart Mosque Display TV device connection log and live heartbeat status",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "monitorId": { "type": "string", "maxLength": 128 },
+        "monitorName": { "type": "string", "maxLength": 160 },
+        "pairedAt": { "type": "string", "maxLength": 64 },
+        "lastHeartbeatAt": { "type": "string", "maxLength": 64 },
+        "resolution": { "type": "string", "maxLength": 64 },
+        "status": { "type": "string", "enum": ["connected", "disconnected", "revoked"] }
+      },
+      "required": ["id", "monitorId", "pairedAt", "status"]
+    },
+    "DisplaySchedule": {
+      "title": "DisplaySchedule",
+      "description": "Administrator-verified prayer schedule profile for Smart Mosque Display including Azan, Iqamah, Ishraq, Juma, and validity dates",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "mosqueName": { "type": "string", "maxLength": 200 },
+        "location": { "type": "string", "maxLength": 200 },
+        "timezone": { "type": "string", "maxLength": 64 },
+        "effectiveDate": { "type": "string", "maxLength": 32 },
+        "validUntil": { "type": "string", "maxLength": 32 },
+        "hijriDate": { "type": "string", "maxLength": 120 },
+        "ishraqTime": { "type": "string", "maxLength": 16 },
+        "jumaTime": { "type": "string", "maxLength": 16 },
+        "jumaIqamahTime": { "type": "string", "maxLength": 16 },
+        "isAdministratorPublished": { "type": "boolean" },
+        "times": { "type": "array" },
+        "version": { "type": "number" },
+        "updatedAt": { "type": "string", "maxLength": 64 }
+      },
+      "required": ["id", "mosqueName", "effectiveDate", "validUntil", "times", "updatedAt"]
+    },
+    "DisplayAnnouncement": {
+      "title": "DisplayAnnouncement",
+      "description": "Multilingual Smart Mosque Display ticker announcements and media slides",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "title": { "type": "string", "maxLength": 240 },
+        "body": { "type": "string", "maxLength": 1500 },
+        "priority": { "type": "string", "enum": ["normal", "important", "urgent"] },
+        "mediaUrl": { "type": "string", "maxLength": 1000 },
+        "isActive": { "type": "boolean" },
+        "displayDurationSec": { "type": "number" },
+        "version": { "type": "number" },
+        "updatedAt": { "type": "string", "maxLength": 64 }
+      },
+      "required": ["id", "title", "body", "priority", "isActive", "updatedAt"]
+    },
+    "TelegramUser": {
+      "title": "TelegramUser",
+      "description": "Isolated ASAKA ZIYO Telegram Bot user registration, 5-language preference, and notification flags",
+      "type": "object",
+      "properties": {
+        "telegramId": { "type": "string", "maxLength": 64 },
+        "username": { "type": "string", "maxLength": 128 },
+        "firstName": { "type": "string", "maxLength": 128 },
+        "lastName": { "type": "string", "maxLength": 128 },
+        "telegramFirstName": { "type": "string", "maxLength": 128 },
+        "telegramLastName": { "type": "string", "maxLength": 128 },
+        "registeredFirstName": { "type": "string", "maxLength": 80 },
+        "registeredLastName": { "type": "string", "maxLength": 80 },
+        "fullName": { "type": "string", "maxLength": 165 },
+        "registrationStatus": { "type": "string", "enum": ["pending", "registered"] },
+        "profileCompleted": { "type": "boolean" },
+        "profileRegisteredAt": { "type": "string", "maxLength": 64 },
+        "profileUpdatedAt": { "type": "string", "maxLength": 64 },
+        "language": { "type": "string", "enum": ["uz-Latn", "uz-Cyrl", "uz-Latn-new", "ru", "en"] },
+        "languageSelectedManually": { "type": "boolean" },
+        "prayerNotificationsEnabled": { "type": "boolean" },
+        "dailyWisdomEnabled": { "type": "boolean" },
+        "announcementsEnabled": { "type": "boolean" },
+        "notificationPreferences": { "type": "object" },
+        "notificationHistory": { "type": "array" },
+        "lastNotifiedApkVersion": { "type": "string", "maxLength": 32 },
+        "isBlocked": { "type": "boolean" },
+        "onboardingCompleted": { "type": "boolean" },
+        "stoppedByUser": { "type": "boolean" },
+        "createdAt": { "type": "string", "maxLength": 64 },
+        "updatedAt": { "type": "string", "maxLength": 64 },
+        "lastActiveAt": { "type": "string", "maxLength": 64 },
+        "interactionCount": { "type": "number" }
+      },
+      "required": ["telegramId", "language", "prayerNotificationsEnabled", "dailyWisdomEnabled", "isBlocked", "createdAt", "updatedAt"]
+    },
+    "TelegramHifzProfile": {
+      "title": "TelegramHifzProfile",
+      "description": "Isolated ASAKA ZIYO HIFZ Quran memorization, spaced-repetition review, and lifelong 30-juz maintenance profile per Telegram user",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 80 },
+        "telegramId": { "type": "string", "maxLength": 64 },
+        "startSurahNumber": { "type": "number" },
+        "startDirection": { "type": "string", "enum": ["juz_amma_first", "beginning_first", "custom"] },
+        "dailyNewAyahsGoal": { "type": "number" },
+        "dailyReviewMinutesGoal": { "type": "number" },
+        "preferredReciterId": { "type": "string", "maxLength": 64 },
+        "surahs": { "type": "object" },
+        "difficultAyahs": { "type": "array" },
+        "reviewHistory": { "type": "array" },
+        "currentDailyPlan": { "type": "object" },
+        "reminders": { "type": "object" },
+        "lifelong": { "type": "object" },
+        "streakDays": { "type": "number" },
+        "longestStreakDays": { "type": "number" },
+        "weeklyGoalAyahs": { "type": "number" },
+        "achievements": { "type": "array" },
+        "createdAt": { "type": "string", "maxLength": 64 },
+        "updatedAt": { "type": "string", "maxLength": 64 }
+      },
+      "required": ["telegramId", "dailyNewAyahsGoal", "startDirection", "createdAt", "updatedAt"]
+    },
+    "TelegramBotSettings": {
+      "title": "TelegramBotSettings",
+      "description": "Isolated global runtime settings and AI configuration for ASAKA ZIYO Telegram Super Platform",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 64 },
+        "defaultLanguage": { "type": "string", "enum": ["uz-Latn", "uz-Cyrl", "uz-Latn-new", "ru", "en"] },
+        "maintenanceMode": { "type": "boolean" },
+        "premiumEmojiEnabled": { "type": "boolean" },
+        "premiumKeyboardIconsEnabled": { "type": "boolean" },
+        "premiumEmojiEligibilityVerified": { "type": "boolean" },
+        "buttonStylesEnabled": { "type": "boolean" },
+        "richMessagesEnabled": { "type": "boolean" },
+        "htmlWidgetsEnabled": { "type": "boolean" },
+        "aiStreamingDraftsEnabled": { "type": "boolean" },
+        "buttonStyleOverrides": { "type": "object" },
+        "richMessageTemplates": { "type": "object" },
+        "quranAudioFileIdCache": { "type": "object" },
+        "quranAudioImportLogs": { "type": "array" },
+        "notificationDispatchLog": { "type": "array" },
+        "miniAppEnabled": { "type": "boolean" },
+        "aiAssistantEnabled": { "type": "boolean" },
+        "aiPrimaryModel": { "type": "string", "maxLength": 128 },
+        "aiFallbackModel": { "type": "string", "maxLength": 128 },
+        "aiAutoFallbackEnabled": { "type": "boolean" },
+        "aiVoiceReplyEnabled": { "type": "boolean" },
+        "aiDailyBudgetTokens": { "type": "number" },
+        "aiMaxRequestsPerUserPerDay": { "type": "number" },
+        "updatedAt": { "type": "string", "maxLength": 64 },
+        "updatedBy": { "type": "string", "maxLength": 128 }
+      },
+      "required": ["id", "defaultLanguage", "maintenanceMode", "premiumEmojiEnabled", "updatedAt"]
+    },
+    "TelegramChannel": {
+      "title": "TelegramChannel",
+      "description": "Registered Telegram channels managed by ASAKA ZIYO Telegram Platform",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "username": { "type": "string", "maxLength": 128 },
+        "chatId": { "type": "string", "maxLength": 64 },
+        "title": { "type": "string", "maxLength": 200 },
+        "isPrimary": { "type": "boolean" },
+        "isActive": { "type": "boolean" },
+        "autoPublishPrayerTimes": { "type": "boolean" },
+        "autoPublishAnnouncements": { "type": "boolean" },
+        "language": { "type": "string", "enum": ["uz-Latn", "uz-Cyrl", "uz-Latn-new", "ru", "en"] },
+        "createdAt": { "type": "string", "maxLength": 64 },
+        "updatedAt": { "type": "string", "maxLength": 64 }
+      },
+      "required": ["id", "username", "title", "isActive", "language", "updatedAt"]
+    },
+    "TelegramAdmin": {
+      "title": "TelegramAdmin",
+      "description": "Telegram-scoped operator RBAC record",
+      "type": "object",
+      "properties": {
+        "telegramId": { "type": "string", "maxLength": 64 },
+        "displayName": { "type": "string", "maxLength": 160 },
+        "role": { "type": "string", "enum": ["owner", "admin", "editor", "moderator", "content_manager", "support_manager", "analyst"] },
+        "isActive": { "type": "boolean" },
+        "permissions": { "type": "array", "items": { "type": "string" } },
+        "createdAt": { "type": "string", "maxLength": 64 },
+        "updatedAt": { "type": "string", "maxLength": 64 }
+      },
+      "required": ["telegramId", "role", "isActive", "updatedAt"]
+    },
+    "TelegramPublication": {
+      "title": "TelegramPublication",
+      "description": "Isolated publication history for Telegram channel dispatches",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "channelId": { "type": "string", "maxLength": 128 },
+        "channelUsername": { "type": "string", "maxLength": 128 },
+        "category": { "type": "string", "enum": ["prayer_times", "announcement", "wisdom", "news", "hadith", "ayah", "media", "manual"] },
+        "language": { "type": "string", "enum": ["uz-Latn", "uz-Cyrl", "uz-Latn-new", "ru", "en"] },
+        "textPreview": { "type": "string", "maxLength": 1000 },
+        "status": { "type": "string", "enum": ["queued", "scheduled", "sent", "failed"] },
+        "telegramMessageId": { "type": "number" },
+        "idempotencyKey": { "type": "string", "maxLength": 160 },
+        "createdBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "maxLength": 64 },
+        "sentAt": { "type": "string", "maxLength": 64 },
+        "errorMessage": { "type": "string", "maxLength": 500 }
+      },
+      "required": ["id", "channelId", "category", "language", "status", "createdAt"]
+    },
+    "TelegramAuditLog": {
+      "title": "TelegramAuditLog",
+      "description": "Security and administrative audit trail scoped exclusively to Telegram Platform",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "actorTelegramId": { "type": "string", "maxLength": 64 },
+        "actorRole": { "type": "string", "enum": ["owner", "admin", "editor", "moderator", "content_manager", "support_manager", "analyst", "user", "system"] },
+        "action": { "type": "string", "maxLength": 160 },
+        "targetType": { "type": "string", "maxLength": 64 },
+        "targetId": { "type": "string", "maxLength": 128 },
+        "metadata": { "type": "object" },
+        "createdAt": { "type": "string", "maxLength": 64 }
+      },
+      "required": ["id", "actorTelegramId", "actorRole", "action", "targetType", "createdAt"]
+    },
+    "TelegramCustomEmoji": {
+      "title": "TelegramCustomEmoji",
+      "description": "Centralized ASAKA ZIYO 100% Premium Custom Emoji Registry entry with verified numeric ID, semantic purpose, usage map, and audit metadata",
+      "type": "object",
+      "properties": {
+        "key": { "type": "string", "maxLength": 128 },
+        "category": {
+          "type": "string",
+          "enum": [
+            "brand", "navigation", "prayer", "content", "ai", "profile", "admin", "language",
+            "settings", "status", "channel", "calendar", "home", "quran", "quran_mp3", "hifz",
+            "hadith", "dhikr", "dua", "ai_assistant", "community", "favorites", "notifications",
+            "back", "next", "previous", "play", "pause", "success", "warning", "error",
+            "loading", "statistics", "support"
+          ]
+        },
+        "unicodeFallback": { "type": "string", "maxLength": 16 },
+        "customEmojiId": { "type": "string", "maxLength": 64 },
+        "semanticPurpose": { "type": "string", "maxLength": 240 },
+        "usedIn": { "type": "array" },
+        "isCustomAdminSlot": { "type": "boolean" },
+        "enabled": { "type": "boolean" },
+        "verified": { "type": "boolean" },
+        "verifiedAt": { "type": "string", "maxLength": 64 },
+        "stickerSetName": { "type": "string", "maxLength": 128 },
+        "supportsKeyboardIcon": { "type": "boolean" },
+        "description": { "type": "string", "maxLength": 240 },
+        "createdAt": { "type": "string", "maxLength": 64 },
+        "updatedBy": { "type": "string", "maxLength": 128 },
+        "updatedAt": { "type": "string", "maxLength": 64 }
+      },
+      "required": ["key", "category", "unicodeFallback", "verified", "supportsKeyboardIcon", "updatedAt"]
+    },
+    "TelegramBroadcast": {
+      "title": "TelegramBroadcast",
+      "description": "Isolated broadcast campaign with segmentation, pause/resume queue state, and per-language metrics",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "title": { "type": "string", "maxLength": 200 },
+        "mediaType": { "type": "string", "enum": ["text", "html", "photo", "video", "audio", "voice", "document", "animation", "sequence"] },
+        "segment": { "type": "string", "maxLength": 64 },
+        "status": { "type": "string", "enum": ["draft", "scheduled", "running", "paused", "completed", "cancelled", "failed"] },
+        "createdBy": { "type": "string", "maxLength": 64 },
+        "createdAt": { "type": "string", "maxLength": 64 },
+        "updatedAt": { "type": "string", "maxLength": 64 }
+      },
+      "required": ["id", "title", "mediaType", "segment", "status", "createdAt", "updatedAt"]
+    },
+    "TelegramSupportTicket": {
+      "title": "TelegramSupportTicket",
+      "description": "Two-way confidential user support ticket and Imam inquiry relay",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "userId": { "type": "string", "maxLength": 64 },
+        "category": { "type": "string", "enum": ["imam_question", "mosque_service", "technical", "suggestion", "prayer_issue", "other"] },
+        "priority": { "type": "string", "enum": ["normal", "high", "urgent"] },
+        "status": { "type": "string", "enum": ["new", "in_progress", "answered", "closed"] },
+        "createdAt": { "type": "string", "maxLength": 64 },
+        "updatedAt": { "type": "string", "maxLength": 64 }
+      },
+      "required": ["id", "userId", "category", "priority", "status", "createdAt", "updatedAt"]
+    },
+    "TelegramContentDraft": {
+      "title": "TelegramContentDraft",
+      "description": "Content Studio drafts and scheduled channel/bot publications",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "type": { "type": "string", "enum": ["article", "news", "hadith", "ayah", "dhikr", "dua", "announcement", "media", "event"] },
+        "status": { "type": "string", "enum": ["draft", "review", "approved", "scheduled", "published", "archived"] },
+        "title": { "type": "string", "maxLength": 300 },
+        "createdBy": { "type": "string", "maxLength": 64 },
+        "createdAt": { "type": "string", "maxLength": 64 },
+        "updatedAt": { "type": "string", "maxLength": 64 }
+      },
+      "required": ["id", "type", "status", "title", "createdAt", "updatedAt"]
+    },
+    "TelegramUserEngagement": {
+      "title": "TelegramUserEngagement",
+      "description": "Per-user isolated bookmarks, Khatm plan, Tasbeh goals, Academy lessons, and AI memory",
+      "type": "object",
+      "properties": {
+        "telegramId": { "type": "string", "maxLength": 64 },
+        "updatedAt": { "type": "string", "maxLength": 64 }
+      },
+      "required": ["telegramId", "updatedAt"]
+    },
+    "TelegramAiLog": {
+      "title": "TelegramAiLog",
+      "description": "AI request telemetry, model probe tracking, latency, token estimation, and error auditing",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "telegramId": { "type": "string", "maxLength": 64 },
+        "modelRequested": { "type": "string", "maxLength": 128 },
+        "ok": { "type": "boolean" },
+        "createdAt": { "type": "string", "maxLength": 64 }
+      },
+      "required": ["id", "telegramId", "modelRequested", "ok", "createdAt"]
+    },
+    "TelegramQuizAttempt": {
+      "title": "TelegramQuizAttempt",
+      "description": "Telegram Islamic quiz attempts and leaderboard scores",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "telegramId": { "type": "string", "maxLength": 64 },
+        "score": { "type": "number" },
+        "total": { "type": "number" },
+        "createdAt": { "type": "string", "maxLength": 64 }
+      },
+      "required": ["id", "telegramId", "score", "total", "createdAt"]
+    },
+    "AppRelease": {
+      "title": "AppRelease",
+      "description": "Central verified Android APK/AAB release metadata shared across Web App, Android app, and Telegram Bot",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "platform": { "type": "string", "enum": ["android", "ios", "pwa"] },
+        "appName": { "type": "string", "maxLength": 120 },
+        "packageId": { "type": "string", "maxLength": 128 },
+        "versionName": { "type": "string", "maxLength": 32 },
+        "versionCode": { "type": "number" },
+        "status": { "type": "string", "enum": ["draft", "published", "archived"] },
+        "signed": { "type": "boolean" },
+        "apksignerVerified": { "type": "boolean" },
+        "apkFilename": { "type": "string", "maxLength": 160 },
+        "aabFilename": { "type": "string", "maxLength": 160 },
+        "apkDownloadUrl": { "type": "string", "maxLength": 1000 },
+        "aabDownloadUrl": { "type": "string", "maxLength": 1000 },
+        "githubReleaseUrl": { "type": "string", "maxLength": 1000 },
+        "githubTag": { "type": "string", "maxLength": 64 },
+        "apkSizeBytes": { "type": "number" },
+        "aabSizeBytes": { "type": "number" },
+        "sha256Checksum": { "type": "string", "maxLength": 128 },
+        "aabSha256Checksum": { "type": "string", "maxLength": 128 },
+        "signingCertSha256": { "type": "string", "maxLength": 128 },
+        "minSdk": { "type": "number" },
+        "targetSdk": { "type": "number" },
+        "releaseNotesUz": { "type": "string", "maxLength": 4000 },
+        "releaseDate": { "type": "string", "maxLength": 64 },
+        "downloadCount": { "type": "number" },
+        "publishedBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "maxLength": 64 },
+        "updatedAt": { "type": "string", "maxLength": 64 }
+      },
+      "required": ["id", "platform", "packageId", "versionName", "versionCode", "status", "updatedAt"]
+    },
+    "SyncOutboxEvent": {
+      "title": "SyncOutboxEvent",
+      "description": "Transactional outbox event for real-time Web App to Telegram Bot synchronization with idempotency, retries, and DLQ",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "eventType": { "type": "string", "maxLength": 64 },
+        "entityType": { "type": "string", "enum": ["article", "news", "announcement", "hadith", "dhikr", "audio", "video", "prayer_schedule", "quiz", "course", "app_release"] },
+        "entityId": { "type": "string", "maxLength": 128 },
+        "action": { "type": "string", "enum": ["created", "updated", "published", "archived", "restored"] },
+        "version": { "type": "number" },
+        "idempotencyKey": { "type": "string", "maxLength": 200 },
+        "contentHash": { "type": "string", "maxLength": 128 },
+        "status": { "type": "string", "enum": ["pending", "processing", "completed", "failed", "dead_letter"] },
+        "attempts": { "type": "number" },
+        "maxAttempts": { "type": "number" },
+        "lastError": { "type": "string", "maxLength": 1000 },
+        "createdAt": { "type": "string", "maxLength": 64 },
+        "updatedAt": { "type": "string", "maxLength": 64 }
+      },
+      "required": ["id", "entityType", "entityId", "action", "idempotencyKey", "status", "createdAt", "updatedAt"]
+    },
+    "SyncAuditLog": {
+      "title": "SyncAuditLog",
+      "description": "Append-only delivery and synchronization audit log for Web App to Telegram Bot events",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "eventId": { "type": "string", "maxLength": 128 },
+        "entityType": { "type": "string", "maxLength": 64 },
+        "entityId": { "type": "string", "maxLength": 128 },
+        "status": { "type": "string", "maxLength": 32 },
+        "recipientsNotified": { "type": "number" },
+        "deduplicated": { "type": "boolean" },
+        "error": { "type": "string", "maxLength": 1000 },
+        "timestamp": { "type": "string", "maxLength": 64 }
+      },
+      "required": ["id", "eventId", "entityType", "status", "timestamp"]
+    }
+  },
+  "firestore": {
+    "/schedules/{scheduleId}": {
+      "schema": "PrayerSchedule",
+      "description": "Daily and monthly prayer times schedules for Asaka region"
+    },
+    "/articles/{articleId}": {
+      "schema": "Article",
+      "description": "Islamic educational articles and guides"
+    },
+    "/mediaPosts/{mediaId}": {
+      "schema": "MediaPost",
+      "description": "Short video reels, sermons, and audio qiroat"
+    },
+    "/hadiths/{hadithId}": {
+      "schema": "HadithItem",
+      "description": "Authentic Hadith collection from Bukhari, Muslim, and Tirmidhi"
+    },
+    "/dhikrs/{dhikrId}": {
+      "schema": "DhikrItem",
+      "description": "Daily morning, evening, and prayer dhikrs"
+    },
+    "/inquiries/{inquiryId}": {
+      "schema": "UserInquiry",
+      "description": "User questions and imam responses"
+    },
+    "/notifications/{notificationId}": {
+      "schema": "NotificationItem",
+      "description": "Push announcements and azan alerts"
+    },
+    "/drafts/{draftId}": {
+      "schema": "ContentDraft",
+      "description": "Incoming Telegram post drafts for moderation"
+    },
+    "/admins/{adminId}": {
+      "schema": "AdminUser",
+      "description": "Trusted administrator profiles"
+    },
+    "/dailyContent/{bundleId}": {
+      "schema": "DailyIslamicBundle",
+      "description": "Daily verified Ayah, Hadith, and Dhikr bundles"
+    },
+    "/news/{newsId}": {
+      "schema": "NewsItem",
+      "description": "Mosque and community verified news"
+    },
+    "/announcements/{announcementId}": {
+      "schema": "AnnouncementItem",
+      "description": "Juma and community announcements"
+    },
+    "/auditLogs/{logId}": {
+      "schema": "AuditLogEntry",
+      "description": "Administrative actions audit log"
+    },
+    "/quizQuestions/{questionId}": {
+      "schema": "QuizQuestion",
+      "description": "Islamic quiz question bank"
+    },
+    "/dailyQuizzes/{quizDate}": {
+      "schema": "DailyQuiz",
+      "description": "Persisted 10-question daily quiz sets and archive"
+    },
+    "/quizAttempts/{attemptId}": {
+      "schema": "QuizAttempt",
+      "description": "Quiz completion and scores"
+    },
+    "/messages/{messageId}": {
+      "schema": "UserMessage",
+      "description": "Telegram/YouTube-style notifications and inbox messages"
+    },
+    "/fcmTokens/{tokenId}": {
+      "schema": "FCMToken",
+      "description": "Push notification device tokens"
+    },
+    "/users/{userId}": {
+      "schema": "UserProfile",
+      "description": "User profiles and favorites"
+    },
+    "/userActivities/{activityId}": {
+      "schema": "UserActivity",
+      "description": "Aggregated anonymous app engagement metrics"
+    },
+    "/aiConversations/{conversationId}": {
+      "schema": "AIConversation",
+      "description": "Private user conversations with ASAKA ZIYO Gemini AI Assistant"
+    },
+    "/dailyQuranQuizzes/{quizId}": {
+      "schema": "DailyQuranQuiz",
+      "description": "Permanent canonical daily 10-ayah audio Quran quiz archive"
+    },
+    "/quranQuizAttempts/{attemptId}": {
+      "schema": "QuranQuizAttempt",
+      "description": "Completed attempt scores and answers for Daily Quran Audio Quiz"
+    },
+    "/quranQuizRenderJobs/{jobId}": {
+      "schema": "QuranQuizRenderJob",
+      "description": "Persistent server-side FFmpeg render jobs for individual quiz MP4 videos"
+    },
+    "/ugcReports/{reportId}": {
+      "schema": "UGCReport",
+      "description": "User moderation reports for comments and user-generated content"
+    },
+    "/displayMonitors/{monitorId}": {
+      "schema": "DisplayMonitor",
+      "description": "Registered Smart Mosque Display TV/LED monitors (admin-only reads and writes)"
+    },
+    "/displayConnections/{connectionId}": {
+      "schema": "DisplayConnection",
+      "description": "Active and historical paired Smart Mosque Display device sessions"
+    },
+    "/displaySchedules/{scheduleId}": {
+      "schema": "DisplaySchedule",
+      "description": "Administrator-verified Smart Mosque Display prayer schedules with Ishraq, Juma, and validity dates"
+    },
+    "/displayAnnouncements/{announcementId}": {
+      "schema": "DisplayAnnouncement",
+      "description": "Admin-managed multilingual announcements and slides for Smart Mosque Display monitors"
+    },
+    "/telegramUsers/{userId}": {
+      "schema": "TelegramUser",
+      "description": "Isolated ASAKA ZIYO Telegram Bot users (admin/server-only access)"
+    },
+    "/telegramSettings/{settingId}": {
+      "schema": "TelegramBotSettings",
+      "description": "Isolated ASAKA ZIYO Telegram Platform runtime configuration (admin/server-only access)"
+    },
+    "/telegramChannels/{channelId}": {
+      "schema": "TelegramChannel",
+      "description": "Isolated Telegram channel registry (@Asaka_Ziyo, @muhiddinsahhofuz)"
+    },
+    "/telegramAdmins/{adminId}": {
+      "schema": "TelegramAdmin",
+      "description": "Isolated Telegram Platform operator RBAC assignments (superadmin/server-only)"
+    },
+    "/telegramPublications/{publicationId}": {
+      "schema": "TelegramPublication",
+      "description": "Isolated Telegram channel publication dispatch history"
+    },
+    "/telegramAuditLogs/{logId}": {
+      "schema": "TelegramAuditLog",
+      "description": "Isolated Telegram Platform security and operational audit trail"
+    },
+    "/telegramCustomEmojis/{emojiId}": {
+      "schema": "TelegramCustomEmoji",
+      "description": "Centralized Telegram Premium Custom Emoji Registry (verified IDs + Unicode fallbacks)"
+    },
+    "/telegramBroadcasts/{broadcastId}": {
+      "schema": "TelegramBroadcast",
+      "description": "Isolated Telegram broadcast campaigns with queue progress and per-language metrics"
+    },
+    "/telegramSupportTickets/{ticketId}": {
+      "schema": "TelegramSupportTicket",
+      "description": "Isolated two-way Telegram Support & Imam ticket threads"
+    },
+    "/telegramContentDrafts/{draftId}": {
+      "schema": "TelegramContentDraft",
+      "description": "Isolated Telegram Content Studio drafts and scheduled posts"
+    },
+    "/telegramUserEngagement/{userId}": {
+      "schema": "TelegramUserEngagement",
+      "description": "Isolated per-user Telegram Quran bookmarks, Khatm plan, Tasbeh goals, and AI memory"
+    },
+    "/telegramAiLogs/{logId}": {
+      "schema": "TelegramAiLog",
+      "description": "Isolated Telegram AI request telemetry and error tracking logs"
+    },
+    "/telegramQuizAttempts/{attemptId}": {
+      "schema": "TelegramQuizAttempt",
+      "description": "Isolated Telegram Islamic quiz attempt records and leaderboard stats"
+    },
+    "/telegramHifzProfiles/{hifzId}": {
+      "schema": "TelegramHifzProfile",
+      "description": "Isolated ASAKA ZIYO HIFZ Quran memorization, spaced repetition, and lifelong 30-juz maintenance profiles (admin/server-only)"
+    },
+    "/app_releases/{releaseId}": {
+      "schema": "AppRelease",
+      "description": "Central verified Android APK/AAB release metadata shared across Web App, Android app, and Telegram Bot"
+    },
+    "/sync_outbox/{eventId}": {
+      "schema": "SyncOutboxEvent",
+      "description": "Durable transactional outbox queue for real-time Web App to Telegram Bot synchronization (admin/server-only)"
+    },
+    "/sync_audit_logs/{logId}": {
+      "schema": "SyncAuditLog",
+      "description": "Append-only synchronization and notification audit log (admin/server-only)"
+    },
+    "/scholars/{scholarId}": {
+      "schema": "ScholarProfile",
+      "description": "Verified Islamic scholars, biographies, books, audio series, and quotes"
+    },
+    "/mosques/{mosqueId}": {
+      "schema": "MosqueDirectoryItem",
+      "description": "Official Asaka & Andijan mosque directory with coordinates, imam details, and facilities"
+    },
+    "/quranAcademyProgress/{progressId}": {
+      "schema": "QuranAcademyProgress",
+      "description": "Per-user Quran Academy learning progress (Arabic alphabet, Makharij, Tajweed, Muallimi Soniy, Kids)"
+    },
+    "/istiqomatLogs/{logId}": {
+      "schema": "IstiqomatLog",
+      "description": "Per-user Hifz memorization, 1/3/7/16/35-day Muroja'a queue, and daily Istiqomat habit logs"
+    },
+    "/app_config/{configId}": {
+      "schema": "PremiumEmojisConfig",
+      "description": "Unified ASAKA ZIYO Premium Custom Emoji registry (app_config/premium_emojis) shared by Telegram Bot, Web App, and Admin Panel"
+    },
+    "/appConfig/{configId}": {
+      "schema": "AppConfigEmojiRegistry",
+      "description": "Backward-compatible unified appConfig/emojiRegistry catalog synchronized atomically with app_config/premium_emojis"
+    },
+    "/asakaManualArchives/{archiveId}": {
+      "schema": "PrayerSchedule",
+      "description": "Strictly isolated Asaka MANUAL_ADMIN version snapshots, future date schedules, and rollback history (never written by AUTO jobs)"
+    },
+    "/globalPrayerConfigs/{configId}": {
+      "schema": "PrayerSchedule",
+      "description": "Strictly isolated Global AUTO prayer calculation preferences, custom global cities, and Uzbekistan 14-region official verification reports"
+    },
+    "/userLocationPrefs/{prefId}": {
+      "schema": "UserProfile",
+      "description": "Cross-platform per-user selected city, district, and calculation preference synced across Web, Android, and Telegram"
+    },
+    "/qariProfiles/{qariId}": {
+      "schema": "UserProfile",
+      "description": "Admin-managed persistent Quran reciter profiles with verified metadata and published surah counters"
+    },
+    "/quranAudioFiles/{audioId}": {
+      "schema": "MediaPost",
+      "description": "Persistent 114-surah audio metadata with SHA-256 checksums and DRAFT/VERIFIED/PUBLISHED gating"
+    },
+    "/quranPlaylists/{playlistId}": {
+      "schema": "UserProfile",
+      "description": "Official admin and personal user Quran playlists synced across Web, Android, and Telegram"
+    },
+    "/userQuranProfiles/{userId}": {
+      "schema": "UserProfile",
+      "description": "Cross-platform user Mushaf reading progress, notes, bookmarks, Hifz ranges, Tajweed lessons, and certificates"
+    },
+    "/subscriptionPlans/{planId}": {
+      "schema": "AppRelease",
+      "description": "Admin-configurable Free and Premium 1m/3m/6m subscription plans and dynamic pricing"
+    },
+    "/subscriptionConfig/{configId}": {
+      "schema": "AppRelease",
+      "description": "Admin-managed manual card payment display settings and gateway flags"
+    },
+    "/paymentOrders/{orderId}": {
+      "schema": "UserInquiry",
+      "description": "Manual card payment orders with PENDING/APPROVED/REJECTED lifecycle (never stores PIN/CVV/OTP)"
+    },
+    "/userSubscriptions/{userId}": {
+      "schema": "UserProfile",
+      "description": "Server-verified user subscription statuses (FREE, PENDING, ACTIVE, EXPIRED, CANCELLED, SUSPENDED, GIFTED)"
+    },
+    "/editorial_articles/{docId}": {
+      "schema": "Article",
+      "description": "Administrator-published rich editorial articles synchronized between Web App, PWA, Telegram Mini App, and Bot"
+    },
+    "/editorial_news/{docId}": {
+      "schema": "Article",
+      "description": "Administrator-published editorial news items"
+    },
+    "/editorial_audio/{docId}": {
+      "schema": "MediaPost",
+      "description": "Administrator-published audio lectures, khutbahs, and recitations"
+    },
+    "/editorial_reels/{docId}": {
+      "schema": "MediaPost",
+      "description": "Administrator-published short vertical video reels and sermons"
+    },
+    "/editorial_galleries/{docId}": {
+      "schema": "MediaPost",
+      "description": "Administrator-published photo galleries and visual media posts"
+    },
+    "/editorial_announcements/{docId}": {
+      "schema": "Article",
+      "description": "Administrator-published official mosque and portal announcements"
+    },
+    "/editorial_events/{docId}": {
+      "schema": "Article",
+      "description": "Administrator-published community events and schedules"
+    },
+    "/editorial_media_library/{docId}": {
+      "schema": "MediaPost",
+      "description": "Administrator-uploaded media asset metadata (Storage/uploads URLs, MIME, dimensions; never raw binary)"
+    },
+    "/editorial_categories/{docId}": {
+      "schema": "Article",
+      "description": "Editorial portal category taxonomy"
+    },
+    "/editorial_authors/{docId}": {
+      "schema": "UserProfile",
+      "description": "Verified editorial authors and editorial board profiles"
+    },
+    "/editorial_social_posts/{docId}": {
+      "schema": "MediaPost",
+      "description": "Admin-managed Facebook, Instagram, YouTube, Reels, Shorts, and direct uploaded Media Posts Center records"
+    },
+    "/unified_users/{docId}": {
+      "schema": "UserProfile",
+      "description": "Permanent unified ASAKA ZIYO user profiles keyed by Telegram user ID (zero duplicates across platforms)"
+    },
+    "/unified_employees/{docId}": {
+      "schema": "AdminUser",
+      "description": "Permanent unified ASAKA ZIYO employee profiles with RBAC roles and salted password hashes"
+    },
+    "/auth_sessions/{docId}": {
+      "schema": "UserProfile",
+      "description": "Server-managed access/refresh token sessions with revocation and active device tracking"
+    },
+    "/telegram_auth_tokens/{docId}": {
+      "schema": "UserProfile",
+      "description": "Short-lived cryptographically random single-use Telegram login tokens with replay protection"
+    },
+    "/auth_audit_logs/{docId}": {
+      "schema": "NotificationItem",
+      "description": "Immutable authentication, session revocation, RBAC change, and brand intro audit logs"
+    }
+  }
+}
+

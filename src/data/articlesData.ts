@@ -1,0 +1,133 @@
+import { Article } from '../types';
+
+export const EDITORIAL_ARTICLES: Article[] = [
+  {
+    id: 'art-1',
+    title: 'Qurʼon qiroati va tadabbur odoblari: Qalbni nurlantiruvchi amallar',
+    subtitle: 'Kalomullohni shunchaki til bilan emas, butun vujud va tafakkur bilan oʻqishning ruhiy sirlari',
+    category: 'Axloq',
+    author: 'Abdulloh domla Oʻrinboyev',
+    authorRole: 'Islomshunos, Imom-xatib',
+    publishedDate: '1-Noyabr, 2026',
+    readTimeMinutes: 6,
+    featuredImage: '/images/quran_illumination_art_1793634658336.jpg',
+    isFeatured: true,
+    excerpt: 'Qurʼoni Karim — bashariyat uchun hidoyat, shifo va najot manbaidir. Uni oʻqish va tadabbur qilish orqali inson qalbi xotirjamlik topadi.',
+    keyQuote: '«Qurʼonni tartil bilan, dona-dona va tushunib oʻqing. Zero, qalb undan quvvat oladi».',
+    bodyParagraphs: [
+      'Alloh taoloning Kalomi boʻlmish Qurʼoni Karim bandalarga nozil qilingan eng ulugʻ ilohiy dasturdir. Har bir moʻmin uchun ushbu kitobni tilovati va uning maʼnolariga chuqur nazar solish qalb xotirjamligining asosiy sababidir.',
+      'Ulamolarimiz bayon qilganlaridek, Qurʼon tilovat qilishning zohiriy va botiniy odoblari mavjud. Zohiriy odoblarga tahoratli boʻlish, pokiza kiyimda, qiblaga yuzlanib, xushuʼ ila oʻtirish kirsa; botiniy odoblarga qalbni dunyoviy gʻalvalardan forigʻ qilish va har bir oyat xitobini aynan oʻziga tegishli deb qabul qilish xosdir.',
+      'Imom Gʻazzoliy rahmatullohi alayh «Ihyou ulumid-din» asarida taʼkidlaydilar: «Qurʼon tilovat qiluvchi kishi oyatlardagi vaʼd va vaʼiyd, jannat va doʻzax sifatlaridan ibratlanishi lozim. Rahm oyatlarini oʻqiganda umidvor boʻlib duo qilishi, azob oyatlariga yetganda esa Allohdan panoh soʻrashi mustahabdir».',
+      'Asaka ahli azaldan qiroat va ilmga oshno boʻlib kelgan. Xonadonlarimizda Qurʼon sadosining jaranglab turishi butun xonadonimiz va yurtimizga ilohiy baraka olib keladi.',
+    ],
+    translations: {
+      'uz-Cyrl': {
+        status: 'PUBLISHED',
+        title: 'Қуръон қироати ва тадаббур одоблари: Қалбни нурлантирувчи амаллар',
+        subtitle: 'Каломуллоҳни шунчаки тил билан эмас, бутун вужуд ва тафаккур билан ўқишнинг руҳий сирлари',
+        excerpt: 'Қуръони Карим — башарият учун ҳидоят, шифо ва нажот манбаидир. Уни ўқиш ва тадаббур қилиш орқали инсон қалби хотиржамлик топади.',
+        bodyParagraphs: [
+          'Аллоҳ таолонинг Каломи бўлмиш Қуръони Карим бандаларга нозил қилинган энг улуғ илоҳий дастурдир. Ҳар бир мўмин учун ушбу китобни тиловати ва унинг маъноларига чуқур назар солиш қалб хотиржамлигининг асосий сабабидир.',
+          'Уламоларимиз баён қилганларидек, Қуръон тиловат қилишнинг зоҳирий ва ботиний одоблари мавжуд.',
+          'Асака аҳли азалдан қироат ва илмга ошно бўлиб келган.',
+        ],
+      },
+      ru: {
+        status: 'PUBLISHED',
+        title: 'Этика чтения Корана и глубокого размышления: Озарение сердец',
+        subtitle: 'Духовные секреты чтения Слова Аллаха разумом и всем естеством',
+        excerpt: 'Священный Коран — источник верного руководства, исцеления и спасения для всего человечества.',
+        bodyParagraphs: [
+          'Священный Коран, являясь Словом Всевышнего Аллаха, представляет собой величайшее руководство для человечества. Чтение его аятов и глубокое размышление над их смыслами даруют сердцу верующего непоколебимый покой.',
+          'Исламские ученые подчеркивают, что чтение Корана имеет как внешние правила (чистота тела и одежды, обращение к Кибле), так и внутренние — искреннее благоговение и освобождение разума от мирской суеты.',
+        ],
+      },
+      en: {
+        status: 'PUBLISHED',
+        title: 'Etiquette of Quran Recitation and Contemplation: Illuminating the Heart',
+        subtitle: 'Spiritual secrets of reciting the Divine Word with conscious mindfulness and profound reflection',
+        excerpt: 'The Holy Quran is the supreme source of guidance, healing, and salvation for all mankind.',
+        bodyParagraphs: [
+          'The Holy Quran, being the uncreated Word of Allah, is the grandest divine guidance revealed to humanity. For every believer, engaging with its recitation and reflecting on its profound meanings is the foundational wellspring of spiritual tranquility.',
+          'As our noble classical scholars have delineated, recitation encompasses both outward decencies—ritual purity, facing the Qibla, dignified composure—and inward disciplines of heart-presence and sincere receptivity.',
+        ],
+      },
+    },
+  },
+  {
+    id: 'art-2',
+    title: 'Islomda vaqt va umr neʼmatining qadri',
+    subtitle: 'Boy berilgan soniyalarning oʻrni toʻldirilmasligi va muvozanatli kun tartibi',
+    category: 'Hikmat' as any,
+    author: 'Ustoz Muzaffarxon Qosimov',
+    authorRole: 'Mudarris, tadqiqotchi',
+    publishedDate: '28-Oktyabr, 2026',
+    readTimeMinutes: 5,
+    featuredImage: '/images/islamic_scholarship_library_1793634659800.jpg',
+    excerpt: 'Inson hayoti unga berilgan cheklangan nafaslar yigʻindisidir. Har bir oʻtgan kun insonning bir boʻlagi ketganini anglatadi.',
+    keyQuote: 'Hasan Basriy: «Ey Odam bolasi! Sen kunlardan iboratsan. Bir kuning ketsa, bir qisming ketdi demakdir».',
+    bodyParagraphs: [
+      'Alloh taolo bir necha suralarda vaqtga qasam ichadi: «Asrga qasamki...», «Tongga qasamki...», «Kechaga qasamki...». Zotining ulugʻligi bilan vaqtga qasam ichishi uning naqadar qimmatbaho ekanligiga dalolat qiladi.',
+      'Bugungi zamonaviy texnologiyalar asrida vaqtni behuda sarflash, ijtimoiy tarmoqlardagi foydasiz maʼlumotlar oqimiga gʻarq boʻlish katta maʼnaviy yoʻqotishlarga sabab boʻlmoqda. Moʻmin kishi oʻz vaqtini ilm, ibodat, halol kasb-kor va oila manfaati uchun toʻgʻri taqsimlay bilishi shart.',
+      'Namoz vaqtlari ham aslida inson hayotini intizomga soluvchi ilohiy rejalashtirish vositasidir. Tongdan to tun qorongʻisigacha boʻlgan besh vaqt namoz kishini beparvolikdan uygʻotib turadi.',
+    ],
+    translations: {
+      'uz-Cyrl': {
+        status: 'PUBLISHED',
+        title: 'Исломда вақт ва умр неъматининг қадри',
+        subtitle: 'Бой берилган сонияларнинг ўрни тўлдирилмаслиги ва мувозанатли кун тартиби',
+        excerpt: 'Инсон ҳаёти унга берилган чекланган нафаслар йиғиндисидир. Ҳар бир ўтган кун инсоннинг бир бўлаги кетганини англатади.',
+      },
+      ru: {
+        status: 'PUBLISHED',
+        title: 'Ценность времени и благословения жизни в Исламе',
+        subtitle: 'Невосполнимость упущенных мгновений и сбалансированный распорядок дня верующего',
+        excerpt: 'Жизнь человека — это ограниченный сосчитанный запас вдохов. Каждый прошедший день уносит часть нашего земного бытия.',
+      },
+      en: {
+        status: 'PUBLISHED',
+        title: 'The Value of Time and the Blessing of Life in Islam',
+        subtitle: 'The irreplaceability of lost moments and maintaining a balanced daily schedule',
+        excerpt: 'Human life is a sum of finite counted breaths. Every passing day signifies that a part of oneself has departed.',
+      },
+    },
+  },
+  {
+    id: 'art-3',
+    title: 'Fargʻona vodiysi va Andijon allomalari: Ilmiy meros va anʼana',
+    subtitle: 'Movarounnahr zaminida yetishib chiqqan buyuk faqihlar, muhaddislar va mufassirlar hayotidan lavhalar',
+    category: 'Tarix',
+    author: 'Faxriddin domla Mamasaidov',
+    authorRole: 'Tarixchi-sharqshunos',
+    publishedDate: '24-Oktyabr, 2026',
+    readTimeMinutes: 8,
+    featuredImage: '/images/asaka_islamic_architecture_1793634657962.jpg',
+    excerpt: 'Andijon va Asaka zamini azaldan ilm-fan, fiqh va hadis maktablari gullab-yashnagan muqaddas maskanlardan biridir.',
+    keyQuote: '«Ilm oʻrganing, chunki u qorongʻulikda mayoq, kimsasizlikda doʻstdir».',
+    bodyParagraphs: [
+      'Movarounnahr mintaqasi, xususan Fargʻona vodiysi asrlar davomida butun islom olamiga mayoq boʻlgan olimlar beshigi boʻlib kelgan. Imom Margʻinoniyning «Hidoya»si butun dunyoda fiqhning eng nufuzli manbasi sifatida oʻrganiladi.',
+      'Asaka va uning atrofidagi qishloqlarda ham madrasalar, boy qoʻlyozma fondlariga ega kutubxonalar faoliyat yuritgan. Ota-bobolarimiz nafaqat diniy ilmlar, balki tabobat, riyoziyot va falakiyot sohalarida ham yuksak natijalarga erishganlar.',
+      'Ushbu merosni bugungi avlodga toʻgʻri yetkazish, Asaka Ziyo platformasi orqali raqamli muhitda ilmiy haqiqatlarni xolis taqdim etish bizning umumiy burchimizdir.',
+    ],
+    translations: {
+      'uz-Cyrl': {
+        status: 'PUBLISHED',
+        title: 'Фарғона водийси ва Андижон алломалари: Илмий мерос ва анъана',
+        subtitle: 'Мовароуннаҳр заминида етишиб чиққан буюк фақиҳлар, муҳаддислар ва муфассирлар ҳаётидан лавҳалар',
+        excerpt: 'Андижон ва Асака замини азалдан илм-фан, фиқҳ ва ҳадис мактаблари гуллаб-яшнаган муқаддас масканлардан биридир.',
+      },
+      ru: {
+        status: 'PUBLISHED',
+        title: 'Ученые Ферганской долины и Андижана: Научное наследие и традиции',
+        subtitle: 'Страницы жизни великих правоведов, мухаддисов и толкователей Мавераннахра',
+        excerpt: 'Земля Андижана и Асаки издавна была благословенной колыбелью процветания исламского права и богословия.',
+      },
+      en: {
+        status: 'PUBLISHED',
+        title: 'Scholars of the Fergana Valley and Andijan: Intellectual Legacy and Tradition',
+        subtitle: 'Chronicles from the lives of prominent jurists, traditionists, and exegetes of Transoxiana',
+        excerpt: 'The fertile region of Andijan and Asaka has historically flourished as a venerable center of jurisprudence and Hadith.',
+      },
+    },
+  },
+];

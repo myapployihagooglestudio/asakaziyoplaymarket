@@ -1,0 +1,874 @@
+{
+  "version": 2,
+  "updatedAt": "2026-12-03T12:48:31.816Z",
+  "categories": [
+    {
+      "id": "cat-islom-va-marifat",
+      "slug": "islom-va-marifat",
+      "name": "Islom va maʼrifat",
+      "description": "Islom va maʼrifat yoʻnalishidagi tahririyat tomonidan tasdiqlangan ilmiy-maʼrifiy materiallar.",
+      "order": 1,
+      "isActive": true,
+      "translations": {
+        "en": {
+          "name": "Islam & Enlightenment"
+        },
+        "ru": {
+          "name": "Ислам и просвещение"
+        },
+        "uz-Cyrl": {
+          "name": "Ислом ва маърифат"
+        }
+      },
+      "_serverSyncedAt": "2026-12-03T04:05:30.210Z"
+    },
+    {
+      "id": "cat-quron-va-tafsir",
+      "slug": "quron-va-tafsir",
+      "name": "Qurʼon va tafsir",
+      "description": "Qurʼon va tafsir yoʻnalishidagi tahririyat tomonidan tasdiqlangan ilmiy-maʼrifiy materiallar.",
+      "order": 2,
+      "isActive": true,
+      "translations": {
+        "ru": {
+          "name": "Коран и тафсир"
+        },
+        "uz-Cyrl": {
+          "name": "Қуръон ва тафсир"
+        },
+        "en": {
+          "name": "Quran & Tafsir"
+        }
+      },
+      "_serverSyncedAt": "2026-12-03T04:05:30.235Z"
+    },
+    {
+      "id": "cat-hadis-va-sunnat",
+      "slug": "hadis-va-sunnat",
+      "name": "Hadis va sunnat",
+      "description": "Hadis va sunnat yoʻnalishidagi tahririyat tomonidan tasdiqlangan ilmiy-maʼrifiy materiallar.",
+      "order": 3,
+      "isActive": true,
+      "translations": {
+        "en": {
+          "name": "Hadith & Sunnah"
+        },
+        "ru": {
+          "name": "Хадисы и Сунна"
+        },
+        "uz-Cyrl": {
+          "name": "Ҳадис ва суннат"
+        }
+      },
+      "_serverSyncedAt": "2026-12-03T04:05:30.262Z"
+    },
+    {
+      "id": "cat-ilm-va-talim",
+      "slug": "ilm-va-talim",
+      "name": "Ilm va taʼlim",
+      "description": "Ilm va taʼlim yoʻnalishidagi tahririyat tomonidan tasdiqlangan ilmiy-maʼrifiy materiallar.",
+      "order": 4,
+      "isActive": true,
+      "translations": {
+        "uz-Cyrl": {
+          "name": "Илм ва таълим"
+        },
+        "ru": {
+          "name": "Знание и образование"
+        },
+        "en": {
+          "name": "Knowledge & Education"
+        }
+      },
+      "_serverSyncedAt": "2026-12-03T04:05:30.289Z"
+    },
+    {
+      "id": "cat-manaviyat-va-tarbiya",
+      "slug": "manaviyat-va-tarbiya",
+      "name": "Maʼnaviyat va tarbiya",
+      "description": "Maʼnaviyat va tarbiya yoʻnalishidagi tahririyat tomonidan tasdiqlangan ilmiy-maʼrifiy materiallar.",
+      "order": 5,
+      "isActive": true,
+      "translations": {
+        "en": {
+          "name": "Spirituality & Upbringing"
+        },
+        "ru": {
+          "name": "Духовность и воспитание"
+        },
+        "uz-Cyrl": {
+          "name": "Маънавият ва тарбия"
+        }
+      },
+      "_serverSyncedAt": "2026-12-03T04:05:30.313Z"
+    },
+    {
+      "id": "cat-oila-va-jamiyat",
+      "slug": "oila-va-jamiyat",
+      "name": "Oila va jamiyat",
+      "description": "Oila va jamiyat yoʻnalishidagi tahririyat tomonidan tasdiqlangan ilmiy-maʼrifiy materiallar.",
+      "order": 6,
+      "isActive": true,
+      "translations": {
+        "en": {
+          "name": "Family & Society"
+        },
+        "ru": {
+          "name": "Семья и общество"
+        },
+        "uz-Cyrl": {
+          "name": "Оила ва жамият"
+        }
+      },
+      "_serverSyncedAt": "2026-12-03T04:05:30.351Z"
+    },
+    {
+      "id": "cat-tarix-va-meros",
+      "slug": "tarix-va-meros",
+      "name": "Tarix va meros",
+      "description": "Tarix va meros yoʻnalishidagi tahririyat tomonidan tasdiqlangan ilmiy-maʼrifiy materiallar.",
+      "order": 7,
+      "isActive": true,
+      "translations": {
+        "uz-Cyrl": {
+          "name": "Тарих ва мерос"
+        },
+        "ru": {
+          "name": "История и наследие"
+        },
+        "en": {
+          "name": "History & Heritage"
+        }
+      },
+      "_serverSyncedAt": "2026-12-03T04:05:30.381Z"
+    },
+    {
+      "id": "cat-masjid-va-diniy-hayot",
+      "slug": "masjid-va-diniy-hayot",
+      "name": "Masjid va diniy hayot",
+      "description": "Masjid va diniy hayot yoʻnalishidagi tahririyat tomonidan tasdiqlangan ilmiy-maʼrifiy materiallar.",
+      "order": 8,
+      "isActive": true,
+      "translations": {
+        "ru": {
+          "name": "Мечеть и религиозная жизнь"
+        },
+        "en": {
+          "name": "Mosque & Community Life"
+        },
+        "uz-Cyrl": {
+          "name": "Масжид ва диний ҳаёт"
+        }
+      },
+      "_serverSyncedAt": "2026-12-03T04:05:30.403Z"
+    },
+    {
+      "id": "cat-soglom-turmush-va-odob",
+      "slug": "soglom-turmush-va-odob",
+      "name": "Sogʻlom turmush va odob",
+      "description": "Sogʻlom turmush va odob yoʻnalishidagi tahririyat tomonidan tasdiqlangan ilmiy-maʼrifiy materiallar.",
+      "order": 9,
+      "isActive": true,
+      "translations": {
+        "uz-Cyrl": {
+          "name": "Соғлом турмуш ва одоб"
+        },
+        "ru": {
+          "name": "Здоровый образ жизни и этикет"
+        },
+        "en": {
+          "name": "Wellbeing & Adab"
+        }
+      },
+      "_serverSyncedAt": "2026-12-03T04:05:30.431Z"
+    },
+    {
+      "id": "cat-texnologiya-va-zamonaviy-hayot",
+      "slug": "texnologiya-va-zamonaviy-hayot",
+      "name": "Texnologiya va zamonaviy hayot",
+      "description": "Texnologiya va zamonaviy hayot yoʻnalishidagi tahririyat tomonidan tasdiqlangan ilmiy-maʼrifiy materiallar.",
+      "order": 10,
+      "isActive": true,
+      "translations": {
+        "en": {
+          "name": "Technology & Modern Life"
+        },
+        "ru": {
+          "name": "Технологии и современная жизнь"
+        },
+        "uz-Cyrl": {
+          "name": "Технология ва замонавий ҳаёт"
+        }
+      },
+      "_serverSyncedAt": "2026-12-03T04:05:30.455Z"
+    },
+    {
+      "id": "cat-asaka-va-hududiy-xabarlar",
+      "slug": "asaka-va-hududiy-xabarlar",
+      "name": "Asaka va hududiy xabarlar",
+      "description": "Asaka va hududiy xabarlar yoʻnalishidagi tahririyat tomonidan tasdiqlangan ilmiy-maʼrifiy materiallar.",
+      "order": 11,
+      "isActive": true,
+      "translations": {
+        "en": {
+          "name": "Asaka & Regional News"
+        },
+        "ru": {
+          "name": "Новости Асаки и региона"
+        },
+        "uz-Cyrl": {
+          "name": "Асака ва ҳудудий хабарлар"
+        }
+      },
+      "_serverSyncedAt": "2026-12-03T04:05:30.486Z"
+    },
+    {
+      "id": "cat-tahliliy-maqolalar",
+      "slug": "tahliliy-maqolalar",
+      "name": "Tahliliy maqolalar",
+      "description": "Tahliliy maqolalar yoʻnalishidagi tahririyat tomonidan tasdiqlangan ilmiy-maʼrifiy materiallar.",
+      "order": 12,
+      "isActive": true,
+      "translations": {
+        "en": {
+          "name": "Analytical Essays"
+        },
+        "ru": {
+          "name": "Аналитические статьи"
+        },
+        "uz-Cyrl": {
+          "name": "Таҳлилий мақолалар"
+        }
+      },
+      "_serverSyncedAt": "2026-12-03T04:05:30.514Z"
+    },
+    {
+      "id": "cat-intervyular",
+      "slug": "intervyular",
+      "name": "Intervyular",
+      "description": "Intervyular yoʻnalishidagi tahririyat tomonidan tasdiqlangan ilmiy-maʼrifiy materiallar.",
+      "order": 13,
+      "isActive": true,
+      "translations": {
+        "ru": {
+          "name": "Интервью"
+        },
+        "en": {
+          "name": "Interviews"
+        },
+        "uz-Cyrl": {
+          "name": "Интервьюлар"
+        }
+      },
+      "_serverSyncedAt": "2026-12-03T04:05:30.536Z"
+    },
+    {
+      "id": "cat-maxsus-loyihalar",
+      "slug": "maxsus-loyihalar",
+      "name": "Maxsus loyihalar",
+      "description": "Maxsus loyihalar yoʻnalishidagi tahririyat tomonidan tasdiqlangan ilmiy-maʼrifiy materiallar.",
+      "order": 14,
+      "isActive": true,
+      "translations": {
+        "uz-Cyrl": {
+          "name": "Махсус лойиҳалар"
+        },
+        "en": {
+          "name": "Special Projects"
+        },
+        "ru": {
+          "name": "Спецпроекты"
+        }
+      },
+      "_serverSyncedAt": "2026-12-03T04:05:30.562Z"
+    }
+  ],
+  "authors": [
+    {
+      "id": "author-tahririyat",
+      "slug": "asaka-ziyo-tahririyati",
+      "name": "ASAKA ZIYO Tahririyati",
+      "role": "Rasmiy axborot va maxsus loyihalar guruhi",
+      "bio": "Asaka shahri va Andijon viloyati diniy-maʼrifiy hayotini xolis, manbali va ishonchli yorituvchi tahririyat.",
+      "avatarUrl": "/images/asaka-ziyo-logo-seal.jpg",
+      "verified": true,
+      "_serverSyncedAt": "2026-12-03T04:05:30.589Z"
+    }
+  ],
+  "articles": [
+    {
+      "id": "art-1793856286465",
+      "slug": "payshanba-amallar-alloh-huzuriga-kotariladigan-muborak-kun",
+      "originalLocale": "uz-Cyrl",
+      "title": "Пайшанба – амаллар Аллоҳ ҳузурига кўтариладиган муборак кун!",
+      "subtitle": "Пайшанба – амаллар Аллоҳ ҳузурига кўтариладиган муборак кун!",
+      "excerpt": "🌙 Payshanba – amallar Alloh huzuriga ko‘tariladigan muborak kun!\n\nPayshanba – haftaning eng barakali kunlaridan biri, ertangi ulug‘ Juma kuniga tayyorgarlik va ruhni poklash pallasi. Bugungi kunimizni qanday o‘tkazishimiz esa juda muhim!\n\n Nima uchun payshanba alohida ahamiyatga ega?\n\n Rasululloh 🤍: «Bu ikki kun (dushanba va payshanba) – amallar olamlar Robbi huzuriga ko‘tariladigan kundir. Shuning uchun amalim ro‘za tutgan holatimda ko‘tarilishini istayman», dedilar (Nasaiy rivoyati 2358-hadis).\n\n Bu kuni Allohga shirk keltirmagan barcha bandalar kechiriladi. Faqat bir istisno bor: o‘rtasida adovat va gina bo‘lgan ikki kishining mag‘firati ular yarashguncha to‘xtatib turiladi (Muslim rivoyati 2565-hadis).\n\n Imkoningiz bo‘lsa, payshanba kuni ro‘za tutib qoling – toki amallaringiz Alloh huzuriga ro‘zador holatingizda ko‘tarilsin.\n\nO‘rtangizdagi gina-kudratlarni unuting, kechirimli bo‘ling. Kechirilishdan mahrum qoluvchilardan bo‘lib qolishdan ehtiyot bo'ling. Ertangi ulug‘ Juma kunining fayzini to‘liq his qilish uchun hozirdan ruhiy va jismoniy tayyorgarlikni boshlang.",
+      "categorySlug": "manaviyat-va-tarbiya",
+      "sectionTag": "article",
+      "authorId": "author-tahririyat",
+      "coverImage": "/uploads/1793856237020_IMG_20261105_102210_496.jpg",
+      "coverCredit": "Asaka Masjidi Imomi",
+      "blocks": [
+        {
+          "text": "Пайшанба – амаллар Аллоҳ ҳузурига кўтариладиган муборак кун!",
+          "id": "art-1793856286465-p-1",
+          "type": "paragraph"
+        },
+        {
+          "type": "paragraph",
+          "id": "art-1793856286465-p-2",
+          "text": "Пайшанба – ҳафтанинг энг баракали кунларидан бири, эртанги улуғЖума кунига тайёргарлик ва руҳни поклаш палласи. Бугунги кунимизни қандай ўтказишимиз эса жуда муҳим!"
+        },
+        {
+          "id": "art-1793856286465-p-3",
+          "type": "paragraph",
+          "text": "Нима учун пайшанба алоҳида аҳамиятга эга?"
+        },
+        {
+          "type": "paragraph",
+          "text": "Расулуллоҳ : «Бу икки кун (душанба ва пайшанба) – амаллар оламлар Робби ҳузурига кўтариладиган кундир. Шунинг учун амалим рўза тутган ҳолатимда кўтарилишини истайман», дедилар (Насаий ривояти 2358-ҳадис).",
+          "id": "art-1793856286465-p-4"
+        },
+        {
+          "id": "art-1793856286465-p-5",
+          "type": "paragraph",
+          "text": "Бу куни Аллоҳга ширк келтирмаган барча бандалар кечирилади. Фақат бир истисно бор: ўртасида адоват ва гина бўлган икки кишининг мағфирати улар ярашгунча тўхтатиб турилади (Муслим ривояти 2565-ҳадис)."
+        },
+        {
+          "id": "art-1793856286465-p-6",
+          "text": "Имконингиз бўлса, пайшанба куни рўза тутиб қолинг – токи амалларингиз Аллоҳ ҳузурига рўзадор ҳолатингизда кўтарилсин.",
+          "type": "paragraph"
+        },
+        {
+          "text": "Ўртангиздаги гина-кудратларни унутинг, кечиримли бўлинг. Кечирилишдан маҳрум қолувчилардан бўлиб қолишдан эҳтиёт бўлинг. Эртанги улуғЖума кунининг файзини тўлиқ ҳис қилиш учун ҳозирдан руҳий ва жисмоний тайёргарликни бошланг.",
+          "type": "paragraph",
+          "id": "art-1793856286465-p-7"
+        }
+      ],
+      "sources": [],
+      "tags": [
+        "Axloq"
+      ],
+      "readTimeMinutes": 3,
+      "status": "published",
+      "isFeatured": false,
+      "isEditorsPick": false,
+      "isRecommended": true,
+      "publishedAt": "2026-05-11T00:00:00.000Z",
+      "updatedAt": "2026-11-24T11:49:34.819Z",
+      "viewsCount": 0,
+      "likesCount": 1,
+      "bookmarksCount": 0,
+      "revisions": [],
+      "_syncedFromMainDb": true,
+      "_serverSyncedAt": "2026-12-03T04:05:29.852Z"
+    },
+    {
+      "id": "art-1793857435337",
+      "slug": "odamlar-seni-yoqtirishi",
+      "originalLocale": "uz-Cyrl",
+      "title": "Одамлар сени ёқтириши",
+      "subtitle": "Одамлар сени ёқтириши",
+      "excerpt": "Одамлар сени ёқтириши",
+      "categorySlug": "manaviyat-va-tarbiya",
+      "sectionTag": "article",
+      "authorId": "author-tahririyat",
+      "coverImage": "/images/quran_illumination_art_1793634658336.jpg",
+      "coverCredit": "Asaka Masjidi Imomi",
+      "blocks": [
+        {
+          "text": "Одамлар сени ёқтираётган бўлса, билгинки, улар Аллоҳ сенда зоҳир қилиб қўйган нарсаларни ёқтиришяпти, холос. Улар ҳали Аллоҳ сатр қилиб қўйган (бировлардан яширган) қабиҳликларингни билишмайди.",
+          "id": "art-1793857435337-p-1",
+          "type": "paragraph"
+        },
+        {
+          "id": "art-1793857435337-p-2",
+          "text": "Шундай экан, мағрур бўла кўрмаки, бу Аллоҳнинг гўзал сатридир. Аллоҳдан дунёю охиратда ушбу сатр ва офиятни сен учун бардавом қилишини сўра.",
+          "type": "paragraph"
+        },
+        {
+          "id": "art-1793857435337-p-3",
+          "type": "paragraph",
+          "text": "Расулуллоҳ соллаллоҳу алайҳи васаллам шундай дуо қилардилар:"
+        },
+        {
+          "text": "اللَّهُمَّ اسْتُرْ عَوْرَتِي، وَآمِنْ رَوْعَتِي",
+          "type": "paragraph",
+          "id": "art-1793857435337-p-4"
+        },
+        {
+          "type": "paragraph",
+          "id": "art-1793857435337-p-5",
+          "text": "«Аллооҳуммастур ъавротии ва аамин ровъатии» \n(«Аллоҳим! Уят ишларимни яшир, қўрқинчимни омонликка айлантир»."
+        },
+        {
+          "text": "Абу Довуд, Насаий ва Ибн Можалар ривоят қилган.",
+          "id": "art-1793857435337-p-6",
+          "type": "paragraph"
+        }
+      ],
+      "sources": [],
+      "tags": [
+        "Axloq"
+      ],
+      "readTimeMinutes": 3,
+      "status": "published",
+      "isFeatured": false,
+      "isEditorsPick": false,
+      "isRecommended": true,
+      "publishedAt": "2026-05-11T00:00:00.000Z",
+      "updatedAt": "2026-11-24T11:49:34.160Z",
+      "viewsCount": 0,
+      "likesCount": 9,
+      "bookmarksCount": 0,
+      "revisions": [],
+      "_syncedFromMainDb": true,
+      "_serverSyncedAt": "2026-12-03T04:05:29.877Z"
+    },
+    {
+      "id": "art-1793877968318",
+      "slug": "farzandlar-besh-turli-boladi",
+      "originalLocale": "uz-Cyrl",
+      "title": "Фарзандлар беш турли бўлади:",
+      "subtitle": "Фарзандлар беш турли бўлади:",
+      "excerpt": "Фарзандлар беш турли бўлади:",
+      "categorySlug": "oila-va-jamiyat",
+      "sectionTag": "article",
+      "authorId": "author-tahririyat",
+      "coverImage": "/images/quran_illumination_art_1793634658336.jpg",
+      "coverCredit": "Asaka Masjidi Imomi",
+      "blocks": [
+        {
+          "id": "art-1793877968318-p-1",
+          "text": "1. Ота онаси буюрган нарсани бажармайди. Бундай фарзанд ота онасига оқ бўлиб қолиши мумкин.",
+          "type": "paragraph"
+        },
+        {
+          "text": "2. Ота онаси буюрган нарсани ёқтирмай бажаради. Бундай фарзанд ажр ва савобга эришмайди.",
+          "id": "art-1793877968318-p-2",
+          "type": "paragraph"
+        },
+        {
+          "text": "3. Буюрилган нарсани бажаради. Аммо, уни миннат, уф тортиш ва овозини баландлатиш билан бажаради. Бундай фарзанд гуноҳга ботади.",
+          "type": "paragraph",
+          "id": "art-1793877968318-p-3"
+        },
+        {
+          "type": "paragraph",
+          "text": "4. Буюрилган нарсани чин кўнгилдан бажаради. Фарзанд бунинг учун ажр савобни қўлга киритади. Бундай фарзандлар озчиликни ташкил қилади.",
+          "id": "art-1793877968318-p-4"
+        },
+        {
+          "text": "5. Ота онаси ҳали буюрмай туриб, улар хоҳлаган нарсани бажаради. Мана шу фарзанд ота онага яхшилик қилувчилар, деган савобни қўлга киритади. Бундай фарзандлар ўта нодир бўлади.",
+          "type": "paragraph",
+          "id": "art-1793877968318-p-5"
+        },
+        {
+          "id": "art-1793877968318-p-6",
+          "text": "Охирги икки тури, яъни тўртинчи ва бешинчи қисмдаги фарзандларнинг умрлари ва ризқларида барака, қалблари шод, ишлари ўнгидан келувчи кимсалар бўлади. Мана шу Аллоҳнинг фазли бўлиб, Аллоҳ хоҳлаган кишисига беради. Аллоҳ улуғ фазл эгасидир.",
+          "type": "paragraph"
+        },
+        {
+          "text": "Аллоҳим! Бизларни ҳам ана шу охирги икки турдаги фарзандлар қаторида қилгин!",
+          "id": "art-1793877968318-p-7",
+          "type": "paragraph"
+        }
+      ],
+      "sources": [],
+      "tags": [
+        "Oila"
+      ],
+      "readTimeMinutes": 3,
+      "status": "published",
+      "isFeatured": false,
+      "isEditorsPick": false,
+      "isRecommended": true,
+      "publishedAt": "2026-05-11T00:00:00.000Z",
+      "updatedAt": "2026-11-24T11:49:33.479Z",
+      "viewsCount": 0,
+      "likesCount": 1,
+      "bookmarksCount": 0,
+      "revisions": [],
+      "_syncedFromMainDb": true,
+      "_serverSyncedAt": "2026-12-03T04:05:29.928Z"
+    },
+    {
+      "id": "art-1793878082289",
+      "slug": "yaxshi-korish",
+      "originalLocale": "uz-Cyrl",
+      "title": "Яхши кўриш...",
+      "subtitle": "Яхши кўриш...",
+      "excerpt": "Яхши кўриш...",
+      "categorySlug": "oila-va-jamiyat",
+      "sectionTag": "article",
+      "authorId": "author-tahririyat",
+      "coverImage": "/images/quran_illumination_art_1793634658336.jpg",
+      "coverCredit": "Asaka Masjidi Imomi",
+      "blocks": [
+        {
+          "text": "Кимнидир гўзаллиги, чиройи учун яхши кўрсанг, бу севги эмас, шаҳватдир.",
+          "type": "paragraph",
+          "id": "art-1793878082289-p-1"
+        },
+        {
+          "text": "Кимнидир заковати учун яхши кўрсанг, бу муҳаббат эмас, ҳайратдир.",
+          "type": "paragraph",
+          "id": "art-1793878082289-p-2"
+        },
+        {
+          "type": "paragraph",
+          "id": "art-1793878082289-p-3",
+          "text": "Кимнидир бойлиги учун яхши кўрсанг, бу ҳам муҳаббат эмас, балки моддапарастликдир."
+        },
+        {
+          "id": "art-1793878082289-p-4",
+          "type": "paragraph",
+          "text": "Кимнидир ўз наздингда яхши бўлгани учун яхши кўрсанг, бу ҳам севги эмас, балки ҳис-туйғуларингдан миннатдорлигингдир."
+        },
+        {
+          "id": "art-1793878082289-p-5",
+          "type": "paragraph",
+          "text": "Аммо яхши кўрган кишингни нима учун яхши кўришингни ўзинг ҳам билмасанг, мана шу ҳақиқий севгидир."
+        }
+      ],
+      "sources": [],
+      "tags": [
+        "Oila"
+      ],
+      "readTimeMinutes": 3,
+      "status": "published",
+      "isFeatured": false,
+      "isEditorsPick": false,
+      "isRecommended": true,
+      "publishedAt": "2026-05-11T00:00:00.000Z",
+      "updatedAt": "2026-11-24T11:49:32.810Z",
+      "viewsCount": 0,
+      "likesCount": 9,
+      "bookmarksCount": 0,
+      "revisions": [],
+      "_syncedFromMainDb": true,
+      "_serverSyncedAt": "2026-12-03T04:05:29.952Z"
+    },
+    {
+      "id": "art-1794196347399",
+      "slug": "nega-yiglayobsiz",
+      "originalLocale": "uz-Cyrl",
+      "title": "Нега йиғлаёбсиз?",
+      "subtitle": "Nega yigʻlayabsiz",
+      "excerpt": "Asaka Ziyo",
+      "categorySlug": "manaviyat-va-tarbiya",
+      "sectionTag": "article",
+      "authorId": "author-tahririyat",
+      "coverImage": "/images/quran_illumination_art_1793634658336.jpg",
+      "coverCredit": "Asaka ziyo",
+      "blocks": [
+        {
+          "text": "Умар ўлимлари олдидан  йиғладилар. Шунда у кишига: «Нега йиғлаяпсиз?» дейилган эди, у киши: «Аллоҳнинг ҳузурида улкан ҳисобланадиган бирор гуноҳни ўзимча кичик санаб, қилиб қўймаганмикинман, деб қўрқмоқдаман», дедилар.",
+          "id": "art-1794196347399-p-1",
+          "type": "paragraph"
+        }
+      ],
+      "sources": [],
+      "tags": [
+        "Axloq"
+      ],
+      "readTimeMinutes": 3,
+      "status": "published",
+      "isFeatured": false,
+      "isEditorsPick": false,
+      "isRecommended": true,
+      "publishedAt": "2026-09-11T00:00:00.000Z",
+      "updatedAt": "2026-11-24T11:49:32.144Z",
+      "viewsCount": 0,
+      "likesCount": 1,
+      "bookmarksCount": 0,
+      "revisions": [],
+      "_syncedFromMainDb": true,
+      "_serverSyncedAt": "2026-12-03T04:05:29.976Z"
+    },
+    {
+      "id": "art-1794312411832",
+      "slug": "dunyoda-shunday-bir-jannat-borki-kim-unga-kirmasa-oxirat-jannatiga-ham-kirmaydi",
+      "originalLocale": "uz-Cyrl",
+      "title": "Дунёда шундай бир жаннат борки, ким унга кирмаса, охират жаннатига ҳам кирмайди",
+      "subtitle": "Asaka Ziyo",
+      "excerpt": "Asaka Ziyo",
+      "categorySlug": "manaviyat-va-tarbiya",
+      "sectionTag": "article",
+      "authorId": "author-tahririyat",
+      "coverImage": "/images/quran_illumination_art_1793634658336.jpg",
+      "coverCredit": "Asaka ziyo",
+      "blocks": [
+        {
+          "text": "🌙 Орифлардан бири: «Дунёда шундай бир жаннат борки, ким унга кирмаса, охират жаннатига ҳам кирмайди», деди.",
+          "id": "art-1794312411832-p-1",
+          "type": "paragraph"
+        },
+        {
+          "id": "art-1794312411832-p-2",
+          "text": "❓ «У нима экан?» дейишди.",
+          "type": "paragraph"
+        },
+        {
+          "text": "☪️ Шунда у: «Аллоҳнинг муҳаббати ва Унинг зикри», деб жавоб берди.",
+          "id": "art-1794312411832-p-3",
+          "type": "paragraph"
+        },
+        {
+          "text": "☪️ У яна айтади: «Қалбдан шундай бир кечинмалар ўтадики, мен ўзимча: «Агар жаннат аҳли мана шундай ҳолатда бўлишса, ғоятда ширин ҳаёт ичра бўладилар», дейман». \n \n\"اللَّهُمَّ إِنِّي أَسْأَلُكَ حُبَّكَ وَحُبَّ مَنْ يُحِبُّكَ، وَالعَمَلَ الَّذِي يُبَلِّغُنِي حُبَّكَ؛ اللَّهُمَّ اجْعَلْ حُبَّكَ أَحَبَّ إِلَيَّ مِنْ نَفْسِي وَأَهْلِي وَمِنَ الْمَاءِ البَارِدِ\" \n \n🤲«Аллооҳумма иннии ас‘алука ҳуббака ва ҳубба ман йуҳиббука вал-ъамалаллазии йубаллиғунии ҳуббак. \nАллоҳуммажъал ҳуббака аҳабба илаййа мин нафсии ва аҳлии ва минал-маа‘ил-баарид».",
+          "id": "art-1794312411832-p-4",
+          "type": "paragraph"
+        },
+        {
+          "id": "art-1794312411832-p-5",
+          "type": "paragraph",
+          "text": "🤲 («Аллоҳим! Ўзингнинг муҳаббатингни ва Сени севган кишиларнинг муҳаббатини ҳамда Сенинг муҳаббатингга етказадиган амалларни сўрайман. \nАллоҳим! Муҳаббатингни менга нафсимдан ҳам, аҳлимдан ҳам ва муздек (зилол) сувдан ҳам маҳбуброқ қилгин»)."
+        },
+        {
+          "id": "art-1794312411832-p-6",
+          "type": "paragraph",
+          "text": "🖋 Имом Термизий ривояти. \n \nسُبْحَانَ اللهِ وَبِحَمْدِهِ عَدَدَ خَلْقِهِ وَرِضَا نَفْسِهِ وَزِنَةَ عَرْشِهِ وَمِدَادَ كَلِمَاتِهِ"
+        },
+        {
+          "type": "paragraph",
+          "text": "🧎 «Субҳааналлооҳи ва биҳамдиҳии ъадада холқиҳии ва ридоо нафсиҳии ва зината ъаршиҳии ва мидаада калимаатиҳ».",
+          "id": "art-1794312411832-p-7"
+        },
+        {
+          "text": "🧎‍♂ (Аллоҳга махлуқотларининг ададича, Ўзи рози бўлгунча, Аршининг вазнича, калималарнинг узунлигича ҳамд айтаман ва Уни поклаб ёд этаман).",
+          "id": "art-1794312411832-p-8",
+          "type": "paragraph"
+        },
+        {
+          "text": "🖊 Имом Муслим ривояти.",
+          "id": "art-1794312411832-p-9",
+          "type": "paragraph"
+        },
+        {
+          "id": "art-1794312411832-p-10",
+          "text": "🌙 Asaka Ziyo",
+          "type": "paragraph"
+        }
+      ],
+      "sources": [],
+      "tags": [
+        "Axloq"
+      ],
+      "readTimeMinutes": 4,
+      "status": "published",
+      "isFeatured": false,
+      "isEditorsPick": false,
+      "isRecommended": true,
+      "publishedAt": "2026-10-11T00:00:00.000Z",
+      "updatedAt": "2026-11-24T11:49:35.498Z",
+      "viewsCount": 0,
+      "likesCount": 1,
+      "bookmarksCount": 0,
+      "revisions": [],
+      "_syncedFromMainDb": true,
+      "_serverSyncedAt": "2026-12-03T04:05:29.999Z"
+    },
+    {
+      "id": "art-1794652727818",
+      "slug": "alloxdan-qorqasanmi-deb-sorashsa",
+      "originalLocale": "uz-Cyrl",
+      "title": "Аллохдан қўрқасанми? деб сўрашса...",
+      "subtitle": "Аллохдан қўрқасанми? деб сўрашса...",
+      "excerpt": "Asaka ziyo",
+      "categorySlug": "manaviyat-va-tarbiya",
+      "sectionTag": "article",
+      "authorId": "author-tahririyat",
+      "coverImage": "/images/quran_illumination_art_1793634658336.jpg",
+      "coverCredit": "Asaka ziyo",
+      "blocks": [
+        {
+          "text": "«Аллоҳдан қўрқасанми?» деб сўрашса, жавоб берма – «Ҳа» десанг ёлғончи бўласан, «Йўқ» десанг кофир бўласан.",
+          "type": "paragraph",
+          "id": "art-1794652727818-p-1"
+        },
+        {
+          "type": "paragraph",
+          "id": "art-1794652727818-p-2",
+          "text": "✍️ Фузайл ибн Иёз"
+        }
+      ],
+      "sources": [],
+      "tags": [
+        "Axloq"
+      ],
+      "readTimeMinutes": 3,
+      "status": "published",
+      "isFeatured": false,
+      "isEditorsPick": false,
+      "isRecommended": true,
+      "publishedAt": "2026-12-02T04:19:29.976Z",
+      "updatedAt": "2026-11-24T11:49:36.215Z",
+      "viewsCount": 1,
+      "likesCount": 0,
+      "bookmarksCount": 0,
+      "revisions": [],
+      "_syncedFromMainDb": true,
+      "_serverSyncedAt": "2026-12-03T04:05:30.050Z"
+    }
+  ],
+  "news": [
+    {
+      "id": "news-1794331326611",
+      "slug": "jumodus-soniy-oyi-muborak-bolsin-barchangizga-tinchlik-va-baraka-tilaymiz",
+      "originalLocale": "uz-Cyrl",
+      "title": "Жумодус соний ойи муборак бўлсин! Барчангизга тинчлик ва барака тилаймиз",
+      "summary": "Муборак Жумодус соний ойи кириб келиши муносабати билан барча мўмин-мусулмонларни самимий муборакбод этамиз. Аллоҳ таоло ушбу ойни барчамиз учун хайрли, баракали ва эзгу амалларга бой айласин!",
+      "bodyParagraphs": [
+        "Бисмиллаҳир роҳманир роҳийм!",
+        "Азиз юртдошлар, қадрли мўмин-мусулмонлар!",
+        "Барчангизни ҳижрий-қамарий тақвимнинг муборак ойларидан бири — Жумодус соний ойи кириб келиши муносабати билан чин қалбимиздан муборакбод этамиз!",
+        "Янги ҳижрий ой — инсон учун ўз қалбини поклаш, эзгу ниятлар қилиш, хайрли амалларга интилиш ва Аллоҳ таолога янада яқин бўлиш учун гўзал бир фурсатдир.",
+        "Ушбу муборак ойда барчамизга мустаҳкам иймон, қалб хотиржамлиги, оилавий бахт, соғлик-саломатлик ва баракали ризқ насиб этсин.",
+        "Аллоҳ таоло қилаётган ибодатларимизни, дуоларимизни ва эзгу амалларимизни даргоҳида қабул айласин. Юртимизга тинчлик, хонадонларимизга файзу барака, қалбларимизга меҳр-оқибат ато этсин!",
+        "Жумодус соний ойи барчамизга муборак бўлсин!",
+        "Ҳурмат ва эҳтиром билан,\nASAKA ZIYO жамоаси",
+        "Ислом билан, ҳаёт янада нурли! 🤲"
+      ],
+      "categorySlug": "ilm-va-talim",
+      "newsType": "regional",
+      "sourceName": "Asaka Ziyo Axborot Xizmati",
+      "isVerifiedFact": true,
+      "authorId": "author-tahririyat",
+      "coverImage": "/uploads/1794331183097_file_00000000ec5882469b45ff252a6c0dbf.png",
+      "tags": [
+        "Ilm-maʼrifat"
+      ],
+      "status": "published",
+      "isImportant": true,
+      "isBreaking": false,
+      "publishedAt": "2026-10-11T00:00:00.000Z",
+      "updatedAt": "2026-11-24T11:49:59.709Z",
+      "viewsCount": 0,
+      "likesCount": 0,
+      "_syncedFromMainDb": true,
+      "_serverSyncedAt": "2026-12-03T04:05:30.082Z"
+    }
+  ],
+  "audio": [],
+  "reels": [],
+  "galleries": [],
+  "announcements": [
+    {
+      "id": "ann-1794331680173",
+      "slug": "jumodus-soniy-oyi-muborak-bolsin-barchangizga-tinchlik-va-baraka-tilaymiz",
+      "title": "Жумодус соний ойи муборак бўлсин! Барчангизга тинчлик ва барака тилаймиз",
+      "summary": "Бисмиллаҳир роҳманир роҳийм!\n\nМуборак Жумодус соний ойи кириб келиши муносабати билан барча мўмин-мусулмонларни самимий муборакбод этамиз. Аллоҳ таоло ушбу ойни барчамиз учун хайрли, баракали ва эзгу амалларга бой айласин!\n\nАзиз юртдошлар, қадрли мўмин-мусулмо",
+      "body": "Бисмиллаҳир роҳманир роҳийм!\n\nМуборак Жумодус соний ойи кириб келиши муносабати билан барча мўмин-мусулмонларни самимий муборакбод этамиз. Аллоҳ таоло ушбу ойни барчамиз учун хайрли, баракали ва эзгу амалларга бой айласин!\n\nАзиз юртдошлар, қадрли мўмин-мусулмонлар!\n\nБарчангизни ҳижрий-қамарий тақвимнинг муборак ойларидан бири — Жумодус соний ойи кириб келиши муносабати билан чин қалбимиздан муборакбод этамиз!\n\nЯнги ҳижрий ой — инсон учун ўз қалбини поклаш, эзгу ниятлар қилиш, хайрли амалларга интилиш ва Аллоҳ таолога янада яқин бўлиш учун гўзал бир фурсатдир.\n\nУшбу муборак ойда барчамизга мустаҳкам иймон, қалб хотиржамлиги, оилавий бахт, соғлик-саломатлик ва баракали ризқ насиб этсин.\n\nАллоҳ таоло қилаётган ибодатларимизни, дуоларимизни ва эзгу амалларимизни даргоҳида қабул айласин. Юртимизга тинчлик, хонадонларимизга файзу барака, қалбларимизга меҳр-оқибат ато этсин!\n\nЖумодус соний ойи барчамизга муборак бўлсин!\n\nФалакий ҳисобга кўра, ҳижрий 1448 йил\nЖумодус соний ойининг 1-куни  2026 йил 11 ноябрь чоршанба кунига тўғри келмоқда.\n\nПайғамбаримиз соллаллоҳу алайҳи васаллам қачон янги чиққан ойни кўрсалар шундай дуо қилардилар: \n\"اللَّهُمَّ أَهِلَّهُ عَلَيْنَا بِالْيُمْنِ وَالْإِيمَانِ وَالسَّلَامَةِ وَالْإِسْلَامِ رَبِّي وَرَبُّكَ اللهُ\"\n\nЎқилиши: \"Аллоҳумма аҳиллаҳу алайна бил-юмни вал-иймани, вас-салаамати вал-Ислами, Роббий ва Роббукаллоҳ”.\n\nМаъноси: \"Эй, Аллоҳим!  Бу ойни бизларга барака ва имон, саломатлик ва Ислом ойи қилгин! Эй, ҳилол, менинг ҳам, сенинг ҳам Роббинг Аллоҳдир!\".\n\nҲурмат ва эҳтиром билан,\nASAKA ZIYO жамоаси\n\nИслом билан, ҳаёт янада нурли! 🤲",
+      "category": "general",
+      "isUrgent": false,
+      "isPinned": true,
+      "location": "Asaka Ziyo maʼmuriyati",
+      "organizer": "ASAKA ZIYO Maʼmuriyati",
+      "coverImage": "/uploads/1794331611998_file_00000000ec5882469b45ff252a6c0dbf.png",
+      "status": "published",
+      "publishedAt": "2026-10-11T00:00:00.000Z",
+      "updatedAt": "2026-11-24T11:50:00.404Z",
+      "viewsCount": 0,
+      "_syncedFromMainDb": true,
+      "_serverSyncedAt": "2026-12-03T04:05:30.108Z"
+    }
+  ],
+  "events": [],
+  "mediaLibrary": [
+    {
+      "id": "asset-mx5ng2ft-5497",
+      "fileName": "1796187138905_cover-test.png",
+      "url": "/api/editorial/media-stream/asset-mx5ng2ft-5497",
+      "storagePath": "editorial-media/asset-mx5ng2ft-5497-c414cd0e204d.png",
+      "storageBackend": "firebase_storage",
+      "storageBucket": "test-asaka-ziyo.firebasestorage.app",
+      "sha256": "c414cd0e204de974f73753c7e28d7638e7b3691bb8b1a2bab6b25bb7fed7ce77",
+      "integrityStatus": "ok",
+      "reconciliationStatus": "synced",
+      "mimeType": "image/png",
+      "fileType": "image",
+      "sizeBytes": 70,
+      "altText": "Test Cover",
+      "caption": "",
+      "credit": "ASAKA ZIYO Media",
+      "uploadedAt": "2026-12-02T04:52:18.905Z",
+      "_serverSyncedAt": "2026-12-03T04:05:30.133Z"
+    },
+    {
+      "id": "asset-mx5nf53u-177a",
+      "fileName": "1796187095706_cover-test.png",
+      "url": "/api/editorial/media-stream/asset-mx5nf53u-177a",
+      "storagePath": "editorial-media/asset-mx5nf53u-177a-c414cd0e204d.png",
+      "storageBackend": "firebase_storage",
+      "storageBucket": "test-asaka-ziyo.firebasestorage.app",
+      "sha256": "c414cd0e204de974f73753c7e28d7638e7b3691bb8b1a2bab6b25bb7fed7ce77",
+      "integrityStatus": "ok",
+      "reconciliationStatus": "synced",
+      "mimeType": "image/png",
+      "fileType": "image",
+      "sizeBytes": 70,
+      "altText": "Test Cover",
+      "caption": "",
+      "credit": "ASAKA ZIYO Media",
+      "uploadedAt": "2026-12-02T04:51:35.707Z",
+      "_serverSyncedAt": "2026-12-03T04:05:30.158Z"
+    },
+    {
+      "id": "asset-mx5ncjk0-4093",
+      "fileName": "1796186974464_cover-test.png",
+      "url": "/api/editorial/media-stream/asset-mx5ncjk0-4093",
+      "storagePath": "editorial-media/asset-mx5ncjk0-4093-c414cd0e204d.png",
+      "storageBackend": "firebase_storage",
+      "storageBucket": "test-asaka-ziyo.firebasestorage.app",
+      "sha256": "c414cd0e204de974f73753c7e28d7638e7b3691bb8b1a2bab6b25bb7fed7ce77",
+      "integrityStatus": "ok",
+      "reconciliationStatus": "synced",
+      "mimeType": "image/png",
+      "fileType": "image",
+      "sizeBytes": 70,
+      "altText": "Test Cover",
+      "caption": "",
+      "credit": "ASAKA ZIYO Media",
+      "uploadedAt": "2026-12-02T04:49:34.465Z",
+      "_serverSyncedAt": "2026-12-03T04:05:30.182Z"
+    }
+  ],
+  "analytics": {
+    "pageViews": 54,
+    "searchQueries": [
+      {
+        "query": "Asaka",
+        "count": 4,
+        "lastSearchedAt": "2026-12-01T03:54:57.058Z"
+      }
+    ],
+    "trafficSources": {
+      "web": 55
+    }
+  },
+  "socialPosts": [
+    {
+      "id": "smp-mx6l9gcf-cd92",
+      "slug": "test-youtube-maruza",
+      "platform": "youtube",
+      "originalUrl": "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
+      "embedUrl": "https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ",
+      "contentType": "video",
+      "title": "Test YouTube Maʼruza",
+      "description": "Rasmiy maʼruza",
+      "previewImage": "https://i.ytimg.com/vi/dQw4w9WgXcQ/hqdefault.jpg",
+      "authorName": "ASAKA ZIYO Media",
+      "categorySlug": "jamiyat",
+      "tags": [],
+      "publishedAt": "2026-12-02T20:38:57.240Z",
+      "createdAt": "2026-12-02T20:38:57.240Z",
+      "updatedAt": "2026-12-02T20:38:57.240Z",
+      "status": "published",
+      "displayOrder": 100,
+      "downloadAllowed": false,
+      "externalAvailability": "active",
+      "isDeleted": false,
+      "views": 0
+    }
+  ]
+}
