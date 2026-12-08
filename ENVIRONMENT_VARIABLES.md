@@ -16,9 +16,10 @@ Ushbu loyihada **hech qanday majburiy Environment Variable yoki Secret Value yo�
 - `FIREBASE_SERVICE_ACCOUNT_KEY` (Ixtiyoriy, faqat serverda): JSON formatidagi yoki Base64 kodlangan Firebase Admin Service Account kaliti. Agar kiritilsa, `server.ts` `firebase-admin` SDK orqali ishlaydi; kiritilmasa, `server.ts` `/data/.android_signing_key.pem` kriptografik imzosi bilan himoyalangan **Server-Gate Atomic Batch** orqali toʻgʻridan-toʻgʻri `ai-studio-asakaziyoapp-1ea697da-bde1-4c61-a495-c8b1e8c8ca94` bazasiga xavfsiz yozadi. Hech qachon frontend kodiga chiqarilmaydi.
 
 ### 2. Administrator Autentifikatsiyasi (Server-Side Session)
-- `ADMIN_SESSION_SECRET`: HMAC-SHA256 sessiya imzolash kaliti (kiritilmasa avtomatik generatsiya qilinadi).
-- `ADMIN_INITIAL_USERNAME`: `menageradmin`
-- `ADMIN_INITIAL_PASSWORD`: `menageradmin1`
+- `ADMIN_SESSION_SECRET`: HMAC-SHA256 sessiya imzolash kaliti (productionda majburiy maxfiy oʻzgaruvchi sifatida kiritilishi kerak).
+- `ADMIN_INITIAL_USERNAME`: Administrator login nomi (Secret Manager / `.env` orqali kiritiladi).
+- `ADMIN_INITIAL_PASSWORD`: Administrator paroli (**hech qachon kod yoki hujjatga yozilmaydi**, faqat Secret Manager / server muhit oʻzgaruvchisi orqali beriladi).
+- `PUBLIC_APP_URL` / `APP_URL`: Canonical HTTPS production manzil (masalan, `https://asakaziyo.uz`).
 
 ### 3. Telegram Integratsiyasi (Ixtiyoriy)
 - `TELEGRAM_BOT_TOKEN`: Telegram bot tokeni (masalan, `@BotFather` orqali olinadi). Agar kiritilmasa, admin panelidagi xabarlar simulyatsiya qilinadi va qoralama sifatida saqlanadi.

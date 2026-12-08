@@ -1,6 +1,6 @@
 {
   "packageId": "uz.asakaziyo.app",
-  "host": "ais-pre-fapx6w2wmpoi5wsmt2tmpj-481023568002.asia-southeast1.run.app",
+  "host": "asakaziyo.uz",
   "name": "ASAKA ZIYO",
   "launcherName": "ASAKA ZIYO",
   "display": "standalone",
@@ -13,8 +13,8 @@
   "backgroundColor": "#060B09",
   "enableNotifications": true,
   "startUrl": "/",
-  "iconUrl": "https://ais-pre-fapx6w2wmpoi5wsmt2tmpj-481023568002.asia-southeast1.run.app/pwa-512x512.png",
-  "maskableIconUrl": "https://ais-pre-fapx6w2wmpoi5wsmt2tmpj-481023568002.asia-southeast1.run.app/pwa-maskable-512x512.png",
+  "iconUrl": "https://asakaziyo.uz/pwa-512x512.png",
+  "maskableIconUrl": "https://asakaziyo.uz/pwa-maskable-512x512.png",
   "splashScreenFadeOutDuration": 250,
   "signingKey": {
     "path": "./keystore.jks",
@@ -26,30 +26,30 @@
     {
       "name": "Qur'oni Karim",
       "shortName": "Qur'on",
-      "url": "https://ais-pre-fapx6w2wmpoi5wsmt2tmpj-481023568002.asia-southeast1.run.app/quran",
-      "chosenIconUrl": "https://ais-pre-fapx6w2wmpoi5wsmt2tmpj-481023568002.asia-southeast1.run.app/pwa-192x192.png"
+      "url": "https://asakaziyo.uz/quran",
+      "chosenIconUrl": "https://asakaziyo.uz/pwa-192x192.png"
     },
     {
       "name": "Namoz vaqtlari",
       "shortName": "Namoz",
-      "url": "https://ais-pre-fapx6w2wmpoi5wsmt2tmpj-481023568002.asia-southeast1.run.app/prayer-times",
-      "chosenIconUrl": "https://ais-pre-fapx6w2wmpoi5wsmt2tmpj-481023568002.asia-southeast1.run.app/pwa-192x192.png"
+      "url": "https://asakaziyo.uz/prayer-times",
+      "chosenIconUrl": "https://asakaziyo.uz/pwa-192x192.png"
     },
     {
       "name": "Medialar",
       "shortName": "Medialar",
-      "url": "https://ais-pre-fapx6w2wmpoi5wsmt2tmpj-481023568002.asia-southeast1.run.app/media",
-      "chosenIconUrl": "https://ais-pre-fapx6w2wmpoi5wsmt2tmpj-481023568002.asia-southeast1.run.app/pwa-192x192.png"
+      "url": "https://asakaziyo.uz/media",
+      "chosenIconUrl": "https://asakaziyo.uz/pwa-192x192.png"
     },
     {
       "name": "Tasbeh va Zikrlar",
       "shortName": "Zikr",
-      "url": "https://ais-pre-fapx6w2wmpoi5wsmt2tmpj-481023568002.asia-southeast1.run.app/dhikr",
-      "chosenIconUrl": "https://ais-pre-fapx6w2wmpoi5wsmt2tmpj-481023568002.asia-southeast1.run.app/pwa-192x192.png"
+      "url": "https://asakaziyo.uz/dhikr",
+      "chosenIconUrl": "https://asakaziyo.uz/pwa-192x192.png"
     }
   ],
   "generatorApp": "bubblewrap-cli",
-  "webManifestUrl": "https://ais-pre-fapx6w2wmpoi5wsmt2tmpj-481023568002.asia-southeast1.run.app/manifest.webmanifest",
+  "webManifestUrl": "https://asakaziyo.uz/manifest.webmanifest",
   "fallbackType": "customtabs",
   "features": {
     "locationDelegation": {
@@ -65,7 +65,7 @@
   "enableSiteSettingsShortcut": true,
   "isChromeOSOnly": false,
   "isMetaQuest": false,
-  "fullScopeUrl": "https://ais-pre-fapx6w2wmpoi5wsmt2tmpj-481023568002.asia-southeast1.run.app/",
+  "fullScopeUrl": "https://asakaziyo.uz/",
   "minSdkVersion": 24,
   "targetSdkVersion": 36,
   "orientation": "default",
@@ -76,7 +76,6 @@
     }
   ],
   "additionalTrustedOrigins": [
-    "https://asakaziyo.uz",
     "https://www.asakaziyo.uz"
   ],
   "retainedBundles": [],

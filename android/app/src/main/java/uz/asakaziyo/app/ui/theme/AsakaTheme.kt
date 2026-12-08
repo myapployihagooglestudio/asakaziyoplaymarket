@@ -14,38 +14,41 @@ import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import uz.asakaziyo.app.R
 
 /**
- * ASAKA ZIYO 2026 — Premium Islamic Minimalism Design System
+ * ASAKA ZIYO v9.0.0 — Premium Islamic Minimalism Design System
  *
- * Palette:
- * - Deep Emerald (#031814), Midnight Green (#071E19), OLED Black (#000000)
- * - Champagne Gold (#C6A45C), Soft Gold Glow (#E2C98A)
- * - Warm Ivory (#F8F5EC), Porcelain Surface (#FFFFFF), Graphite (#1C2522)
- * - Spatial Depth Layering, Luminous Borders & Liquid Glass surfaces
+ * Strictly synchronized with `/shared/design-tokens.json`:
+ * - OLED Black (#030706), Deep Forest (#091310), Elevated Surface (#11221C)
+ * - Deep Emerald (#064E3B), Forest Green (#0B3B2D), Vivid Emerald (#10B981)
+ * - Champagne Gold (#C8A85E), Soft Gold (#D8BC78), Muted Bronze (#9A7830)
+ * - Warm Ivory (#F7F4EC), Pearl White (#FCFBF8), Sandstone (#E8E1D3), Graphite (#091813)
  */
 object AsakaColors {
-    val DeepEmerald = Color(0xFF031814)
-    val OledBlack = Color(0xFF000000)
-    val MidnightGreen = Color(0xFF071E19)
-    val EmeraldSurface = Color(0xFF0B2922)
-    val EmeraldPrimary = Color(0xFF0A5C43)
+    val DeepEmerald = Color(0xFF064E3B)
+    val ForestGreen = Color(0xFF0B3B2D)
+    val OledBlack = Color(0xFF030706)
+    val MidnightGreen = Color(0xFF091310)
+    val EmeraldSurface = Color(0xFF11221C)
+    val EmeraldPrimary = Color(0xFF064E3B)
     val EmeraldBright = Color(0xFF10B981)
-    val ChampagneGold = Color(0xFFC6A45C)
-    val GoldLuminous = Color(0xFFE5CA8C)
-    val GoldDeep = Color(0xFF8F7232)
-    val WarmIvory = Color(0xFFF8F5EC)
+    val ChampagneGold = Color(0xFFC8A85E)
+    val GoldLuminous = Color(0xFFD8BC78)
+    val GoldDeep = Color(0xFF9A7830)
+    val WarmIvory = Color(0xFFF7F4EC)
     val IvorySurface = Color(0xFFFFFFFF)
-    val IvoryMuted = Color(0xFFEDE7D8)
-    val Graphite = Color(0xFF1C2522)
-    val GraphiteMuted = Color(0xFF52615B)
-    val DarkTextPrimary = Color(0xFFF6F3EB)
-    val DarkTextSecondary = Color(0xFFA7B8B1)
-    val DangerRose = Color(0xFFE15B64)
+    val IvoryMuted = Color(0xFFE8E1D3)
+    val Graphite = Color(0xFF091813)
+    val GraphiteMuted = Color(0xFF2B463E)
+    val DarkTextPrimary = Color(0xFFF7F4EC)
+    val DarkTextSecondary = Color(0xFFCFDCD6)
+    val DangerRose = Color(0xFFFB7185)
     val InfoSky = Color(0xFF38BDF8)
 }
 
@@ -70,62 +73,62 @@ data class AsakaExtendedColors(
 private val DarkExtendedColors = AsakaExtendedColors(
     isDark = true,
     backgroundGradient = Brush.verticalGradient(
-        colors = listOf(AsakaColors.DeepEmerald, AsakaColors.MidnightGreen, AsakaColors.OledBlack)
+        colors = listOf(Color(0xFF062019), AsakaColors.MidnightGreen, AsakaColors.OledBlack)
     ),
-    glassSurface = Color(0xCC09201B),
-    glassSurfaceElevated = Color(0xE60F2D26),
-    luminousBorder = Color(0x38C6A45C),
+    glassSurface = Color(0xC2091310),
+    glassSurfaceElevated = Color(0xE611221C),
+    luminousBorder = Color(0x3AC8A85E),
     goldAccent = AsakaColors.ChampagneGold,
-    goldSoftBg = Color(0x22C6A45C),
+    goldSoftBg = Color(0x24C8A85E),
     emeraldAccent = AsakaColors.EmeraldBright,
     emeraldSoftBg = Color(0x2410B981),
     textPrimary = AsakaColors.DarkTextPrimary,
     textSecondary = AsakaColors.DarkTextSecondary,
-    textMuted = Color(0xFF70857D),
-    navBarSurface = Color(0xF0051612),
+    textMuted = Color(0xFF8BA49B),
+    navBarSurface = Color(0xF2050D0B),
     danger = AsakaColors.DangerRose
 )
 
 private val LightExtendedColors = AsakaExtendedColors(
     isDark = false,
     backgroundGradient = Brush.verticalGradient(
-        colors = listOf(AsakaColors.WarmIvory, Color(0xFFF3EFE3), AsakaColors.WarmIvory)
+        colors = listOf(AsakaColors.WarmIvory, Color(0xFFF1EDE3), AsakaColors.WarmIvory)
     ),
-    glassSurface = Color(0xEBFFFFFF),
-    glassSurfaceElevated = Color(0xFFFFFFFF),
-    luminousBorder = Color(0x380A5C43),
+    glassSurface = Color(0xCCFCFAF5),
+    glassSurfaceElevated = Color(0xFFFCFBF8),
+    luminousBorder = Color(0x24064E3B),
     goldAccent = AsakaColors.GoldDeep,
-    goldSoftBg = Color(0x1EC6A45C),
+    goldSoftBg = Color(0x1EC8A85E),
     emeraldAccent = AsakaColors.EmeraldPrimary,
-    emeraldSoftBg = Color(0x170A5C43),
+    emeraldSoftBg = Color(0x17064E3B),
     textPrimary = AsakaColors.Graphite,
     textSecondary = AsakaColors.GraphiteMuted,
-    textMuted = Color(0xFF7B8A84),
-    navBarSurface = Color(0xF5FFFFFF),
-    danger = AsakaColors.DangerRose
+    textMuted = Color(0xFF556E65),
+    navBarSurface = Color(0xF5FCFBF8),
+    danger = Color(0xFFBE123C)
 )
 
 val LocalAsakaColors = staticCompositionLocalOf { DarkExtendedColors }
 
 private val AsakaDarkColorScheme = darkColorScheme(
-    primary = AsakaColors.ChampagneGold,
-    onPrimary = AsakaColors.DeepEmerald,
-    primaryContainer = AsakaColors.EmeraldPrimary,
+    primary = AsakaColors.EmeraldBright,
+    onPrimary = AsakaColors.OledBlack,
+    primaryContainer = AsakaColors.DeepEmerald,
     onPrimaryContainer = AsakaColors.DarkTextPrimary,
-    secondary = AsakaColors.EmeraldBright,
-    onSecondary = AsakaColors.DeepEmerald,
-    background = AsakaColors.DeepEmerald,
+    secondary = AsakaColors.ChampagneGold,
+    onSecondary = AsakaColors.OledBlack,
+    background = AsakaColors.OledBlack,
     onBackground = AsakaColors.DarkTextPrimary,
     surface = AsakaColors.MidnightGreen,
     onSurface = AsakaColors.DarkTextPrimary,
     surfaceVariant = AsakaColors.EmeraldSurface,
     onSurfaceVariant = AsakaColors.DarkTextSecondary,
-    outline = Color(0x40C6A45C),
+    outline = Color(0x40C8A85E),
     error = AsakaColors.DangerRose
 )
 
 private val AsakaLightColorScheme = lightColorScheme(
-    primary = AsakaColors.EmeraldPrimary,
+    primary = AsakaColors.DeepEmerald,
     onPrimary = Color.White,
     primaryContainer = AsakaColors.IvoryMuted,
     onPrimaryContainer = AsakaColors.Graphite,
@@ -137,55 +140,71 @@ private val AsakaLightColorScheme = lightColorScheme(
     onSurface = AsakaColors.Graphite,
     surfaceVariant = AsakaColors.IvoryMuted,
     onSurfaceVariant = AsakaColors.GraphiteMuted,
-    outline = Color(0x330A5C43),
-    error = AsakaColors.DangerRose
+    outline = Color(0x24064E3B),
+    error = Color(0xFFBE123C)
+)
+
+val AsakaDisplayFontFamily = FontFamily(
+    Font(R.font.playfair_display, FontWeight.Bold)
+)
+
+val AsakaBodyFontFamily = FontFamily(
+    Font(R.font.plus_jakarta_sans, FontWeight.Normal),
+    Font(R.font.plus_jakarta_sans, FontWeight.Medium),
+    Font(R.font.plus_jakarta_sans, FontWeight.SemiBold),
+    Font(R.font.plus_jakarta_sans, FontWeight.Bold)
+)
+
+val AsakaArabicFontFamily = FontFamily(
+    Font(R.font.amiri, FontWeight.Normal),
+    Font(R.font.amiri, FontWeight.Bold)
 )
 
 val AsakaTypography = Typography(
     displaySmall = TextStyle(
-        fontFamily = FontFamily.SansSerif,
+        fontFamily = AsakaDisplayFontFamily,
         fontWeight = FontWeight.Bold,
         fontSize = 28.sp,
-        lineHeight = 34.sp,
-        letterSpacing = (-0.4).sp
+        lineHeight = 36.sp,
+        letterSpacing = (-0.3).sp
     ),
     headlineSmall = TextStyle(
-        fontFamily = FontFamily.SansSerif,
+        fontFamily = AsakaDisplayFontFamily,
         fontWeight = FontWeight.Bold,
-        fontSize = 21.sp,
-        lineHeight = 27.sp,
+        fontSize = 22.sp,
+        lineHeight = 29.sp,
         letterSpacing = (-0.2).sp
     ),
     titleMedium = TextStyle(
-        fontFamily = FontFamily.SansSerif,
+        fontFamily = AsakaBodyFontFamily,
         fontWeight = FontWeight.SemiBold,
-        fontSize = 16.sp,
-        lineHeight = 22.sp
+        fontSize = 17.sp,
+        lineHeight = 23.sp
     ),
     titleSmall = TextStyle(
-        fontFamily = FontFamily.SansSerif,
+        fontFamily = AsakaBodyFontFamily,
         fontWeight = FontWeight.SemiBold,
-        fontSize = 14.sp,
-        lineHeight = 19.sp
-    ),
-    bodyMedium = TextStyle(
-        fontFamily = FontFamily.SansSerif,
-        fontWeight = FontWeight.Normal,
-        fontSize = 14.sp,
+        fontSize = 15.sp,
         lineHeight = 20.sp
     ),
-    bodySmall = TextStyle(
-        fontFamily = FontFamily.SansSerif,
+    bodyMedium = TextStyle(
+        fontFamily = AsakaBodyFontFamily,
         fontWeight = FontWeight.Normal,
-        fontSize = 12.sp,
-        lineHeight = 17.sp
+        fontSize = 15.sp,
+        lineHeight = 22.sp
+    ),
+    bodySmall = TextStyle(
+        fontFamily = AsakaBodyFontFamily,
+        fontWeight = FontWeight.Normal,
+        fontSize = 13.sp,
+        lineHeight = 19.sp
     ),
     labelMedium = TextStyle(
-        fontFamily = FontFamily.SansSerif,
+        fontFamily = AsakaBodyFontFamily,
         fontWeight = FontWeight.Medium,
-        fontSize = 11.sp,
-        lineHeight = 15.sp,
-        letterSpacing = 0.4.sp
+        fontSize = 12.sp,
+        lineHeight = 16.sp,
+        letterSpacing = 0.3.sp
     )
 )
 

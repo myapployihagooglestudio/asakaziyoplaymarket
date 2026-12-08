@@ -8099,9 +8099,10 @@ const editorialCms = new EditorialCmsService({
   serverDeleteFirestoreDoc,
   onPublishToTelegram: async (payload) => {
     const publicBase = (
+      process.env.PUBLIC_APP_URL ||
       process.env.APP_URL ||
       process.env.SHARED_APP_URL ||
-      'https://ais-pre-fapx6w2wmpoi5wsmt2tmpj-481023568002.asia-southeast1.run.app'
+      'https://asakaziyo.uz'
     ).replace(/\/+$/, '');
     const pathSegment =
       payload.kind === 'article'
@@ -8246,8 +8247,10 @@ const telegramPlatform = createTelegramPlatformRouter({
   centralContentReader: () => {
     const baseDb = readDatabase() as any;
     const publicBase = (
+      process.env.PUBLIC_APP_URL ||
       process.env.APP_URL ||
-      'https://ais-pre-fapx6w2wmpoi5wsmt2tmpj-481023568002.asia-southeast1.run.app'
+      process.env.SHARED_APP_URL ||
+      'https://asakaziyo.uz'
     ).replace(/\/+$/, '');
     const edArticles = editorialCms.listArticles({ limit: 50 }).items.map((a) => ({
       id: a.id,

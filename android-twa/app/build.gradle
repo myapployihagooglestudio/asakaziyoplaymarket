@@ -2,6 +2,8 @@ plugins {
     id 'com.android.application'
 }
 
+apply from: '../twa-config.gradle'
+
 def keystoreProps = new Properties()
 def rootKeystoreFile = rootProject.file("../keystore.properties")
 def twaKeystoreFile = rootProject.file("keystore.properties")
@@ -15,11 +17,12 @@ def resolveSigningValue = { String propKey, String envKey ->
     return keystoreProps.getProperty(propKey) ?: System.getenv(envKey)
 }
 
-def twaHost = (project.findProperty('ASAKA_TWA_HOST') ?: 'ais-pre-fapx6w2wmpoi5wsmt2tmpj-481023568002.asia-southeast1.run.app').toString().trim()
-def twaSecondaryHost = (project.findProperty('ASAKA_TWA_SECONDARY_HOST') ?: 'asakaziyo.uz').toString().trim()
-def twaOrigin = "https://${twaHost}"
-def twaSecondaryOrigin = "https://${twaSecondaryHost}"
-def twaSecondaryWwwOrigin = "https://www.${twaSecondaryHost}"
+def twaCfg = project.ext.asakaTwaConfig
+def twaHost = twaCfg.effectiveHost
+def twaSecondaryHost = twaCfg.secondaryHost
+def twaOrigin = twaCfg.primaryOrigin
+def twaSecondaryOrigin = twaCfg.secondaryOrigin
+def twaSecondaryWwwOrigin = twaCfg.secondaryWwwOrigin
 
 android {
     namespace 'uz.asakaziyo.app'
@@ -34,13 +37,14 @@ android {
         applicationId 'uz.asakaziyo.app'
         minSdk rootProject.ext.minSdkVersion
         targetSdk rootProject.ext.targetSdkVersion
-        // Strictly higher than native /android (800), legacy TWA (701), and published v6 (600)
+        // Strictly higher than backup native /android (800), legacy TWA (701), and published v6 (600)
         versionCode 801
         versionName '8.0.1'
         base.archivesName = "ASAKA_ZIYO_TWA_v${versionName}"
 
         buildConfigField 'String', 'TWA_PRIMARY_ORIGIN', "\"${twaOrigin}\""
         buildConfigField 'String', 'TWA_SECONDARY_ORIGIN', "\"${twaSecondaryOrigin}\""
+        buildConfigField 'boolean', 'TWA_HOST_VERIFIED', "${twaCfg.hostVerified}"
 
         resValue 'string', 'appName', 'ASAKA ZIYO'
         resValue 'string', 'launcherName', 'ASAKA ZIYO'
@@ -56,27 +60,7 @@ android {
         resValue 'string', 'shortcutMediaUrl', "${twaOrigin}/media"
         resValue 'string', 'shortcutDhikrUrl', "${twaOrigin}/dhikr"
         resValue 'string', 'providerAuthority', "${applicationId}.fileprovider"
-        resValue 'string', 'assetStatements', """
-            [{
-                "relation": ["delegate_permission/common.handle_all_urls"],
-                "target": {
-                    "namespace": "web",
-                    "site": "${twaOrigin}"
-                }
-            }, {
-                "relation": ["delegate_permission/common.handle_all_urls"],
-                "target": {
-                    "namespace": "web",
-                    "site": "${twaSecondaryOrigin}"
-                }
-            }, {
-                "relation": ["delegate_permission/common.handle_all_urls"],
-                "target": {
-                    "namespace": "web",
-                    "site": "${twaSecondaryWwwOrigin}"
-                }
-            }]
-        """.stripIndent().replaceAll(/\s+/, ' ').trim()
+        resValue 'string', 'assetStatements', twaCfg.assetStatementsJson
 
         resValue 'color', 'colorPrimary', '#060B09'
         resValue 'color', 'colorPrimaryDark', '#060B09'

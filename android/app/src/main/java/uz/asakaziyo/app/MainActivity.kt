@@ -13,6 +13,7 @@ import android.os.Bundle
 import android.speech.RecognizerIntent
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.setContent
+import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
@@ -54,10 +55,12 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
@@ -116,11 +119,11 @@ class MainActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         installSplashScreen()
+        enableEdgeToEdge()
         super.onCreate(savedInstanceState)
 
-        WindowCompat.setDecorFitsSystemWindows(window, false)
         ensureNotificationChannels()
-        requestNotificationPermissionIfNeeded()
+        AsakaFirebaseMessagingService.registerCurrentTokenIfConfigured(applicationContext)
         handleIncomingIntent(intent)
 
         setContent {
@@ -392,9 +395,12 @@ private fun AsakaV5RootApp(
     val palette = LocalAsakaColors.current
     val snackbarHostState = remember { SnackbarHostState() }
 
-    var currentTab by remember { mutableStateOf(AsakaMainTab.HOME) }
-    var activeModuleId by remember { mutableStateOf<String?>(null) }
-    var showGlobalSearch by remember { mutableStateOf(false) }
+    var currentTabRoute by rememberSaveable { mutableStateOf(AsakaMainTab.HOME.route) }
+    val currentTab = remember(currentTabRoute) {
+        AsakaMainTab.entries.firstOrNull { it.route == currentTabRoute } ?: AsakaMainTab.HOME
+    }
+    var activeModuleId by rememberSaveable { mutableStateOf<String?>(null) }
+    var showGlobalSearch by rememberSaveable { mutableStateOf(false) }
 
     // Route Deep Links, Launcher Shortcuts, Widgets & Notifications
     LaunchedEffect(pendingTargetRoute) {
@@ -416,6 +422,11 @@ private fun AsakaV5RootApp(
             route.contains("article") -> activeModuleId = "articles"
             route.contains("news") -> activeModuleId = "news"
             route.contains("announcement") -> activeModuleId = "announcements"
+            route.contains("ask_imam") || route.contains("ask-imam") || route.contains("imam") -> activeModuleId = "ask_imam"
+            route.contains("mosque_event") || route.contains("event") -> activeModuleId = "mosque_events"
+            route.contains("message") -> activeModuleId = "messages"
+            route.contains("quran_quiz") || route.contains("quran-quiz") -> activeModuleId = "quran_quiz"
+            route.contains("premium") || route.contains("subscription") -> activeModuleId = "premium"
             route.contains("community") || route.contains("chat") -> activeModuleId = "community"
             route.contains("quiz") -> activeModuleId = "quiz"
             route.contains("khatm") -> activeModuleId = "khatm"
@@ -437,26 +448,26 @@ private fun AsakaV5RootApp(
             route.contains("service") -> activeModuleId = "all_services"
             route.contains("quran") || route.contains("mushaf") -> {
                 activeModuleId = null
-                currentTab = AsakaMainTab.QURAN
+                currentTabRoute = AsakaMainTab.QURAN.route
                 if (route.contains("mushaf")) {
                     viewModel.openMushafSurah(state.settings.lastSurahNumber)
                 }
             }
             route.contains("learn") || route.contains("hifz") || route.contains("tajweed") -> {
                 activeModuleId = null
-                currentTab = AsakaMainTab.LEARN
+                currentTabRoute = AsakaMainTab.LEARN.route
             }
             route.contains("audio") || route.contains("qari") -> {
                 activeModuleId = null
-                currentTab = AsakaMainTab.AUDIO
+                currentTabRoute = AsakaMainTab.AUDIO.route
             }
-            route.contains("profile") || route.contains("premium") || route.contains("settings") -> {
+            route.contains("profile") || route.contains("settings") -> {
                 activeModuleId = null
-                currentTab = AsakaMainTab.PROFILE
+                currentTabRoute = AsakaMainTab.PROFILE.route
             }
             else -> {
                 activeModuleId = null
-                currentTab = AsakaMainTab.HOME
+                currentTabRoute = AsakaMainTab.HOME.route
             }
         }
         onConsumePendingRoute()
@@ -484,7 +495,7 @@ private fun AsakaV5RootApp(
             showGlobalSearch -> showGlobalSearch = false
             state.activeSurahNumber != null -> viewModel.closeMushafReader()
             activeModuleId != null -> activeModuleId = null
-            currentTab != AsakaMainTab.HOME -> currentTab = AsakaMainTab.HOME
+            currentTab != AsakaMainTab.HOME -> currentTabRoute = AsakaMainTab.HOME.route
         }
     }
 
@@ -493,6 +504,7 @@ private fun AsakaV5RootApp(
     val strings = LocalAsakaStrings.current
 
     Scaffold(
+        modifier = Modifier.testTag("asaka_root_scaffold"),
         containerColor = Color.Transparent,
         snackbarHost = { SnackbarHost(hostState = snackbarHostState) },
         bottomBar = {
@@ -510,7 +522,7 @@ private fun AsakaV5RootApp(
                         currentTab = currentTab,
                         onSelectTab = { tab ->
                             activeModuleId = null
-                            currentTab = tab
+                            currentTabRoute = tab.route
                         }
                     )
                 }
@@ -535,10 +547,11 @@ private fun AsakaV5RootApp(
                             AsakaMainTab.PROFILE -> strings.navProfile
                         }
                         NavigationRailItem(
+                            modifier = Modifier.testTag("rail_${tab.route}"),
                             selected = currentTab == tab,
                             onClick = {
                                 activeModuleId = null
-                                currentTab = tab
+                                currentTabRoute = tab.route
                             },
                             icon = { Icon(tab.icon, contentDescription = label) },
                             label = { Text(label) }
@@ -562,11 +575,11 @@ private fun AsakaV5RootApp(
                         onBack = { activeModuleId = null },
                         onOpenModule = { target ->
                             when (target) {
-                                "home" -> { activeModuleId = null; currentTab = AsakaMainTab.HOME }
-                                "quran", "mushaf" -> { activeModuleId = null; currentTab = AsakaMainTab.QURAN }
-                                "learn", "hifz", "tajweed" -> { activeModuleId = null; currentTab = AsakaMainTab.LEARN }
-                                "audio", "qaris" -> { activeModuleId = null; currentTab = AsakaMainTab.AUDIO }
-                                "profile", "premium" -> { activeModuleId = null; currentTab = AsakaMainTab.PROFILE }
+                                "home" -> { activeModuleId = null; currentTabRoute = AsakaMainTab.HOME.route }
+                                "quran", "mushaf" -> { activeModuleId = null; currentTabRoute = AsakaMainTab.QURAN.route }
+                                "learn", "hifz", "tajweed" -> { activeModuleId = null; currentTabRoute = AsakaMainTab.LEARN.route }
+                                "audio", "qaris" -> { activeModuleId = null; currentTabRoute = AsakaMainTab.AUDIO.route }
+                                "profile", "premium" -> { activeModuleId = null; currentTabRoute = AsakaMainTab.PROFILE.route }
                                 else -> activeModuleId = target
                             }
                         },
@@ -589,13 +602,13 @@ private fun AsakaV5RootApp(
                             onOpenSearch = { showGlobalSearch = true },
                             onOpenModule = { activeModuleId = it },
                             onContinueQuran = { surahNum ->
-                                currentTab = AsakaMainTab.QURAN
+                                currentTabRoute = AsakaMainTab.QURAN.route
                                 viewModel.openMushafSurah(surahNum)
                             },
                             onLogMinutes = { viewModel.logReadingMinutes(5) },
-                            onOpenAudio = { currentTab = AsakaMainTab.AUDIO },
-                            onOpenLearn = { currentTab = AsakaMainTab.LEARN },
-                            onOpenPremium = { currentTab = AsakaMainTab.PROFILE },
+                            onOpenAudio = { currentTabRoute = AsakaMainTab.AUDIO.route },
+                            onOpenLearn = { currentTabRoute = AsakaMainTab.LEARN.route },
+                            onOpenPremium = { currentTabRoute = AsakaMainTab.PROFILE.route },
                             onToggleBlock = { blockId, visible -> viewModel.updateHomeBlockVisibility(blockId, visible) },
                             onMoveBlock = { blockId, delta -> viewModel.moveHomeBlock(blockId, delta) }
                         )
@@ -613,7 +626,7 @@ private fun AsakaV5RootApp(
                             onAddHifz = { s, f, t, m -> viewModel.addOrUpdateHifz(s, f, t, m) },
                             onRecordMurojaa = { item, mastery -> viewModel.recordMurojaaReview(item, mastery) },
                             onOpenSurah = { surahNum ->
-                                currentTab = AsakaMainTab.QURAN
+                                currentTabRoute = AsakaMainTab.QURAN.route
                                 viewModel.openMushafSurah(surahNum)
                             }
                         )
@@ -680,12 +693,12 @@ private fun AsakaV5RootApp(
             onDismiss = { showGlobalSearch = false },
             onOpenSurah = { surahNum ->
                 activeModuleId = null
-                currentTab = AsakaMainTab.QURAN
+                currentTabRoute = AsakaMainTab.QURAN.route
                 viewModel.openMushafSurah(surahNum)
             },
             onSelectQari = { qari ->
                 activeModuleId = null
-                currentTab = AsakaMainTab.AUDIO
+                currentTabRoute = AsakaMainTab.AUDIO.route
                 viewModel.selectQari(qari)
             },
             onOpenModule = { moduleId ->
@@ -701,7 +714,7 @@ private fun AsakaV5RootApp(
             onDismiss = { viewModel.dismissPremiumGate() },
             onGoToPremium = {
                 activeModuleId = null
-                currentTab = AsakaMainTab.PROFILE
+                currentTabRoute = AsakaMainTab.PROFILE.route
             }
         )
     }

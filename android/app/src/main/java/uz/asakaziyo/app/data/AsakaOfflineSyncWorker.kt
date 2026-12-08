@@ -157,27 +157,31 @@ class AsakaOfflineSyncWorker(
         private const val PERIODIC_WORK_NAME = "asaka_ziyo_periodic_sync_v6"
 
         fun schedulePeriodicSync(context: Context) {
-            val constraints = Constraints.Builder()
-                .setRequiredNetworkType(NetworkType.CONNECTED)
-                .build()
-            val req = PeriodicWorkRequestBuilder<AsakaOfflineSyncWorker>(3, TimeUnit.HOURS)
-                .setConstraints(constraints)
-                .build()
-            WorkManager.getInstance(context).enqueueUniquePeriodicWork(
-                PERIODIC_WORK_NAME,
-                ExistingPeriodicWorkPolicy.KEEP,
-                req
-            )
+            runCatching {
+                val constraints = Constraints.Builder()
+                    .setRequiredNetworkType(NetworkType.CONNECTED)
+                    .build()
+                val req = PeriodicWorkRequestBuilder<AsakaOfflineSyncWorker>(3, TimeUnit.HOURS)
+                    .setConstraints(constraints)
+                    .build()
+                WorkManager.getInstance(context.applicationContext).enqueueUniquePeriodicWork(
+                    PERIODIC_WORK_NAME,
+                    ExistingPeriodicWorkPolicy.KEEP,
+                    req
+                )
+            }
         }
 
         fun enqueueImmediateSync(context: Context) {
-            val constraints = Constraints.Builder()
-                .setRequiredNetworkType(NetworkType.CONNECTED)
-                .build()
-            val req = OneTimeWorkRequestBuilder<AsakaOfflineSyncWorker>()
-                .setConstraints(constraints)
-                .build()
-            WorkManager.getInstance(context).enqueue(req)
+            runCatching {
+                val constraints = Constraints.Builder()
+                    .setRequiredNetworkType(NetworkType.CONNECTED)
+                    .build()
+                val req = OneTimeWorkRequestBuilder<AsakaOfflineSyncWorker>()
+                    .setConstraints(constraints)
+                    .build()
+                WorkManager.getInstance(context.applicationContext).enqueue(req)
+            }
         }
     }
 }

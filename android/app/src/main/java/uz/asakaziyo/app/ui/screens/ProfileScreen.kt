@@ -154,8 +154,8 @@ fun ProfileScreen(
                         Column {
                             Text(strings.premiumHub, style = MaterialTheme.typography.titleMedium, color = palette.goldAccent)
                             Text(
-                                if (isPrem) "Faol: ${state.subscription?.status} · ${state.subscription?.daysRemaining ?: 0} kun qoldi"
-                                else "Bepul (Free) · Barcha 17 boʻlim boʻyicha yagona obuna",
+                                if (isPrem) "${strings.pick("Faol", "Фаол", "Активен", "Active")}: ${state.subscription?.status} · ${state.subscription?.daysRemaining ?: 0} ${strings.pick("kun qoldi", "кун қолди", "дн. осталось", "days left")}"
+                                else strings.pick("Bepul (Free) · Barcha boʻlimlar boʻyicha yagona obuna", "Бепул (Free) · Барча бўлимлар бўйича ягона обуна", "Бесплатно (Free) · Единая подписка на все модули", "Free Plan · Unified subscription across all modules"),
                                 style = MaterialTheme.typography.bodySmall,
                                 color = palette.textSecondary
                             )
@@ -176,8 +176,8 @@ fun ProfileScreen(
                                 ) {
                                     Column(modifier = Modifier.padding(10.dp)) {
                                         Text(plan.nameUz, style = MaterialTheme.typography.labelMedium, color = palette.goldAccent, fontWeight = FontWeight.Bold)
-                                        Text("${plan.priceUzs} soʻm", style = MaterialTheme.typography.titleSmall, color = palette.textPrimary)
-                                        Text("${plan.durationDays} kun", style = MaterialTheme.typography.labelMedium, color = palette.textMuted)
+                                        Text("${plan.priceUzs} ${strings.pick("soʻm", "сўм", "сум", "UZS")}", style = MaterialTheme.typography.titleSmall, color = palette.textPrimary)
+                                        Text("${plan.durationDays} ${strings.pick("kun", "кун", "дней", "days")}", style = MaterialTheme.typography.labelMedium, color = palette.textMuted)
                                     }
                                 }
                             }
@@ -188,7 +188,7 @@ fun ProfileScreen(
                                 Column(modifier = Modifier.padding(10.dp)) {
                                     Text("${state.cardConfig.bankName} · ${state.cardConfig.cardholderName}", style = MaterialTheme.typography.labelMedium, color = palette.emeraldAccent)
                                     Text(state.cardConfig.cardNumber, style = MaterialTheme.typography.titleSmall, color = palette.textPrimary, fontWeight = FontWeight.Bold)
-                                    Text("PIN, CVV yoki SMS kod hech qachon soʻralmaydi!", style = MaterialTheme.typography.labelMedium, color = palette.textMuted)
+                                    Text(strings.pick("PIN, CVV yoki SMS kod hech qachon soʻralmaydi!", "PIN, CVV ёки SMS код ҳеч қачон сўралмайди!", "PIN, CVV и SMS-коды никогда не запрашиваются!", "PIN, CVV, or SMS codes are never requested!"), style = MaterialTheme.typography.labelMedium, color = palette.textMuted)
                                 }
                             }
                         }
@@ -196,7 +196,7 @@ fun ProfileScreen(
                         OutlinedTextField(
                             value = receiptRef,
                             onValueChange = { receiptRef = it },
-                            label = { Text("Toʻlov cheki / izoh raqami") },
+                            label = { Text(strings.pick("Toʻlov cheki / izoh raqami", "Тўлов чеки / изоҳ рақами", "Номер чека / комментарий", "Payment receipt / note")) },
                             singleLine = true,
                             modifier = Modifier.fillMaxWidth()
                         )
@@ -209,7 +209,7 @@ fun ProfileScreen(
                             },
                             colors = ButtonDefaults.buttonColors(containerColor = palette.goldAccent, contentColor = Color(0xFF031814)),
                             modifier = Modifier.fillMaxWidth()
-                        ) { Text("Premium soʻrovini yuborish") }
+                        ) { Text(strings.pick("Premium soʻrovini yuborish", "Premium сўровини юбориш", "Отправить заявку на Premium", "Submit Premium Request")) }
                     }
 
                     // Promo Code Redemption
@@ -217,7 +217,7 @@ fun ProfileScreen(
                         OutlinedTextField(
                             value = promoInput,
                             onValueChange = { promoInput = it },
-                            label = { Text("Promokod") },
+                            label = { Text(strings.pick("Promokod", "Промокод", "Промокод", "Promo code")) },
                             singleLine = true,
                             modifier = Modifier.weight(1f)
                         )
@@ -226,7 +226,7 @@ fun ProfileScreen(
                                 onRedeemPromo(promoInput)
                                 promoInput = ""
                             }
-                        }) { Text("Faollashtirish", color = palette.goldAccent) }
+                        }) { Text(strings.pick("Faollashtirish", "Фаоллаштириш", "Активировать", "Redeem"), color = palette.goldAccent) }
                     }
 
                     // Fair Random Draws
@@ -235,17 +235,18 @@ fun ProfileScreen(
                             Row(modifier = Modifier.padding(10.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.SpaceBetween) {
                                 Column(modifier = Modifier.weight(1f)) {
                                     Text(draw.titleUz, style = MaterialTheme.typography.titleSmall, color = palette.textPrimary)
-                                    Text("${draw.prizeDays} kun Premium · ${draw.entriesCount} ishtirokchi", style = MaterialTheme.typography.labelMedium, color = palette.textSecondary)
+                                    Text("${draw.prizeDays} ${strings.pick("kun Premium", "кун Premium", "дней Premium", "days Premium")} · ${draw.entriesCount} ${strings.pick("ishtirokchi", "иштирокчи", "участников", "entries")}", style = MaterialTheme.typography.labelMedium, color = palette.textSecondary)
                                 }
-                                OutlinedButton(onClick = { onJoinDraw(draw.id) }) { Text("Qatnashish", color = palette.emeraldAccent) }
+                                OutlinedButton(onClick = { onJoinDraw(draw.id) }) { Text(strings.pick("Qatnashish", "Қатнашиш", "Участвовать", "Join"), color = palette.emeraldAccent) }
                             }
                         }
                     }
 
-                    // Cross-Module Entitlements Preview (All 17 modules)
+                    // Cross-Module Entitlements Preview
                     OutlinedButton(onClick = { showAllFeatures = !showAllFeatures }, modifier = Modifier.fillMaxWidth()) {
                         Text(
-                            if (showAllFeatures) "Funksiyalar roʻyxatini yopish" else "Barcha ${state.entitlements.size} funksiya huquqlarini koʻrish",
+                            if (showAllFeatures) strings.pick("Funksiyalar roʻyxatini yopish", "Функсиялар рўйхатини ёпиш", "Скрыть список функций", "Hide feature permissions")
+                            else "${strings.pick("Barcha", "Барча", "Все", "View all")} ${state.entitlements.size} ${strings.pick("funksiya huquqlarini koʻrish", "функсия ҳуқуқларини кўриш", "прав доступа", "feature permissions")}",
                             color = palette.textPrimary
                         )
                     }
@@ -255,8 +256,8 @@ fun ProfileScreen(
                                 Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
                                     Text(f.titleUz, style = MaterialTheme.typography.bodySmall, color = palette.textPrimary, modifier = Modifier.weight(1f))
                                     val badge = when {
-                                        !f.isEnabled -> "Oʻchiq"
-                                        f.allowed && f.limit == null -> "Cheksiz"
+                                        !f.isEnabled -> strings.pick("Oʻchiq", "Ўчиқ", "Выкл", "Off")
+                                        f.allowed && f.limit == null -> strings.pick("Cheksiz", "Чексиз", "Безлимит", "Unlimited")
                                         f.allowed -> "${f.remaining ?: 0}/${f.limit}"
                                         else -> "Premium"
                                     }

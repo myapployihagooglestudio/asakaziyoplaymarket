@@ -33,7 +33,7 @@ data class UserAppSettings(
     val hifzReminderEnabled: Boolean = true,
     val dhikrReminderEnabled: Boolean = true,
     val dailyDhikrGoal: Int = 99,
-    val onboardingCompleted: Boolean = false
+    val onboardingCompleted: Boolean = true
 )
 
 data class BookmarkItem(

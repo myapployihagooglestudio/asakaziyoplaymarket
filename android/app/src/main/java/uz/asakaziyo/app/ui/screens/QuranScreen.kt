@@ -60,6 +60,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import uz.asakaziyo.app.data.AsakaCatalogData
 import uz.asakaziyo.app.data.MushafAyah
+import uz.asakaziyo.app.ui.theme.AsakaArabicFontFamily
 import uz.asakaziyo.app.ui.theme.AsakaGlassCard
 import uz.asakaziyo.app.ui.theme.AsakaShimmerBox
 import uz.asakaziyo.app.ui.theme.LocalAsakaColors
@@ -346,6 +347,7 @@ private fun NativeMushafReader(
                         Text(
                             text = "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ",
                             color = palette.goldAccent,
+                            fontFamily = AsakaArabicFontFamily,
                             fontSize = (fontSize + 2).sp,
                             textAlign = TextAlign.Center,
                             modifier = Modifier.fillMaxWidth().padding(vertical = 8.dp)
@@ -410,8 +412,9 @@ private fun NativeMushafReader(
                                 Text(
                                     text = ayah.arabicText,
                                     color = arabicColor,
+                                    fontFamily = AsakaArabicFontFamily,
                                     fontSize = fontSize.sp,
-                                    lineHeight = (fontSize * 1.75f).sp,
+                                    lineHeight = (fontSize * 1.85f).sp,
                                     modifier = Modifier.fillMaxWidth()
                                 )
                             }

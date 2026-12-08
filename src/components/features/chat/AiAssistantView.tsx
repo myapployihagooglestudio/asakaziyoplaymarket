@@ -31,7 +31,9 @@ import {
   Activity,
   Loader2,
 } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 import { NavigationTab, SupportedLocale } from '../../../types';
+import { toNewUzbekAlphabet } from '../../../utils/newUzbekAlphabet';
 import { auth, db, isAdminAuthenticated } from '../../../utils/firebaseClient';
 import { doc, setDoc, deleteDoc } from 'firebase/firestore';
 import { GeometricPattern } from '../../ui/GeometricPattern';
@@ -132,14 +134,21 @@ function getActiveConversationOwnerId(): string {
   return getActiveEcosystemUserId();
 }
 
+function normalizeSupportedLocale(raw?: string): SupportedLocale {
+  if (raw === 'uz-Cyrl' || raw === 'uz-Latn-new' || raw === 'ru' || raw === 'en') {
+    return raw;
+  }
+  return 'uz-Latn';
+}
+
 function getWelcomeMessage(locale: SupportedLocale): ChatMessage {
+  const uzLatnWelcome =
+    'Assalomu alaykum va rahmatullohi va barakatuh! Men ASAKA ZIYO AI AGENT — yagona aqlli islomiy ekotizim yordamchisiman. Men Asaka 8 mahal namoz taqvimini jonli tekshiraman, Qurʼoni Karim va Tafsiri Hilol manbalaridan izlayman, sahih hadis va duolarni topaman, ilova boʻlimlarini ochib beraman hamda murakkab sharʼiy masalalarda sizni Imom-xatib yoki maʼmuriyatga yoʻnaltiraman.';
   const textMap: Record<SupportedLocale, string> = {
-    'uz-Latn':
-      'Assalomu alaykum va rahmatullohi va barakatuh! Men ASAKA ZIYO AI AGENT — yagona aqlli islomiy ekotizim yordamchisiman. Men Asaka 8 mahal namoz taqvimini jonli tekshiraman, Qurʼoni Karim va Tafsiri Hilol manbalaridan izlayman, sahih hadis va duolarni topaman, ilova boʻlimlarini ochib beraman hamda murakkab sharʼiy masalalarda sizni Imom-xatib yoki maʼmuriyatga yoʻnaltiraman.',
+    'uz-Latn': uzLatnWelcome,
     'uz-Cyrl':
       'Ассалому алайкум ва раҳматуллоҳи ва баракатуҳ! Мен АСАКА ЗИЁ AI AGENT — ягона ақлли исломий экотизим ёрдамчисиман. Асака 8 маҳал намоз тақвимини жонли текшираман, Қуръони Карим ва Тафсири Ҳилолдан излайман, саҳиҳ ҳадис ва дуоларни топаман, илова бўлимларини очиб бераман ҳамда зарур ҳолда Имом-хатибга йўналтираман.',
-    'uz-Latn-new':
-      'Assalomu alaykum va rahmatullohi va barakatuh! Men ASAKA ZIYO AI AGENT — yagona aqlli islomiy ekotizim yordamchisiman. Men Asaka 8 mahal namoz taqvimini jonli tekshiraman, Qurʼoni Karim va Tafsiri Hilol manbalaridan izlayman, sahih hadis va duolarni topaman, ilova boʻlimlarini ochib beraman hamda zarur holda Imom-xatibga yoʻnaltiraman.',
+    'uz-Latn-new': toNewUzbekAlphabet(uzLatnWelcome),
     ru: 'Ассаляму алейкум ва рахматуллахи ва баракатух! Я — ASAKA ZIYO AI AGENT. Проверяю актуальное расписание намазов Асаки, ищу по Корану (Тафсири Хилал), достоверным хадисам и дуа, открываю нужные разделы приложения и при необходимости направляю обращение имаму или администратору.',
     en: 'Assalamu Alaikum wa Rahmatullahi wa Barakatuh! I am ASAKA ZIYO AI AGENT — your unified intelligent Islamic ecosystem agent. I verify live Asaka prayer schedules, search Quran & Tafsiri Hilol, authentic Hadiths and Duas, launch permitted app sections, and escalate personal Shariah inquiries to our Imam or Mosque Administration when needed.',
   };
@@ -169,7 +178,7 @@ const AGENT_STARTERS: AgentStarter[] = [
     prompt: {
       'uz-Latn': 'Asaka shahri uchun bugungi 8 mahal namoz vaqtlarini tekshirib bering va Namoz vaqtlari boʻlimini ochish tugmasini tayyorlang.',
       'uz-Cyrl': 'Асака шаҳри учун бугунги 8 маҳал намоз вақтларини текшириб беринг ва Намоз вақтлари бўлимини очиш тугмасини тайёрланг.',
-      'uz-Latn-new': 'Asaka shahri uchun bugungi 8 mahal namoz vaqtlarini tekshirib bering va Namoz vaqtlari boʻlimini ochish tugmasini tayyorlang.',
+      'uz-Latn-new': toNewUzbekAlphabet('Asaka shahri uchun bugungi 8 mahal namoz vaqtlarini tekshirib bering va Namoz vaqtlari boʻlimini ochish tugmasini tayyorlang.'),
       ru: 'Проверь сегодняшнее расписание 8 намазов в Асаке и подготовь переход в раздел расписания.',
       en: 'Check today’s verified 8-time prayer schedule for Asaka and provide quick navigation to Prayer Times.',
     },
@@ -182,7 +191,7 @@ const AGENT_STARTERS: AgentStarter[] = [
     prompt: {
       'uz-Latn': 'Yosin surasi (36-sura) haqida Tafsiri Hilol asosida qisqacha maʼlumot bering va Qurʼoni Karim boʻlimiga oʻtishni taklif qiling.',
       'uz-Cyrl': 'Ёсин сураси (36-сура) ҳақида Тафсири Ҳилол асосида қисқача маълумот беринг ва Қуръони Карим бўлимига ўтишни таклиф қилинг.',
-      'uz-Latn-new': 'Yosin surasi (36-sura) haqida Tafsiri Hilol asosida qisqacha maʼlumot bering va Qurʼoni Karim boʻlimiga oʻtishni taklif qiling.',
+      'uz-Latn-new': toNewUzbekAlphabet('Yosin surasi (36-sura) haqida Tafsiri Hilol asosida qisqacha maʼlumot bering va Qurʼoni Karim boʻlimiga oʻtishni taklif qiling.'),
       ru: 'Дай краткий обзор суры Ясин (36) на основе Тафсири Хилал и открой раздел Корана.',
       en: 'Provide an overview of Surah Yasin (36) from Tafsiri Hilol and link me to the Quran section.',
     },
@@ -195,7 +204,7 @@ const AGENT_STARTERS: AgentStarter[] = [
     prompt: {
       'uz-Latn': 'Ilm olish va sabr fazilati haqida bazamizdagi sahih hadislarni izlab keltiring.',
       'uz-Cyrl': 'Илм олиш ва сабр фазилати ҳақида базамиздаги саҳиҳ ҳадисларни излаб келтиринг.',
-      'uz-Latn-new': 'Ilm olish va sabr fazilati haqida bazamizdagi sahih hadislarni izlab keltiring.',
+      'uz-Latn-new': toNewUzbekAlphabet('Ilm olish va sabr fazilati haqida bazamizdagi sahih hadislarni izlab keltiring.'),
       ru: 'Найди достоверные хадисы из нашей базы о поиске знаний и терпении.',
       en: 'Search our verified database for authentic Hadiths about seeking knowledge and patience.',
     },
@@ -208,7 +217,7 @@ const AGENT_STARTERS: AgentStarter[] = [
     prompt: {
       'uz-Latn': 'Tonggi zikr va duolardan eng muhimlarini arabcha matni bilan topib bering va Tasbeh boʻlimini ochish imkonini bering.',
       'uz-Cyrl': 'Тонгги зикр ва дуолардан энг муҳимларини арабча матни билан топиб беринг ва Тасбеҳ бўлимини очиш имконини беринг.',
-      'uz-Latn-new': 'Tonggi zikr va duolardan eng muhimlarini arabcha matni bilan topib bering va Tasbeh boʻlimini ochish imkonini bering.',
+      'uz-Latn-new': toNewUzbekAlphabet('Tonggi zikr va duolardan eng muhimlarini arabcha matni bilan topib bering va Tasbeh boʻlimini ochish imkonini bering.'),
       ru: 'Найди важные утренние азкары с арабским текстом и открой раздел цифрового тасбиха.',
       en: 'Find authentic morning adhkar with Arabic text and open the Digital Tasbih section.',
     },
@@ -221,7 +230,7 @@ const AGENT_STARTERS: AgentStarter[] = [
     prompt: {
       'uz-Latn': 'Asaka shahrida Qibla yoʻnalishi necha gradus va «MuhammadSolih Hoji» jomeʼ masjidi haqida maʼlumot bering.',
       'uz-Cyrl': 'Асака шаҳрида Қибла йўналиши неча градус ва «МуҳаммадСолиҳ Ҳожи» жомеъ масжиди ҳақида маълумот беринг.',
-      'uz-Latn-new': 'Asaka shahrida Qibla yoʻnalishi necha gradus va «MuhammadSolih Hoji» jomeʼ masjidi haqida maʼlumot bering.',
+      'uz-Latn-new': toNewUzbekAlphabet('Asaka shahrida Qibla yoʻnalishi necha gradus va «MuhammadSolih Hoji» jomeʼ masjidi haqida maʼlumot bering.'),
       ru: 'Какой угол Киблы в городе Асака и какая информация есть о мечети МухаммадСолих Ходжи?',
       en: 'What is the Qibla direction in Asaka and details about MuhammadSolih Hoji Mosque?',
     },
@@ -234,13 +243,23 @@ export const AiAssistantView: React.FC<AiAssistantViewProps> = ({
   onOpenTvMode,
   onToggleTheme,
 }) => {
-  const [locale, setLocale] = useState<SupportedLocale>('uz-Latn');
+  const { i18n } = useTranslation();
+  const initialLocale = normalizeSupportedLocale(i18n.language);
+  const [locale, setLocale] = useState<SupportedLocale>(initialLocale);
   const [routingMode, setRoutingMode] = useState<AgentRoutingMode>('auto');
   const { isPremium, features: userFeatures, refresh: refreshEntitlements } = useUserEntitlements();
   const [gateModalDecision, setGateModalDecision] = useState<ClientFeatureDecision | null>(null);
   const [conversations, setConversations] = useState<AiConversationRecord[]>([]);
   const [activeConversationId, setActiveConversationId] = useState<string>('');
-  const [messages, setMessages] = useState<ChatMessage[]>([getWelcomeMessage('uz-Latn')]);
+  const [messages, setMessages] = useState<ChatMessage[]>([getWelcomeMessage(initialLocale)]);
+
+  useEffect(() => {
+    const nextLocale = normalizeSupportedLocale(i18n.language);
+    setLocale((prev) => (prev === nextLocale ? prev : nextLocale));
+    setMessages((prev) =>
+      prev.length === 1 && prev[0].id === 'msg-welcome' ? [getWelcomeMessage(nextLocale)] : prev
+    );
+  }, [i18n.language]);
   const [inputVal, setInputVal] = useState('');
   const [isLoading, setIsLoading] = useState(false);
   const [isStreaming, setIsStreaming] = useState(false);

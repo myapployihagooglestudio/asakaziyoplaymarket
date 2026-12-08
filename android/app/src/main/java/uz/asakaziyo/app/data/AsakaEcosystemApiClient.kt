@@ -669,6 +669,33 @@ object AsakaEcosystemApiClient {
         return null
     }
 
+    suspend fun fetchQuranQuizArchiveDates(): List<String> {
+        val archiveRes = requestRaw("GET", "/api/quran-quiz/archive")
+        if (archiveRes.code != 200 || archiveRes.json == null) return emptyList()
+        val items = archiveRes.json.optJSONArray("items") ?: archiveRes.json.optJSONArray("archive") ?: return emptyList()
+        val dates = mutableListOf<String>()
+        for (i in 0 until items.length()) {
+            val o = items.optJSONObject(i) ?: continue
+            val d = o.optString("dateIso", o.optString("date", "")).trim()
+            if (d.isNotBlank() && d !in dates) dates.add(d)
+        }
+        return dates
+    }
+
+    suspend fun registerMosqueEvent(eventSlugOrId: String, attendeeKey: String): Pair<Boolean, String> {
+        val encoded = URLEncoder.encode(eventSlugOrId.trim(), "UTF-8")
+        val body = JSONObject().apply {
+            put("attendeeKey", attendeeKey)
+            put("platform", "android")
+        }
+        val res = requestRaw("POST", "/api/editorial/events/$encoded/register", body)
+        return if (res.code in 200..299 && res.json?.optBoolean("ok", true) == true) {
+            true to "Tadbirga roʻyxatdan oʻtdingiz!"
+        } else {
+            false to (res.json?.optString("error", "Server bilan bogʻlanib boʻlmadi") ?: "Tarmoq xatoligi")
+        }
+    }
+
     suspend fun submitQuranQuizAttempt(userId: String, quizId: String, selectedIndex: Int, isCorrect: Boolean): Boolean {
         val body = JSONObject().apply {
             put("userId", userId)

@@ -152,6 +152,16 @@ fun IslamicModuleRouterScreen(
             vm = vm,
             onBack = onBack
         )
+        "messages" -> CommunityScreen(
+            initialTab = "chat",
+            state = state,
+            vm = vm,
+            onBack = onBack
+        )
+        "ask_imam" -> AskImamV9Screen(state = state, vm = vm, onBack = onBack)
+        "mosque_events" -> MosqueEventsV9Screen(state = state, vm = vm, onBack = onBack)
+        "premium" -> PremiumSubscriptionV9Screen(state = state, vm = vm, onBack = onBack)
+        "quran_quiz" -> QuranQuizV9Screen(state = state, vm = vm, onBack = onBack)
         "quiz", "khatm" -> QuizAndKhatmScreen(
             initialTab = moduleId,
             state = state,

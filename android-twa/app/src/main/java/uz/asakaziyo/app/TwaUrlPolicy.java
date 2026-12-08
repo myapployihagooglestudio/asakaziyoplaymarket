@@ -5,8 +5,9 @@ import java.util.Locale;
 
 /**
  * Pure-Java URL validation policy for ASAKA ZIYO Trusted Web Activity (TWA).
- * Ensures only verified HTTPS origins belonging to ASAKA ZIYO can be launched
- * inside the TWA surface, falling back safely to the canonical launch URL.
+ * Ensures only verified canonical HTTPS origins belonging to ASAKA ZIYO can be launched
+ * inside the TWA surface, rejecting cleartext, untrusted, and temporary preview/dev hosts
+ * in production builds and falling back safely to the canonical launch URL.
  */
 public final class TwaUrlPolicy {
     private TwaUrlPolicy() {
@@ -18,6 +19,16 @@ public final class TwaUrlPolicy {
             String primaryHost,
             String secondaryHost
     ) {
+        return resolveLaunchingUrl(candidateUrl, defaultLaunchUrl, primaryHost, secondaryHost, false);
+    }
+
+    public static String resolveLaunchingUrl(
+            String candidateUrl,
+            String defaultLaunchUrl,
+            String primaryHost,
+            String secondaryHost,
+            boolean allowTemporaryHosts
+    ) {
         if (candidateUrl == null || candidateUrl.trim().isEmpty()) {
             return defaultLaunchUrl;
         }
@@ -28,7 +39,7 @@ public final class TwaUrlPolicy {
             if (scheme == null || !"https".equalsIgnoreCase(scheme) || host == null || host.isEmpty()) {
                 return defaultLaunchUrl;
             }
-            if (isTrustedHost(host, primaryHost, secondaryHost)) {
+            if (isTrustedHost(host, primaryHost, secondaryHost, allowTemporaryHosts)) {
                 return uri.toString();
             }
         } catch (IllegalArgumentException ignored) {
@@ -38,14 +49,26 @@ public final class TwaUrlPolicy {
     }
 
     public static boolean isTrustedHost(String host, String primaryHost, String secondaryHost) {
+        return isTrustedHost(host, primaryHost, secondaryHost, false);
+    }
+
+    public static boolean isTrustedHost(
+            String host,
+            String primaryHost,
+            String secondaryHost,
+            boolean allowTemporaryHosts
+    ) {
         if (host == null || host.trim().isEmpty()) {
             return false;
         }
-        String normalized = host.trim().toLowerCase(Locale.US);
+        String normalized = normalizeHost(host);
+        if (!allowTemporaryHosts && isTemporaryPreviewHost(normalized)) {
+            return false;
+        }
         String primary = normalizeHost(primaryHost);
         String secondary = normalizeHost(secondaryHost);
 
-        if (!primary.isEmpty() && normalized.equals(primary)) {
+        if (!primary.isEmpty() && (normalized.equals(primary) || normalized.equals("www." + primary))) {
             return true;
         }
         if (!secondary.isEmpty()) {
@@ -54,6 +77,26 @@ public final class TwaUrlPolicy {
             }
         }
         return false;
+    }
+
+    public static boolean isTemporaryPreviewHost(String host) {
+        String normalized = normalizeHost(host);
+        if (normalized.isEmpty()) {
+            return true;
+        }
+        if (normalized.startsWith("ais-pre-") || normalized.startsWith("ais-dev-")) {
+            return true;
+        }
+        if (normalized.endsWith(".aistudio.google.com") || normalized.contains("ai.studio")) {
+            return true;
+        }
+        if (normalized.equals("localhost")
+                || normalized.endsWith(".localhost")
+                || normalized.endsWith(".local")
+                || normalized.endsWith(".internal")) {
+            return true;
+        }
+        return normalized.matches("^\\d{1,3}(\\.\\d{1,3}){3}$");
     }
 
     private static String normalizeHost(String raw) {

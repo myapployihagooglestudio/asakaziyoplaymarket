@@ -73,8 +73,10 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -179,6 +181,8 @@ fun AsakaV5BottomNavBar(
                     Column(
                         horizontalAlignment = Alignment.CenterHorizontally,
                         modifier = Modifier
+                            .testTag("tab_${tab.route}")
+                            .minimumInteractiveComponentSize()
                             .graphicsLayer {
                                 scaleX = tabScale
                                 scaleY = tabScale
@@ -189,7 +193,7 @@ fun AsakaV5BottomNavBar(
                                 haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
                                 onSelectTab(tab)
                             }
-                            .padding(horizontal = 12.dp, vertical = 6.dp)
+                            .padding(horizontal = 10.dp, vertical = 6.dp)
                     ) {
                         Icon(
                             imageVector = tab.icon,

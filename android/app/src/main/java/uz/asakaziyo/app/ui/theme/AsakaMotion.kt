@@ -237,6 +237,40 @@ fun Asaka3DSpatialAuraBackdrop(modifier: Modifier = Modifier) {
             radius = w * 0.55f,
             center = orb3Center
         )
+
+        // Subtle Islamic Mamluk / Timurid 8-point Girih geometric star motif
+        val motifColor = if (palette.isDark) {
+            palette.goldAccent.copy(alpha = 0.045f)
+        } else {
+            palette.emeraldAccent.copy(alpha = 0.045f)
+        }
+        val starRadius = (w * 0.24f).coerceAtLeast(110f)
+        val starCenters = listOf(
+            Offset(w * 0.90f, h * 0.12f),
+            Offset(w * 0.10f, h * 0.78f)
+        )
+        starCenters.forEach { c ->
+            val half = starRadius * 0.58f
+            // First square
+            val sq1 = Path().apply {
+                moveTo(c.x - half, c.y - half)
+                lineTo(c.x + half, c.y - half)
+                lineTo(c.x + half, c.y + half)
+                lineTo(c.x - half, c.y + half)
+                close()
+            }
+            drawPath(sq1, color = motifColor, style = Stroke(width = 1.4f))
+            // Rotated 45° diamond square forming classic 8-point Rub el Hizb star
+            rotate(degrees = 45f, pivot = c) {
+                drawPath(sq1, color = motifColor, style = Stroke(width = 1.4f))
+            }
+            drawCircle(
+                color = motifColor,
+                radius = starRadius * 0.86f,
+                center = c,
+                style = Stroke(width = 1.1f)
+            )
+        }
     }
 }
 

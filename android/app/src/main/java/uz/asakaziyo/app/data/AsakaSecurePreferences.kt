@@ -183,7 +183,7 @@ class AsakaSecurePreferences(private val context: Context) {
             hifzReminderEnabled = prefs[KEY_HIFZ_NOTIFY] ?: true,
             dhikrReminderEnabled = prefs[KEY_DHIKR_NOTIFY] ?: true,
             dailyDhikrGoal = prefs[KEY_DAILY_DHIKR_GOAL] ?: 99,
-            onboardingCompleted = prefs[KEY_ONBOARDING_DONE] ?: false
+            onboardingCompleted = prefs[KEY_ONBOARDING_DONE] ?: true
         )
     }
 

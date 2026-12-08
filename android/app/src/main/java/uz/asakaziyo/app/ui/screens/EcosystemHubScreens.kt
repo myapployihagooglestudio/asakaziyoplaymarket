@@ -157,10 +157,15 @@ fun AllServicesHubScreen(
             ServiceTileSpec("announcements", strings.pick("Eʼlonlar", "Эълонлар", "Объявления", "Announcements"), strings.pick("Masjid va tizim eʼlonlari", "Масжид эълонлари", "Объявления мечети", "Mosque announcements"), Icons.Rounded.Campaign, if (db.announcements.isNotEmpty()) "${db.announcements.size}" else ""),
             ServiceTileSpec("hadith", strings.pick("Hadis va Duolar", "Ҳадис ва Дуолар", "Хадисы и Дуа", "Hadith & Duas"), strings.pick("Sahih hadislar va duolar", "Саҳиҳ ҳадислар", "Достоверные хадисы", "Authentic Hadith & Duas"), Icons.Rounded.AutoAwesome, if (db.dynamicHadiths.isNotEmpty()) "+${db.dynamicHadiths.size}" else ""),
             ServiceTileSpec("tasbeh", strings.tasbeh, strings.pick("Raqamli tasbeh + kunlik zikr", "Рақамли тасбеҳ", "Цифровой тасбих", "Digital Tasbeh & Dhikr"), Icons.Rounded.GraphicEq),
-            ServiceTileSpec("community", strings.pick("Hamjamiyat v8 & Chat", "Ҳамжамият v8 & Чат", "Сообщество v8 и Чат", "Community v8 & Chat"), strings.pick("Guruhlar, Hikoyalar, DM, Reyting", "Гуруҳлар, Ҳикоялар, Рейтинг", "Группы, Истории, Рейтинг", "Groups, Stories, DM"), Icons.Rounded.Forum, if (state.communityGroups.isNotEmpty()) "${state.communityGroups.size}" else ""),
+            ServiceTileSpec("community", strings.pick("Hamjamiyat & Chat", "Ҳамжамият & Чат", "Сообщество и Чат", "Community & Chat"), strings.pick("Guruhlar, Hikoyalar, DM, Reyting", "Гуруҳлар, Ҳикоялар, Рейтинг", "Группы, Истории, Рейтинг", "Groups, Stories, DM"), Icons.Rounded.Forum, if (state.communityGroups.isNotEmpty()) "${state.communityGroups.size}" else ""),
+            ServiceTileSpec("ask_imam", strings.pick("Imomdan Soʻrang", "Имомдан Сўранг", "Спросить Имама", "Ask the Imam"), strings.pick("Sharʼiy savol-javob arxivi", "Шаръий савол-жавоб", "Вопросы имаму", "Verified Q&A"), Icons.Rounded.Forum, if (db.imamInquiries.isNotEmpty()) "${db.imamInquiries.size}" else ""),
+            ServiceTileSpec("mosque_events", strings.pick("Masjid Tadbirlari", "Масжид Тадбирлари", "События Мечети", "Mosque Events"), strings.pick("Juma, suhbatlar va RSVP", "Жума ва мажлислар", "Лекции и собрания", "Events & RSVP"), Icons.Rounded.CalendarMonth, if (db.mosqueEvents.isNotEmpty()) "${db.mosqueEvents.size}" else ""),
+            ServiceTileSpec("messages", strings.pick("Xabarlar", "Хабарлар", "Сообщения", "Messages"), strings.pick("Umumiy yozishmalar va murojaat", "Умумий ёзишмалар", "Личные сообщения", "Direct messages"), Icons.AutoMirrored.Rounded.Send, if (db.communityMessages.isNotEmpty()) "${db.communityMessages.size}" else ""),
+            ServiceTileSpec("premium", strings.pick("Premium & Obuna", "Premium ва Обуна", "Premium и Подписка", "Premium & Plans"), strings.pick("Yagona ekotizim tarifi", "Ягона экотизим тарифи", "Единый тариф", "Unified subscription"), Icons.Rounded.AutoAwesome, if (state.subscription?.isPremium == true) "PRO" else ""),
             ServiceTileSpec("leaderboard", strings.pick("Reyting & Yulduzlar", "Рейтинг & Юлдузлар", "Рейтинг сообщества", "Leaderboard"), strings.pick("Eng faol aʼzolar", "Энг фаол аъзолар", "Активные участники", "Top contributors"), Icons.Rounded.EmojiEvents),
-            ServiceTileSpec("charity", strings.pick("Xayriya & Tadbirlar", "Хайрия & Тадбирлар", "Благотворительность", "Charity & Events"), strings.pick("Masjid tadbirlari va ehson", "Масжид тадбирлари", "События и садака", "Mosque events & charity"), Icons.Rounded.VolunteerActivism),
-            ServiceTileSpec("quiz", strings.pick("Islomiy Viktorina", "Исломий Викторина", "Исламская Викторина", "Islamic Quiz"), strings.pick("Kunlik Qurʼon va bilim testi", "Кунлик Қуръон тести", "Ежедневный тест", "Daily Qur'an quiz"), Icons.Rounded.Quiz),
+            ServiceTileSpec("charity", strings.pick("Xayriya & Ehson", "Хайрия ва Эҳсон", "Благотворительность", "Charity"), strings.pick("Rasmiy ehson loyihalari", "Расмий эҳсон лойиҳалари", "Официальные сборы", "Charity campaigns"), Icons.Rounded.VolunteerActivism),
+            ServiceTileSpec("quran_quiz", strings.pick("Kunlik Qurʼon Quiz", "Кунлик Қуръон Quiz", "Викторина Корана", "Daily Qur'an Quiz"), strings.pick("Kunlik savol, arxiv va mashq", "Кунлик савол ва архив", "Ежедневный тест", "Daily challenge"), Icons.Rounded.Quiz),
+            ServiceTileSpec("quiz", strings.pick("Islomiy Viktorina", "Исломий Викторина", "Исламская Викторина", "Islamic Quiz"), strings.pick("Bilim sinovi va natijalar", "Билим синови", "Проверка знаний", "Knowledge quiz"), Icons.Rounded.Quiz),
             ServiceTileSpec("khatm", strings.pick("Xatm & Istiqomat", "Хатм & Истиқомат", "Хатм и Истикама", "Khatm & Istiqomat"), strings.pick("30 juz reja va kunlik nazorat", "30 жуз режаси", "План 30 джузов", "30 Juz plan & habit"), Icons.Rounded.CheckCircle),
             ServiceTileSpec("library", strings.pick("Raqamli Kutubxona", "Рақамли Кутубхона", "Библиотека", "Digital Library"), strings.pick("Elektron kitoblar va darslar", "Электрон китоблар", "Книги и уроки", "Books & lessons"), Icons.AutoMirrored.Rounded.LibraryBooks, if (db.digitalBooks.isNotEmpty()) "${db.digitalBooks.size}" else ""),
             ServiceTileSpec("media", strings.pick("Media & Azon", "Медиа & Азон", "Медиа и Азан", "Media & Adhan"), strings.pick("Audio/Video va Azon kutubxonasi", "Аудио ва Азон", "Аудио и Азан", "Audio & Adhan library"), Icons.Rounded.Headphones),
@@ -284,39 +289,98 @@ fun ArticlesNewsScreen(
 
     if (openedArticle != null) {
         val art = openedArticle!!
+        val s = uz.asakaziyo.app.i18n.LocalAsakaStrings.current
         val favKey = "article:${art.id}"
         val isFav = favKey in favKeys
+        var readerFontSp by remember { mutableIntStateOf(16) }
+        val bodyText = art.content.ifBlank { art.excerpt }
+        val readMinutes = remember(bodyText) { ((bodyText.split(" ").size / 180) + 1).coerceAtLeast(1) }
+        val related = remember(art.id, state.centralDb.articles) {
+            state.centralDb.articles.filter { it.id != art.id }.take(3)
+        }
         Column(modifier = Modifier.fillMaxSize()) {
-            EcosystemTopBar(art.title, "${art.category} · ${art.author} · ${art.date}", onBack = { openedArticle = null })
+            EcosystemTopBar(
+                art.title,
+                "${art.category} · ${art.author} · $readMinutes ${s.pick("daq", "дақ", "мин", "min")}",
+                onBack = { openedArticle = null }
+            )
             LazyColumn(
                 contentPadding = PaddingValues(start = 16.dp, end = 16.dp, bottom = 110.dp),
                 verticalArrangement = Arrangement.spacedBy(12.dp)
             ) {
                 item {
                     AsakaGlassCard(elevated = true) {
-                        Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                        Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                            Row(
+                                modifier = Modifier.fillMaxWidth(),
+                                horizontalArrangement = Arrangement.SpaceBetween,
+                                verticalAlignment = Alignment.CenterVertically
+                            ) {
+                                Text(art.date, style = MaterialTheme.typography.labelMedium, color = palette.emeraldAccent)
+                                Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                                    Surface(
+                                        shape = RoundedCornerShape(8.dp),
+                                        color = palette.glassSurface,
+                                        border = BorderStroke(1.dp, palette.luminousBorder),
+                                        modifier = Modifier.clickable { if (readerFontSp > 13) readerFontSp -= 2 }
+                                    ) {
+                                        Text("A-", color = palette.goldAccent, style = MaterialTheme.typography.labelMedium, modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp))
+                                    }
+                                    Surface(
+                                        shape = RoundedCornerShape(8.dp),
+                                        color = palette.glassSurface,
+                                        border = BorderStroke(1.dp, palette.luminousBorder),
+                                        modifier = Modifier.clickable { if (readerFontSp < 26) readerFontSp += 2 }
+                                    ) {
+                                        Text("A+", color = palette.goldAccent, style = MaterialTheme.typography.labelMedium, modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp))
+                                    }
+                                }
+                            }
                             Text(art.title, style = MaterialTheme.typography.headlineSmall, color = palette.goldAccent)
-                            Text(art.content.ifBlank { art.excerpt }, style = MaterialTheme.typography.bodyMedium, color = palette.textPrimary, lineHeight = 23.sp)
+                            Text(
+                                bodyText,
+                                style = MaterialTheme.typography.bodyMedium,
+                                fontSize = readerFontSp.sp,
+                                lineHeight = (readerFontSp * 1.55f).sp,
+                                color = palette.textPrimary
+                            )
                             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                                 OutlinedButton(onClick = { vm.toggleFavoriteItem(favKey, "Maqola", art.title, art.author) }) {
                                     Icon(if (isFav) Icons.Rounded.Bookmark else Icons.Rounded.BookmarkBorder, contentDescription = null, tint = palette.goldAccent, modifier = Modifier.size(16.dp))
                                     Spacer(modifier = Modifier.width(4.dp))
-                                    Text(if (isFav) "Saqlangan" else "Saqlash", color = palette.goldAccent)
+                                    Text(if (isFav) s.pick("Saqlangan", "Сақланган", "Сохранено", "Saved") else s.pick("Saqlash", "Сақлаш", "Сохранить", "Save"), color = palette.goldAccent)
                                 }
                                 OutlinedButton(onClick = {
                                     val send = Intent(Intent.ACTION_SEND).apply {
                                         type = "text/plain"
-                                        putExtra(Intent.EXTRA_TEXT, "${art.title}\n\n${art.content.take(400)}\n— ASAKA ZIYO")
+                                        putExtra(Intent.EXTRA_TEXT, "${art.title}\n\n${bodyText.take(400)}\n— ASAKA ZIYO")
                                     }
-                                    context.startActivity(Intent.createChooser(send, "Maqolani ulashish"))
+                                    context.startActivity(Intent.createChooser(send, s.pick("Maqolani ulashish", "Мақолани улашиш", "Поделиться статьёй", "Share article")))
                                 }) {
                                     Icon(Icons.Rounded.Share, contentDescription = null, tint = palette.emeraldAccent, modifier = Modifier.size(16.dp))
                                     Spacer(modifier = Modifier.width(4.dp))
-                                    Text("Ulashish", color = palette.emeraldAccent)
+                                    Text(s.pick("Ulashish", "Улашиш", "Поделиться", "Share"), color = palette.emeraldAccent)
                                 }
                                 IconButton(onClick = { vm.reportUgcContent("article", art.id, "Foydalanuvchi shikoyati") }) {
                                     Icon(Icons.Rounded.Flag, contentDescription = "Report", tint = palette.textMuted)
                                 }
+                            }
+                        }
+                    }
+                }
+                if (related.isNotEmpty()) {
+                    item {
+                        Text(
+                            s.pick("Tavsiya etilgan maqolalar", "Тавсия этилган мақолалар", "Рекомендуемые статьи", "Recommended Articles"),
+                            style = MaterialTheme.typography.titleSmall,
+                            color = palette.goldAccent
+                        )
+                    }
+                    items(related, key = { "rel_${it.id}" }) { rel ->
+                        AsakaGlassCard(cornerRadius = 16.dp, onClick = { openedArticle = rel }) {
+                            Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                                Text(rel.title, style = MaterialTheme.typography.titleSmall, color = palette.textPrimary)
+                                Text("${rel.category} · ${rel.author}", style = MaterialTheme.typography.labelMedium, color = palette.textSecondary)
                             }
                         }
                     }

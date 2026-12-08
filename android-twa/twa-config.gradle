@@ -1,0 +1,103 @@
+/**
+ * Centralized TWA Origin Configuration & Fail-Closed Production Release Guard
+ * for ASAKA ZIYO (Package ID: uz.asakaziyo.app).
+ *
+ * Single source of truth applied by both /app/build.gradle and /android-twa/app/build.gradle.
+ *
+ * RULES:
+ * 1. Never default silently to a temporary Cloud Run / AI Studio preview host (ais-pre-*, ais-dev-*).
+ * 2. Debug builds may use ASAKA_TWA_DEBUG_HOST (default: asakaziyo.uz) for local/emulator inspection.
+ * 3. Release builds (assembleRelease / bundleRelease / lintVitalRelease) MUST FAIL unless:
+ *      - ASAKA_TWA_HOST is explicitly provided (via -PASAKA_TWA_HOST=... or env ASAKA_TWA_HOST),
+ *      - ASAKA_TWA_HOST is a valid canonical production HTTPS domain (not a preview/dev/localhost/IP host), AND
+ *      - ASAKA_TWA_HOST_VERIFIED=true confirms live HTTPS + /.well-known/assetlinks.json verification.
+ */
+
+def sanitizeHost = { Object raw ->
+    if (raw == null) return ''
+    return raw.toString()
+            .trim()
+            .replaceFirst(/^https?:\/\//, '')
+            .replaceFirst(/\/.*$/, '')
+            .replaceFirst(/:\d+$/, '')
+            .toLowerCase(Locale.US)
+            .trim()
+}
+
+def isTemporaryOrInvalidHost = { String host ->
+    if (host == null || host.isEmpty()) return true
+    if (!(host ==~ /^[a-z0-9]([a-z0-9-]*[a-z0-9])?(\.[a-z0-9]([a-z0-9-]*[a-z0-9])?)+$/)) return true
+    if (host ==~ /^\d{1,3}(\.\d{1,3}){3}$/) return true
+    if (host == 'localhost' || host.endsWith('.localhost') || host.endsWith('.local') || host.endsWith('.internal')) return true
+    if (host.startsWith('ais-pre-') || host.startsWith('ais-dev-')) return true
+    if (host.endsWith('.aistudio.google.com') || host.contains('ai.studio')) return true
+    return false
+}
+
+def explicitHost = sanitizeHost(project.findProperty('ASAKA_TWA_HOST') ?: System.getenv('ASAKA_TWA_HOST'))
+def debugFallbackHost = sanitizeHost(project.findProperty('ASAKA_TWA_DEBUG_HOST') ?: System.getenv('ASAKA_TWA_DEBUG_HOST') ?: 'asakaziyo.uz')
+def secondaryHost = sanitizeHost(project.findProperty('ASAKA_TWA_SECONDARY_HOST') ?: System.getenv('ASAKA_TWA_SECONDARY_HOST') ?: 'asakaziyo.uz')
+def hostVerifiedFlag = (project.findProperty('ASAKA_TWA_HOST_VERIFIED') ?: System.getenv('ASAKA_TWA_HOST_VERIFIED') ?: 'false').toString().trim().toLowerCase(Locale.US)
+
+def effectiveHost = !explicitHost.isEmpty() ? explicitHost : debugFallbackHost
+def primaryOrigin = "https://${effectiveHost}"
+def secondaryOrigin = "https://${secondaryHost}"
+def secondaryWwwOrigin = "https://www.${secondaryHost}"
+
+def assetSites = new LinkedHashSet<String>()
+assetSites.add(primaryOrigin)
+if (!secondaryHost.isEmpty()) {
+    assetSites.add(secondaryOrigin)
+    assetSites.add(secondaryWwwOrigin)
+}
+
+def assetStatementsJson = '[' + assetSites.collect { site ->
+    """{"relation": ["delegate_permission/common.handle_all_urls"], "target": {"namespace": "web", "site": "${site}"}}"""
+}.join(', ') + ']'
+
+ext.asakaTwaConfig = [
+    explicitHost            : explicitHost,
+    effectiveHost           : effectiveHost,
+    secondaryHost           : secondaryHost,
+    primaryOrigin           : primaryOrigin,
+    secondaryOrigin         : secondaryOrigin,
+    secondaryWwwOrigin      : secondaryWwwOrigin,
+    hostVerified            : (hostVerifiedFlag == 'true'),
+    assetStatementsJson     : assetStatementsJson,
+    isTemporaryOrInvalidHost: isTemporaryOrInvalidHost
+]
+
+tasks.register('verifyProductionTwaHost') {
+    group = 'verification'
+    description = 'Fails release builds if ASAKA_TWA_HOST is missing, temporary/preview, or unverified.'
+    doLast {
+        def cfg = project.ext.asakaTwaConfig
+        if (!cfg.explicitHost) {
+            throw new GradleException(
+                'RELEASE BLOCKED: ASAKA_TWA_HOST is not set. ' +
+                'Pass a verified canonical production domain via -PASAKA_TWA_HOST=<domain> -PASAKA_TWA_HOST_VERIFIED=true ' +
+                '(temporary AI Studio preview hosts are prohibited for Google Play releases).'
+            )
+        }
+        if (cfg.isTemporaryOrInvalidHost(cfg.explicitHost)) {
+            throw new GradleException(
+                "RELEASE BLOCKED: ASAKA_TWA_HOST='${cfg.explicitHost}' is a temporary preview, dev, localhost, IP, or invalid domain. " +
+                'Google Play TWA releases require a permanent canonical HTTPS production domain.'
+            )
+        }
+        if (!cfg.hostVerified) {
+            throw new GradleException(
+                "RELEASE BLOCKED: ASAKA_TWA_HOST='${cfg.explicitHost}' has not been marked live-verified " +
+                '(ASAKA_TWA_HOST_VERIFIED != true). Verify live HTTPS availability, /manifest.webmanifest, and ' +
+                '/.well-known/assetlinks.json before packaging a Google Play release.'
+            )
+        }
+        logger.lifecycle("ASAKA ZIYO TWA release host verified: https://${cfg.explicitHost}")
+    }
+}
+
+tasks.configureEach { task ->
+    if (task.name in ['preReleaseBuild', 'assembleRelease', 'bundleRelease', 'lintVitalRelease', 'lintVitalAnalyzeRelease']) {
+        task.dependsOn(tasks.named('verifyProductionTwaHost'))
+    }
+}

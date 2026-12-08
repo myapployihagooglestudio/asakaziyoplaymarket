@@ -63,6 +63,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -103,7 +104,9 @@ fun HomeScreen(
     val todayDua = AsakaCatalogData.authenticDuas[dayIndex % AsakaCatalogData.authenticDuas.size]
 
     LazyColumn(
-        modifier = Modifier.fillMaxSize(),
+        modifier = Modifier
+            .fillMaxSize()
+            .testTag("home_screen_root"),
         contentPadding = PaddingValues(horizontal = 16.dp, vertical = 14.dp),
         verticalArrangement = Arrangement.spacedBy(14.dp)
     ) {
@@ -148,14 +151,20 @@ fun HomeScreen(
                 }
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     val unread = state.centralDb.notifications.count { it.id !in state.readNotificationIds }
-                    IconButton(onClick = { onOpenModule("notifications") }) {
+                    IconButton(
+                        onClick = { onOpenModule("notifications") },
+                        modifier = Modifier.testTag("home_notifications_button")
+                    ) {
                         Icon(
                             Icons.Rounded.Notifications,
                             contentDescription = "Notifications",
                             tint = if (unread > 0) palette.emeraldAccent else palette.textSecondary
                         )
                     }
-                    IconButton(onClick = onOpenSearch) {
+                    IconButton(
+                        onClick = onOpenSearch,
+                        modifier = Modifier.testTag("home_search_button")
+                    ) {
                         Icon(Icons.Rounded.Search, contentDescription = "Search", tint = palette.goldAccent)
                     }
                     IconButton(onClick = { showCustomizeSheet = true }) {

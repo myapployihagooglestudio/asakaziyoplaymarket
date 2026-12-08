@@ -34,7 +34,8 @@ public class LauncherActivity extends com.google.androidbrowserhelper.trusted.La
                 rawUri != null ? rawUri.toString() : null,
                 defaultUrl,
                 primaryHost,
-                secondaryHost
+                secondaryHost,
+                BuildConfig.DEBUG
         );
         return Uri.parse(validated);
     }

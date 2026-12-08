@@ -2,15 +2,15 @@
 
 - **Package ID (`applicationId`)**: `uz.asakaziyo.app`
 - **Packaging Method**: **Google Play Trusted Web Activity (TWA)** — `/android-twa/`
-- **Version Name / Code**: `7.1.0` / `701`
+- **Version Name / Code**: `8.0.1` / `801`
 - **Target / Compile SDK**: Android 16 (API 36) · **Min SDK**: Android 7.0 (API 24)
-- **Production Origin**: `https://ais-pre-fapx6w2wmpoi5wsmt2tmpj-481023568002.asia-southeast1.run.app` (and custom domain `https://asakaziyo.uz` when mapped)
+- **Canonical Production Origin**: `https://asakaziyo.uz` *(must be live-verified over HTTPS before release packaging; temporary `ais-pre-*` preview hosts are rejected by the release gate)*
 - **Support Email**: `asakaziyo0@gmail.com`
-- **Public Compliance & Verification URLs (served live by Express)**:
-  - Digital Asset Links: `https://ais-pre-fapx6w2wmpoi5wsmt2tmpj-481023568002.asia-southeast1.run.app/.well-known/assetlinks.json`
-  - Privacy Policy: `https://ais-pre-fapx6w2wmpoi5wsmt2tmpj-481023568002.asia-southeast1.run.app/privacy`
-  - Terms of Service: `https://ais-pre-fapx6w2wmpoi5wsmt2tmpj-481023568002.asia-southeast1.run.app/terms`
-  - Account & Data Deletion: `https://ais-pre-fapx6w2wmpoi5wsmt2tmpj-481023568002.asia-southeast1.run.app/delete-account`
+- **Public Compliance & Verification URLs (served live by Express on the verified production domain)**:
+  - Digital Asset Links: `https://asakaziyo.uz/.well-known/assetlinks.json`
+  - Privacy Policy: `https://asakaziyo.uz/privacy`
+  - Terms of Service: `https://asakaziyo.uz/terms`
+  - Account & Data Deletion: `https://asakaziyo.uz/delete-account`
 
 ---
 

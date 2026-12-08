@@ -30,13 +30,17 @@ android {
         applicationId "uz.asakaziyo.app"
         minSdk rootProject.ext.minSdkVersion
         targetSdk rootProject.ext.targetSdkVersion
-        versionCode 800
-        versionName "8.0.0"
+        versionCode 900
+        versionName "9.0.0"
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         base.archivesName = "ASAKA_ZIYO_v${versionName}"
 
-        buildConfigField "String", "BACKEND_BASE_URL", "\"https://asakaziyo.ai.studio\""
-        buildConfigField "String", "FALLBACK_CLOUDRUN_URL", "\"https://ais-pre-fapx6w2wmpoi5wsmt2tmpj-481023568002.asia-southeast1.run.app\""
+        def configuredBackendUrl = (project.findProperty('ASAKA_BACKEND_URL')
+            ?: System.getenv('ASAKA_BACKEND_URL')
+            ?: 'https://asakaziyo.uz').toString().trim().replaceAll('/+$', '')
+
+        buildConfigField "String", "BACKEND_BASE_URL", "\"${configuredBackendUrl}\""
+        buildConfigField "String", "FALLBACK_CLOUDRUN_URL", "\"\""
         buildConfigField "String", "DEVELOPER_TELEGRAM_URL", "\"https://t.me/Ulugbek_Mirzayev_uz\""
 
         ndk {
@@ -75,18 +79,18 @@ android {
         release {
             minifyEnabled true
             shrinkResources true
+            debuggable false
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
 
             def keystorePath = resolveSigningValue("storeFile", "ANDROID_KEYSTORE_PATH")
             if (keystorePath != null && new File(keystorePath).exists()) {
                 signingConfig signingConfigs.release
-            } else if (!project.hasProperty("allowUnsignedRelease")) {
+            } else {
                 // Never silently sign Play Store release artifacts with the debug key
                 signingConfig null
             }
         }
         debug {
-            applicationIdSuffix ".debug"
             debuggable true
         }
     }
@@ -100,7 +104,17 @@ android {
         jvmTarget = '17'
     }
 
+    testOptions {
+        unitTests {
+            includeAndroidResources = true
+            returnDefaultValues = true
+        }
+    }
+
     packaging {
+        jniLibs {
+            useLegacyPackaging = false
+        }
         resources {
             excludes += '/META-INF/{AL2.0,LGPL2.1}'
         }
@@ -152,7 +166,12 @@ dependencies {
 
     testImplementation "junit:junit:4.13.2"
     testImplementation "org.json:json:20240303"
+    testImplementation "org.robolectric:robolectric:4.14.1"
+    testImplementation "androidx.test:core-ktx:1.6.1"
+    testImplementation platform("androidx.compose:compose-bom:$composeBomVersion")
+    testImplementation "androidx.compose.ui:ui-test-junit4"
     debugImplementation "androidx.compose.ui:ui-tooling"
+    debugImplementation "androidx.compose.ui:ui-test-manifest"
 }
 
 if (file('google-services.json').exists()) {

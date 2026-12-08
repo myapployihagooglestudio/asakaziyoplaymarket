@@ -17,7 +17,7 @@ import androidx.compose.runtime.staticCompositionLocalOf
 enum class AsakaLocale(val code: String, val nativeLabel: String) {
     UZ_LATN("uz-Latn", "Oʻzbek (Lotin)"),
     UZ_CYRL("uz-Cyrl", "Ўзбек (Кирилл)"),
-    UZ_NEW("uz-Latn-new", "Yangi oʻzbek (ş ç ö ğ)"),
+    UZ_NEW("uz-Latn-new", "Yangi özbek (ş ç ö ğ)"),
     RU("ru", "Русский"),
     EN("en", "English");
 
@@ -117,7 +117,7 @@ fun resolveAsakaStrings(locale: AsakaLocale): AsakaStrings {
         locale = AsakaLocale.UZ_LATN,
         appTitle = "ASAKA ZIYO",
         greeting = "Assalomu alaykum",
-        navHome = "Home",
+        navHome = "Bosh sahifa",
         navQuran = "Qurʼon",
         navLearn = "Oʻrganish",
         navAudio = "Audio",
@@ -163,7 +163,7 @@ fun resolveAsakaStrings(locale: AsakaLocale): AsakaStrings {
         AsakaLocale.UZ_NEW -> uzLatn.copy(
             locale = AsakaLocale.UZ_NEW,
             greeting = toNewUzbekLatin(uzLatn.greeting),
-            navHome = "Home",
+            navHome = toNewUzbekLatin(uzLatn.navHome),
             navQuran = toNewUzbekLatin(uzLatn.navQuran),
             navLearn = toNewUzbekLatin(uzLatn.navLearn),
             navAudio = toNewUzbekLatin(uzLatn.navAudio),

@@ -1370,6 +1370,29 @@ class AsakaAppViewModel(application: Application) : AndroidViewModel(application
         }
     }
 
+    fun loadDailyQuranQuizForDate(dateIso: String) {
+        viewModelScope.launch {
+            val loaded = AsakaEcosystemApiClient.fetchDailyQuranQuiz(dateIso)
+            if (loaded != null) {
+                _uiState.update { it.copy(dailyQuranQuiz = loaded) }
+            }
+        }
+    }
+
+    fun registerMosqueEvent(eventSlugOrId: String) {
+        val attendeeKey = _uiState.value.settings.userId.ifBlank { prefs.getOrCreateDeviceUserId() }
+        viewModelScope.launch {
+            val (ok, msg) = AsakaEcosystemApiClient.registerMosqueEvent(eventSlugOrId, attendeeKey)
+            _uiState.update {
+                it.copy(
+                    statusToast = if (ok) {
+                        localizedMsg("Tadbirga yozildingiz!", "Тадбирга ёзилдингиз!", "Вы записаны на мероприятие!", "Registered for event!")
+                    } else msg
+                )
+            }
+        }
+    }
+
     fun toggleIstiqomatField(field: String) {
         val cur = _uiState.value.istiqomatToday.let { if (it.dateIso.isBlank()) it.copy(dateIso = todayIso) else it }
         val updated = when (field) {

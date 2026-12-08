@@ -52,6 +52,7 @@ import uz.asakaziyo.app.BuildConfig
 import uz.asakaziyo.app.data.AsakaApiClient
 import uz.asakaziyo.app.data.AsakaEcosystemApiClient
 import uz.asakaziyo.app.i18n.AsakaLocale
+import uz.asakaziyo.app.i18n.LocalAsakaStrings
 import uz.asakaziyo.app.ui.theme.AsakaGlassCard
 import uz.asakaziyo.app.ui.theme.LocalAsakaColors
 import uz.asakaziyo.app.viewmodel.AsakaAppViewModel
@@ -61,10 +62,10 @@ import java.util.Date
 import java.util.Locale
 
 /**
- * ASAKA ZIYO v6.0.0 — Exclusive Android Native Screens:
+ * ASAKA ZIYO — Exclusive Android Native Screens:
  * 1. Smart Personal Ibadat Planner (`planner`)
  * 2. App Performance & Sync Diagnostics Center (`performance`)
- * 3. First-Launch Native Onboarding Flow (`V6OnboardingOverlay`)
+ * 3. Optional Native Onboarding Flow (`V6OnboardingOverlay`)
  */
 
 @Composable
@@ -74,6 +75,7 @@ fun SmartIbadatPlannerScreen(
     onBack: () -> Unit
 ) {
     val palette = LocalAsakaColors.current
+    val s = LocalAsakaStrings.current
     val context = LocalContext.current
     val goalMin = state.settings.dailyQuranGoalMinutes.coerceAtLeast(5)
     val doneMin = state.settings.completedQuranMinutesToday
@@ -85,8 +87,8 @@ fun SmartIbadatPlannerScreen(
 
     Column(modifier = Modifier.fillMaxSize()) {
         V6TopBar(
-            title = "Aqlli Ibodat Rejalashtirgichi",
-            subtitle = "Kunlik Qurʼon · Zikr · Hifz · Murojaʼa rejasi",
+            title = s.pick("Aqlli Ibodat Rejalashtirgichi", "Ақлли Ибодат Режалаштиргичи", "Умный планировщик ибадата", "Smart Ibadat Planner"),
+            subtitle = s.pick("Kunlik Qurʼon · Zikr · Hifz · Murojaʼa rejasi", "Кунлик Қуръон · Зикр · Ҳифз · Мурожаъа режаси", "Ежедневный план Корана · Зикра · Хифза", "Daily Qur'an · Dhikr · Hifz · Revision"),
             onBack = onBack
         )
         LazyColumn(
@@ -100,21 +102,29 @@ fun SmartIbadatPlannerScreen(
                             Row(verticalAlignment = Alignment.CenterVertically) {
                                 Icon(Icons.Rounded.CalendarMonth, contentDescription = null, tint = palette.goldAccent)
                                 Spacer(modifier = Modifier.width(8.dp))
-                                Text("Bugungi Ibodat Hisoboti", style = MaterialTheme.typography.titleMedium, color = palette.goldAccent)
+                                Text(
+                                    s.pick("Bugungi Ibodat Hisoboti", "Бугунги Ибодат Ҳисоботи", "Отчёт ибадата за сегодня", "Today's Worship Report"),
+                                    style = MaterialTheme.typography.titleMedium,
+                                    color = palette.goldAccent
+                                )
                             }
                             IconButton(onClick = {
                                 AsakaShareUtils.shareText(
                                     context,
-                                    "ASAKA ZIYO — Bugungi Ibodat Natijam",
-                                    "Namoz: $completedPrayers/5\nQurʼon: $doneMin/$goalMin daqiqa\nZikr: ${state.tasbehTotalToday}/$dhikrGoal\nHifz boʻlimlari: ${state.hifzItems.size} ta",
+                                    s.pick("ASAKA ZIYO — Bugungi Ibodat Natijam", "ASAKA ZIYO — Бугунги Ибодат Натижам", "ASAKA ZIYO — Мой результат за сегодня", "ASAKA ZIYO — Today's Worship Summary"),
+                                    "${s.prayerTimes}: $completedPrayers/5\n${s.navQuran}: $doneMin/$goalMin\n${s.pick("Zikr", "Зикр", "Зикр", "Dhikr")}: ${state.tasbehTotalToday}/$dhikrGoal\nHifz: ${state.hifzItems.size}",
                                     "planner"
                                 )
                             }) {
-                                Icon(Icons.Rounded.Share, contentDescription = "Ulashish", tint = palette.goldAccent)
+                                Icon(Icons.Rounded.Share, contentDescription = s.pick("Ulashish", "Улашиш", "Поделиться", "Share"), tint = palette.goldAccent)
                             }
                         }
 
-                        Text("Qurʼon tilovati: $doneMin / $goalMin daqiqa (${(quranPct * 100).toInt()}%)", style = MaterialTheme.typography.bodyMedium, color = palette.textPrimary)
+                        Text(
+                            "${s.pick("Qurʼon tilovati", "Қуръон тиловати", "Чтение Корана", "Qur'an recitation")}: $doneMin / $goalMin ${s.pick("daqiqa", "дақиқа", "мин", "min")} (${(quranPct * 100).toInt()}%)",
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = palette.textPrimary
+                        )
                         LinearProgressIndicator(
                             progress = { quranPct },
                             color = palette.goldAccent,
@@ -130,12 +140,20 @@ fun SmartIbadatPlannerScreen(
                                     border = BorderStroke(1.dp, if (active) palette.goldAccent else palette.luminousBorder),
                                     modifier = Modifier.weight(1f).clickable { vm.updateDailyGoal(m) }
                                 ) {
-                                    Text("$m daq", color = if (active) palette.goldAccent else palette.textSecondary, style = MaterialTheme.typography.labelMedium, modifier = Modifier.padding(vertical = 8.dp, horizontal = 6.dp))
+                                    Text(
+                                        "$m ${s.pick("daq", "дақ", "мин", "min")}",
+                                        color = if (active) palette.goldAccent else palette.textSecondary,
+                                        style = MaterialTheme.typography.labelMedium,
+                                        modifier = Modifier.padding(vertical = 8.dp, horizontal = 6.dp)
+                                    )
                                 }
                             }
                         }
                         OutlinedButton(onClick = { vm.logReadingMinutes(5) }, modifier = Modifier.fillMaxWidth()) {
-                            Text("+5 daqiqa Qurʼon tilovatini belgilash", color = palette.emeraldAccent)
+                            Text(
+                                s.pick("+5 daqiqa Qurʼon tilovatini belgilash", "+5 дақиқа Қуръон тиловатини белгилаш", "+5 минут чтения Корана", "Log +5 minutes of Qur'an reading"),
+                                color = palette.emeraldAccent
+                            )
                         }
                     }
                 }
@@ -144,7 +162,11 @@ fun SmartIbadatPlannerScreen(
             item {
                 AsakaGlassCard {
                     Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                        Text("Kunlik Zikr Maqsadi: ${state.tasbehTotalToday} / $dhikrGoal", style = MaterialTheme.typography.titleSmall, color = palette.textPrimary)
+                        Text(
+                            "${s.pick("Kunlik Zikr Maqsadi", "Кунлик Зикр Мақсади", "Дневная цель зикра", "Daily Dhikr Goal")}: ${state.tasbehTotalToday} / $dhikrGoal",
+                            style = MaterialTheme.typography.titleSmall,
+                            color = palette.textPrimary
+                        )
                         LinearProgressIndicator(
                             progress = { dhikrPct },
                             color = palette.emeraldAccent,
@@ -171,16 +193,20 @@ fun SmartIbadatPlannerScreen(
             item {
                 AsakaGlassCard {
                     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                        Text("5 Vaqt Namoz & Istiqomat ($completedPrayers/5)", style = MaterialTheme.typography.titleSmall, color = palette.goldAccent)
+                        Text(
+                            "${s.pick("5 Vaqt Namoz va Istiqomat", "5 Вақт Намоз ва Истиқомат", "5 намазов и постоянство", "5 Daily Prayers & Istiqomat")} ($completedPrayers/5)",
+                            style = MaterialTheme.typography.titleSmall,
+                            color = palette.goldAccent
+                        )
                         val items = listOf(
-                            "fajr" to ("Bomdod" to ist.fajr),
-                            "dhuhr" to ("Peshin" to ist.dhuhr),
-                            "asr" to ("Asr" to ist.asr),
-                            "maghrib" to ("Shom" to ist.maghrib),
-                            "isha" to ("Xufton" to ist.isha),
-                            "quranRead" to ("Kunlik Qurʼon oʻqildi" to ist.quranRead),
-                            "morningDhikr" to ("Tonggi va kechki zikrlar" to ist.morningDhikr),
-                            "charity" to ("Sadaqa / Yaxshilik" to ist.charity)
+                            "fajr" to (s.pick("Bomdod", "Бомдод", "Фаджр", "Fajr") to ist.fajr),
+                            "dhuhr" to (s.pick("Peshin", "Пешин", "Зухр", "Dhuhr") to ist.dhuhr),
+                            "asr" to (s.pick("Asr", "Аср", "Аср", "Asr") to ist.asr),
+                            "maghrib" to (s.pick("Shom", "Шом", "Магриб", "Maghrib") to ist.maghrib),
+                            "isha" to (s.pick("Xufton", "Хуфтон", "Иша", "Isha") to ist.isha),
+                            "quranRead" to (s.pick("Kunlik Qurʼon oʻqildi", "Кунлик Қуръон ўқилди", "Ежедневный Коран прочитан", "Daily Qur'an completed") to ist.quranRead),
+                            "morningDhikr" to (s.pick("Tonggi va kechki zikrlar", "Тонгги ва кечки зикрлар", "Утренний и вечерний зикр", "Morning & evening adhkar") to ist.morningDhikr),
+                            "charity" to (s.pick("Sadaqa va yaxshilik", "Садақа ва яхшилик", "Садака и благое дело", "Charity & good deed") to ist.charity)
                         )
                         items.forEach { (field, pair) ->
                             val (label, done) = pair
@@ -188,14 +214,14 @@ fun SmartIbadatPlannerScreen(
                                 modifier = Modifier
                                     .fillMaxWidth()
                                     .clickable { vm.toggleIstiqomatField(field) }
-                                    .padding(vertical = 4.dp),
+                                    .padding(vertical = 6.dp),
                                 verticalAlignment = Alignment.CenterVertically,
                                 horizontalArrangement = Arrangement.SpaceBetween
                             ) {
                                 Text(label, style = MaterialTheme.typography.bodyMedium, color = if (done) palette.emeraldAccent else palette.textPrimary)
                                 Icon(
                                     Icons.Rounded.CheckCircle,
-                                    contentDescription = null,
+                                    contentDescription = label,
                                     tint = if (done) palette.emeraldAccent else palette.textMuted
                                 )
                             }
@@ -207,11 +233,15 @@ fun SmartIbadatPlannerScreen(
             item {
                 AsakaGlassCard {
                     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                        Text("Aqlli Bildirishnoma Markazi (V6)", style = MaterialTheme.typography.titleSmall, color = palette.goldAccent)
-                        PlannerToggle("Namoz va Azon eslatmalari", state.settings.prayerNotificationsEnabled) { vm.updatePrayerNotifications(it) }
-                        PlannerToggle("Kunlik Qurʼon oʻqish eslatmasi", state.settings.quranReminderEnabled) { vm.updateSmartReminders(quran = it) }
-                        PlannerToggle("Hifz va Murojaʼa jadvali", state.settings.hifzReminderEnabled) { vm.updateSmartReminders(hifz = it) }
-                        PlannerToggle("Tonggi va kechki zikrlar", state.settings.dhikrReminderEnabled) { vm.updateSmartReminders(dhikr = it) }
+                        Text(
+                            s.pick("Aqlli Bildirishnoma Markazi", "Ақлли Билдиришнома Маркази", "Центр умных напоминаний", "Smart Reminder Center"),
+                            style = MaterialTheme.typography.titleSmall,
+                            color = palette.goldAccent
+                        )
+                        PlannerToggle(s.pick("Namoz va Azon eslatmalari", "Намоз ва Азон эслатмалари", "Напоминания о намазе и азане", "Prayer & Adhan reminders"), state.settings.prayerNotificationsEnabled) { vm.updatePrayerNotifications(it) }
+                        PlannerToggle(s.pick("Kunlik Qurʼon oʻqish eslatmasi", "Кунлик Қуръон ўқиш эслатмаси", "Ежедневное напоминание о Коране", "Daily Qur'an reading reminder"), state.settings.quranReminderEnabled) { vm.updateSmartReminders(quran = it) }
+                        PlannerToggle(s.pick("Hifz va Murojaʼa jadvali", "Ҳифз ва Мурожаъа жадвали", "Расписание хифза и повторения", "Hifz & revision schedule"), state.settings.hifzReminderEnabled) { vm.updateSmartReminders(hifz = it) }
+                        PlannerToggle(s.pick("Tonggi va kechki zikrlar", "Тонгги ва кечки зикрлар", "Утренний и вечерний зикр", "Morning & evening adhkar"), state.settings.dhikrReminderEnabled) { vm.updateSmartReminders(dhikr = it) }
                     }
                 }
             }
@@ -226,8 +256,9 @@ fun AppPerformanceCenterScreen(
     onBack: () -> Unit
 ) {
     val palette = LocalAsakaColors.current
-    val formattedSyncTime = remember(state.lastSyncTimestampMs) {
-        if (state.lastSyncTimestampMs <= 0L) "Hali bajarilmagan"
+    val s = LocalAsakaStrings.current
+    val formattedSyncTime = remember(state.lastSyncTimestampMs, s.locale) {
+        if (state.lastSyncTimestampMs <= 0L) s.pick("Hali bajarilmagan", "Ҳали бажарилмаган", "Ещё не выполнялось", "Not synced yet")
         else SimpleDateFormat("dd.MM.yyyy HH:mm:ss", Locale.US).format(Date(state.lastSyncTimestampMs))
     }
     val totalDownloadedMb = remember(state.downloadedTracks) {
@@ -236,8 +267,8 @@ fun AppPerformanceCenterScreen(
 
     Column(modifier = Modifier.fillMaxSize()) {
         V6TopBar(
-            title = "Ishlash & Sinxronizatsiya Markazi",
-            subtitle = "Real-time Backend · Offline Kesh · Diagnostika",
+            title = s.pick("Ishlash va Sinxronizatsiya Markazi", "Ишлаш ва Синхронизация Маркази", "Центр синхронизации и диагностики", "Performance & Sync Center"),
+            subtitle = s.pick("Real-time Backend · Oflayn Kesh · Diagnostika", "Real-time Backend · Офлайн Кеш · Диагностика", "Real-time Backend · Офлайн-кэш · Диагностика", "Real-time Backend · Offline Cache · Diagnostics"),
             onBack = onBack
         )
         LazyColumn(
@@ -250,17 +281,24 @@ fun AppPerformanceCenterScreen(
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             Icon(Icons.Rounded.CloudDone, contentDescription = null, tint = palette.emeraldAccent)
                             Spacer(modifier = Modifier.width(8.dp))
-                            Text("Markaziy Server Sinxronizatsiyasi", style = MaterialTheme.typography.titleMedium, color = palette.emeraldAccent)
+                            Text(
+                                s.pick("Markaziy Server Sinxronizatsiyasi", "Марказий Сервер Синхронизацияси", "Синхронизация с сервером", "Central Server Synchronization"),
+                                style = MaterialTheme.typography.titleMedium,
+                                color = palette.emeraldAccent
+                            )
                         }
-                        DiagRow("Ilova versiyasi", "v${BuildConfig.VERSION_NAME} (Build ${BuildConfig.VERSION_CODE})")
-                        DiagRow("Server manzili", BuildConfig.BACKEND_BASE_URL)
-                        DiagRow("Oxirgi sinxronizatsiya", formattedSyncTime)
-                        DiagRow("Content Version", state.contentVersion.ifBlank { "Tekshirilmoqda..." })
+                        DiagRow(s.pick("Ilova versiyasi", "Илова версияси", "Версия приложения", "App version"), "v${BuildConfig.VERSION_NAME} (Build ${BuildConfig.VERSION_CODE})")
+                        DiagRow(s.pick("Server manzili", "Сервер манзили", "Адрес сервера", "Server endpoint"), BuildConfig.BACKEND_BASE_URL)
+                        DiagRow(s.pick("Oxirgi sinxronizatsiya", "Охирги синхронизация", "Последняя синхронизация", "Last sync"), formattedSyncTime)
+                        DiagRow("Content Version", state.contentVersion.ifBlank { s.pick("Tekshirilmoqda...", "Текширилмоқда...", "Проверка...", "Checking...") })
                         DiagRow("Manifest ETag", state.contentEtag.take(28).ifBlank { "—" })
-                        DiagRow("API javob tezligi", "${AsakaApiClient.lastApiLatencyMs} ms · Sync: ${AsakaEcosystemApiClient.lastSyncLatencyMs} ms")
-                        DiagRow("Navbatdagi oflayn yozuvlar", "${state.pendingSyncCount} ta")
+                        DiagRow(s.pick("API javob tezligi", "API жавоб тезлиги", "Задержка API", "API latency"), "${AsakaApiClient.lastApiLatencyMs} ms · Sync: ${AsakaEcosystemApiClient.lastSyncLatencyMs} ms")
+                        DiagRow(s.pick("Navbatdagi oflayn yozuvlar", "Навбатдаги офлайн ёзувлар", "Очередь офлайн-синхронизации", "Pending offline queue"), "${state.pendingSyncCount}")
                         val err = AsakaApiClient.lastApiError.ifBlank { AsakaEcosystemApiClient.lastSyncError }
-                        DiagRow("Tarmoq holati", if (err.isBlank()) "Barqaror (HTTP 200 OK)" else err)
+                        DiagRow(
+                            s.pick("Tarmoq holati", "Тармоқ ҳолати", "Статус сети", "Network status"),
+                            if (err.isBlank()) s.pick("Barqaror (HTTP 200 OK)", "Барқарор (HTTP 200 OK)", "Стабильно (HTTP 200 OK)", "Healthy (HTTP 200 OK)") else err
+                        )
 
                         Button(
                             onClick = {
@@ -272,7 +310,7 @@ fun AppPerformanceCenterScreen(
                         ) {
                             Icon(Icons.Rounded.Refresh, contentDescription = null)
                             Spacer(modifier = Modifier.width(8.dp))
-                            Text("Hozir toʻliq sinxronlash", fontWeight = FontWeight.Bold)
+                            Text(s.pick("Hozir toʻliq sinxronlash", "Ҳозир тўлиқ синхронлаш", "Синхронизировать сейчас", "Sync all now"), fontWeight = FontWeight.Bold)
                         }
                     }
                 }
@@ -284,15 +322,19 @@ fun AppPerformanceCenterScreen(
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             Icon(Icons.Rounded.Speed, contentDescription = null, tint = palette.goldAccent)
                             Spacer(modifier = Modifier.width(8.dp))
-                            Text("Oflayn Kesh va Xotira Holati", style = MaterialTheme.typography.titleSmall, color = palette.goldAccent)
+                            Text(
+                                s.pick("Oflayn Kesh va Xotira Holati", "Офлайн Кеш ва Хотира Ҳолати", "Офлайн-кэш и хранилище", "Offline Cache & Storage"),
+                                style = MaterialTheme.typography.titleSmall,
+                                color = palette.goldAccent
+                            )
                         }
-                        DiagRow("Keshlangan suralar (Mushaf)", "${state.cachedMushafSurahs.size} / 114 sura")
-                        DiagRow("Yuklab olingan qiroatlar", "${state.downloadedTracks.size} ta ($totalDownloadedMb MB)")
-                        DiagRow("Boʻsh xotira", "${state.freeStorageMb} MB")
-                        DiagRow("Namoz rejimi", state.prayerSchedule?.sourceMode ?: "Kesh")
-                        DiagRow("Mavjud shaharlar", "${state.availableCities.size} ta (UZ + Jahon)")
-                        DiagRow("Maqola / Hadis / Yangilik", "${state.centralDb.articles.size} / ${state.centralDb.dynamicHadiths.size} / ${state.centralDb.news.size}")
-                        DiagRow("Qorilar / Entitlements", "${state.qaris.size} / ${state.entitlements.size}")
+                        DiagRow(s.pick("Keshlangan suralar (Mushaf)", "Кешланган суралар (Мусҳаф)", "Кэшированные суры", "Cached Mushaf surahs"), "${state.cachedMushafSurahs.size} / 114")
+                        DiagRow(s.pick("Yuklab olingan qiroatlar", "Юклаб олинган қироатлар", "Загруженные аудио", "Downloaded recitations"), "${state.downloadedTracks.size} ($totalDownloadedMb MB)")
+                        DiagRow(s.pick("Boʻsh xotira", "Бўш хотира", "Свободная память", "Free storage"), "${state.freeStorageMb} MB")
+                        DiagRow(s.pick("Namoz rejimi", "Намоз режими", "Режим намаза", "Prayer source"), state.prayerSchedule?.sourceMode ?: s.pick("Kesh", "Кеш", "Кэш", "Cached"))
+                        DiagRow(s.pick("Mavjud shaharlar", "Мавжуд шаҳарлар", "Доступные города", "Available cities"), "${state.availableCities.size}")
+                        DiagRow(s.pick("Maqola / Hadis / Yangilik", "Мақола / Ҳадис / Янгилик", "Статьи / Хадисы / Новости", "Articles / Hadiths / News"), "${state.centralDb.articles.size} / ${state.centralDb.dynamicHadiths.size} / ${state.centralDb.news.size}")
+                        DiagRow(s.pick("Qorilar / Obunalar", "Қорилар / Обуналар", "Чтецы / Подписки", "Qaris / Entitlements"), "${state.qaris.size} / ${state.entitlements.size}")
                     }
                 }
             }
@@ -308,6 +350,7 @@ fun V6OnboardingOverlay(
     onComplete: () -> Unit
 ) {
     val palette = LocalAsakaColors.current
+    val s = LocalAsakaStrings.current
     var step by remember { mutableIntStateOf(0) }
 
     Box(
@@ -326,14 +369,27 @@ fun V6OnboardingOverlay(
                         Text("ASAKA ZIYO v${BuildConfig.VERSION_NAME}", style = MaterialTheme.typography.titleMedium, color = palette.goldAccent, fontWeight = FontWeight.Bold)
                     }
                     TextButton(onClick = onComplete) {
-                        Text("Oʻtkazib yuborish", color = palette.textSecondary)
+                        Text(s.pick("Oʻtkazib yuborish", "Ўтказиб юбориш", "Пропустить", "Skip"), color = palette.textSecondary)
                     }
                 }
 
                 when (step) {
                     0 -> {
-                        Text("Assalomu alaykum! Tilni tanlang", style = MaterialTheme.typography.headlineSmall, color = palette.textPrimary)
-                        Text("ASAKA ZIYO 5 ta til va Yangi Oʻzbek Lotin yozuvini toʻliq qoʻllab-quvvatlaydi.", style = MaterialTheme.typography.bodySmall, color = palette.textSecondary)
+                        Text(
+                            s.pick("Assalomu alaykum! Tilni tanlang", "Ассалому алайкум! Тилни танланг", "Ассаламу алейкум! Выберите язык", "Assalamu alaikum! Choose a language"),
+                            style = MaterialTheme.typography.headlineSmall,
+                            color = palette.textPrimary
+                        )
+                        Text(
+                            s.pick(
+                                "ASAKA ZIYO 5 ta til va Yangi Oʻzbek Lotin yozuvini toʻliq qoʻllab-quvvatlaydi.",
+                                "ASAKA ZIYO 5 та тил ва Янги Ўзбек Лотин ёзувини тўлиқ қўллаб-қувватлайди.",
+                                "ASAKA ZIYO поддерживает 5 языков, включая новый узбекский латинский алфавит.",
+                                "ASAKA ZIYO supports 5 languages including the New Uzbek Latin alphabet."
+                            ),
+                            style = MaterialTheme.typography.bodySmall,
+                            color = palette.textSecondary
+                        )
                         AsakaLocale.entries.forEach { loc ->
                             val active = state.settings.languageCode.equals(loc.code, ignoreCase = true)
                             Surface(
@@ -347,9 +403,26 @@ fun V6OnboardingOverlay(
                         }
                     }
                     1 -> {
-                        Text("Koʻrinish va qulaylik", style = MaterialTheme.typography.headlineSmall, color = palette.textPrimary)
-                        Text("OLED tungi rejim, fil suyagi kunduzgi rejim yoki tizim mavzusini tanlang.", style = MaterialTheme.typography.bodySmall, color = palette.textSecondary)
-                        listOf("dark" to "Tungi (OLED Emerald & Gold)", "light" to "Kunduzgi (Fil suyagi)", "system" to "Tizim boʻyicha").forEach { (mode, lbl) ->
+                        Text(
+                            s.pick("Koʻrinish va qulaylik", "Кўриниш ва қулайлик", "Оформление и комфорт", "Appearance & Comfort"),
+                            style = MaterialTheme.typography.headlineSmall,
+                            color = palette.textPrimary
+                        )
+                        Text(
+                            s.pick(
+                                "OLED tungi rejim, fil suyagi kunduzgi rejim yoki tizim mavzusini tanlang.",
+                                "OLED тунги режим, фил суяги кундузги режим ёки тизим мавзусини танланг.",
+                                "Выберите тёмную OLED-тему, светлую тему слоновой кости или системную тему.",
+                                "Choose OLED Dark, Warm Ivory Light, or System theme."
+                            ),
+                            style = MaterialTheme.typography.bodySmall,
+                            color = palette.textSecondary
+                        )
+                        listOf(
+                            "dark" to s.pick("Tungi (OLED Emerald & Gold)", "Тунги (OLED Emerald & Gold)", "Тёмная (OLED Изумруд и Золото)", "Dark (OLED Emerald & Gold)"),
+                            "light" to s.pick("Kunduzgi (Fil suyagi)", "Кундузги (Фил суяги)", "Светлая (Слоновая кость)", "Light (Warm Ivory)"),
+                            "system" to s.pick("Tizim boʻyicha", "Тизим бўйича", "Системная", "System default")
+                        ).forEach { (mode, lbl) ->
                             val active = state.settings.themeMode == mode
                             Surface(
                                 shape = RoundedCornerShape(12.dp),
@@ -362,12 +435,18 @@ fun V6OnboardingOverlay(
                         }
                     }
                     else -> {
-                        Text("Barcha imkoniyatlar tayyor!", style = MaterialTheme.typography.headlineSmall, color = palette.textPrimary)
                         Text(
-                            "• Asaka shahri uchun rasmiy MANUAL_ADMIN va Oʻzbekiston + Jahon namoz vaqtlari\n" +
-                                "• 114 suralik Madina Mushafi, Hifz/Murojaʼa, Tajvid akademiyasi\n" +
-                                "• Fon Qurʼon MP3 pleeri, 7 ta Home Screen vidjeti va 5 ta Quick Settings plitkasi\n" +
-                                "• Yagona Web + Android + Telegram ekotizimi va Real-time sinxronizatsiya",
+                            s.pick("Barcha imkoniyatlar tayyor!", "Барча имкониятлар тайёр!", "Всё готово к работе!", "Everything is ready!"),
+                            style = MaterialTheme.typography.headlineSmall,
+                            color = palette.textPrimary
+                        )
+                        Text(
+                            s.pick(
+                                "• Asaka shahri uchun rasmiy namoz vaqtlari va Oʻzbekiston + Jahon shaharlari\n• 114 suralik Madina Mushafi, Hifz/Murojaʼa, Tajvid akademiyasi\n• Fon Qurʼon MP3 pleeri, 7 ta Home Screen vidjeti va 5 ta Quick Settings plitkasi\n• Oflayn ishlash va real vaqt sinxronizatsiyasi",
+                                "• Асака шаҳри учун расмий намоз вақтлари ва Ўзбекистон + Жаҳон шаҳарлари\n• 114 суралик Мадина Мусҳафи, Ҳифз/Мурожаъа, Тажвид академияси\n• Фон Қуръон MP3 плеери, 7 та Home Screen виджети ва 5 та Quick Settings плиткаси\n• Офлайн ишлаш ва реал вақт синхронизацияси",
+                                "• Официальное расписание намаза для Асаки, городов Узбекистана и мира\n• 114 сур Корана, хифз, таджвид, хадисы и дуа\n• Фоновый MP3-плеер Корана, 7 виджетов и 5 плиток быстрых настроек\n• Полноценная офлайн-работа и синхронизация",
+                                "• Official prayer times for Asaka, Uzbekistan & worldwide cities\n• Complete 114-surah Mushaf, Hifz, Tajweed, Hadiths & Duas\n• Background Media3 Qur'an player, 7 Home widgets & 5 Quick Tiles\n• Full offline readiness with real-time cloud sync"
+                            ),
                             style = MaterialTheme.typography.bodySmall,
                             color = palette.textSecondary
                         )
@@ -376,7 +455,7 @@ fun V6OnboardingOverlay(
 
                 Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
                     if (step > 0) {
-                        OutlinedButton(onClick = { step -= 1 }) { Text("Orqaga", color = palette.textPrimary) }
+                        OutlinedButton(onClick = { step -= 1 }) { Text(s.pick("Orqaga", "Орқага", "Назад", "Back"), color = palette.textPrimary) }
                     } else {
                         Spacer(modifier = Modifier.width(1.dp))
                     }
@@ -386,7 +465,11 @@ fun V6OnboardingOverlay(
                         },
                         colors = ButtonDefaults.buttonColors(containerColor = palette.goldAccent, contentColor = Color(0xFF031814))
                     ) {
-                        Text(if (step < 2) "Keyingi" else "Boshlash", fontWeight = FontWeight.Bold)
+                        Text(
+                            if (step < 2) s.pick("Keyingi", "Кейинги", "Далее", "Next")
+                            else s.pick("Boshlash", "Бошлаш", "Начать", "Get Started"),
+                            fontWeight = FontWeight.Bold
+                        )
                     }
                 }
             }
@@ -397,12 +480,13 @@ fun V6OnboardingOverlay(
 @Composable
 private fun V6TopBar(title: String, subtitle: String, onBack: () -> Unit) {
     val palette = LocalAsakaColors.current
+    val s = LocalAsakaStrings.current
     Row(
         modifier = Modifier.fillMaxWidth().padding(horizontal = 8.dp, vertical = 8.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
         IconButton(onClick = onBack) {
-            Icon(Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = "Orqaga", tint = palette.goldAccent)
+            Icon(Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = s.pick("Orqaga", "Орқага", "Назад", "Back"), tint = palette.goldAccent)
         }
         Column {
             Text(title, style = MaterialTheme.typography.titleMedium, color = palette.textPrimary)
